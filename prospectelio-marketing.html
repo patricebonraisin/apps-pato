@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Prospectelio — la prospection et le suivi client sur iPhone : importez vos listes, appelez, notez, relancez, suivez vos affaires et vos chiffres. Sans compte, vos données restent sur votre appareil.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Pato Apps">
+    <meta property="og:title" content="Prospectelio — Trouvez vos clients, gardez le contact">
+    <meta property="og:description" content="Vos listes de prospects deviennent des fiches prêtes à appeler. Comptes rendus d’appel, relances, affaires, carte et statistiques, depuis votre iPhone.">
+    <meta property="og:url" content="https://www.patoswitch.fr/prospectelio-marketing.html">
+    <meta property="og:image" content="https://www.patoswitch.fr/prospectelio.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Prospectelio — Trouvez vos clients, gardez le contact</title>
+    <style>
+        /* Couleurs tirées de l’icône : bleu nuit profond, vert menthe, carte blanche. */
+        :root {
+            --canvas: #f2f6fb;
+            --card: #ffffff;
+            --mint: #0fbf9f;
+            --mint-bright: #19e3c0;
+            --navy: #0e1c5c;
+            --navy-deep: #0a1447;
+            --pale: #dff7f1;
+            --ink: #131a3a;
+            --muted: #56607f;
+            --line: rgba(14, 28, 92, .12);
+            --shadow: 0 22px 55px rgba(10, 20, 71, .14);
+            --logo-gradient: linear-gradient(135deg, #19e3c0 0%, #0fbf9f 45%, #1a3fa0 100%);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+        h1, h2, h3, p { margin-top: 0; }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 760px;
+            background:
+                radial-gradient(circle at 86% 14%, rgba(25, 227, 192, .22) 0, transparent 30%),
+                radial-gradient(circle at 70% 92%, rgba(26, 63, 160, .14) 0, transparent 32%),
+                linear-gradient(135deg, #f7fbfd, #e3eef8);
+        }
+        .hero::before, .hero::after {
+            position: absolute;
+            width: 460px;
+            height: 460px;
+            border: 1px solid rgba(15, 191, 159, .2);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+        .hero::before { top: -260px; right: -110px; box-shadow: 0 0 0 55px rgba(15, 191, 159, .05), 0 0 0 112px rgba(15, 191, 159, .03); }
+        .hero::after { bottom: -370px; left: -150px; }
+        nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 800; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 6px 16px rgba(10, 20, 71, .25); }
+        .wordmark { font-size: 20px; letter-spacing: -.02em; }
+        .nav-link { font-size: 14px; font-weight: 650; color: var(--navy); }
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 72px; padding: 80px 0 120px; }
+        .eyebrow { margin-bottom: 16px; color: var(--mint); font-size: 13px; font-weight: 800; letter-spacing: .15em; }
+        h1 { max-width: 670px; margin-bottom: 24px; color: var(--navy-deep); font-size: clamp(44px, 6vw, 74px); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+        h1 .highlight { background: var(--logo-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .lead { max-width: 555px; margin-bottom: 32px; color: var(--muted); font-size: 19px; line-height: 1.65; }
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+        .button:hover { transform: translateY(-2px); }
+        .button-secondary { border: 1px solid var(--line); color: var(--navy); background: rgba(255, 255, 255, .7); }
+        .soon { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 22px; border: 2px dashed rgba(15, 191, 159, .55); border-radius: 12px; color: var(--navy); background: rgba(25, 227, 192, .08); font-size: 15px; font-weight: 800; }
+        .promise { display: flex; gap: 10px; align-items: baseline; margin: 28px 0 0; color: var(--muted); font-size: 14px; }
+        .promise + .promise { margin-top: 10px; }
+        .promise span { color: var(--mint); font-weight: 800; }
+
+        /* Maquette de l’iPhone : l’écran Aujourd’hui de l’application. */
+        .phone { position: relative; width: min(100%, 355px); margin: 0 auto; padding: 10px; border: 7px solid #0a1030; border-radius: 43px; background: #0a1030; box-shadow: 0 32px 58px rgba(10, 20, 71, .3), inset 0 0 0 1px rgba(255,255,255,.08); transform: rotate(3deg); }
+        .phone::before { position: absolute; z-index: 3; top: 10px; left: 50%; width: 108px; height: 25px; border-radius: 0 0 15px 15px; background: #0a1030; content: ""; transform: translateX(-50%); }
+        .screen { overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 590px; padding: 40px 12px 14px; border-radius: 29px; background: #f2f3f7; color: #131a3a; }
+        .screen-status { display: flex; justify-content: space-between; padding: 0 8px; color: #2b3242; font-size: 8px; font-weight: 750; }
+        .screen-title { padding: 2px 6px 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+        .today { padding: 14px; border-radius: 18px; color: #0a1447; background: linear-gradient(135deg, #b9f5e8, #6fe0c8); box-shadow: 0 6px 14px rgba(10, 20, 71, .12); }
+        .today small { display: block; font-size: 9px; font-weight: 700; opacity: .75; }
+        .today strong { display: block; margin: 2px 0 8px; font-size: 15px; }
+        .today .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .today .chips span { padding: 4px 8px; border-radius: 99px; background: rgba(255,255,255,.45); font-size: 9px; font-weight: 750; }
+        .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(10, 20, 71, .06); }
+        .row .icon { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px; color: #0a1447; background: linear-gradient(135deg, #b9f5e8, #6fe0c8); font-size: 13px; font-weight: 800; }
+        .row b { display: block; font-size: 11px; }
+        .row em { display: block; color: #6b7387; font-size: 9px; font-style: normal; }
+        .row .tag { margin-left: auto; padding: 3px 7px; border-radius: 99px; color: #0a5c4c; background: #dff7f1; font-size: 8px; font-weight: 800; white-space: nowrap; }
+        .row .tag.late { color: #8a2a1d; background: #fde4df; }
+        .section-label { margin: 4px 6px -2px; color: #0fbf9f; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+        .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .mini-stats div { padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(10, 20, 71, .06); }
+        .mini-stats small { display: block; color: #6b7387; font-size: 8px; font-weight: 700; }
+        .mini-stats strong { font-size: 15px; }
+        .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: auto; padding: 8px 4px 2px; border-top: 1px solid rgba(10, 20, 71, .08); color: #8a92a5; font-size: 7px; font-weight: 700; text-align: center; }
+        .tabbar span:first-child { color: #0fbf9f; }
+
+        section { padding: 112px 0; }
+        .intro { text-align: center; }
+        .intro h2, .section-heading h2 { margin-bottom: 16px; color: var(--navy-deep); font-size: clamp(32px, 4vw, 50px); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+        .intro p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 17px; line-height: 1.7; }
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+        .feature { min-height: 230px; padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 8px 22px rgba(10, 20, 71, .04); }
+        .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 26px; border-radius: 14px; color: #fff; background: var(--logo-gradient); font-size: 22px; font-weight: 700; box-shadow: 0 8px 16px rgba(15, 191, 159, .25); }
+        .feature h3 { margin-bottom: 9px; color: var(--navy); font-size: 20px; font-weight: 750; }
+        .feature p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+        .story { color: #fff; background: linear-gradient(135deg, #0a1447 0%, #12308a 55%, #0b7f74 100%); }
+        .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+        .story .eyebrow { color: var(--mint-bright); }
+        .story h2 { margin-bottom: 20px; font-size: clamp(34px, 4.2vw, 52px); font-weight: 800; line-height: 1.06; letter-spacing: -.04em; }
+        .story-copy { color: #dce6ff; font-size: 17px; line-height: 1.75; }
+        .steps { display: grid; gap: 3px; }
+        .step { display: grid; grid-template-columns: 54px 1fr; gap: 20px; padding: 23px 0; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+        .step-number { color: var(--mint-bright); font-size: 27px; font-weight: 800; }
+        .step h3 { margin: 0 0 4px; font-size: 18px; }
+        .step p { margin: 0; color: #dce6ff; font-size: 15px; }
+
+        .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 50px; }
+        .audience { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); text-align: center; }
+        .audience-emoji { margin-bottom: 12px; font-size: 34px; }
+        .audience h3 { margin-bottom: 6px; color: var(--navy); font-size: 18px; }
+        .audience p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+        .honest { background: #e3eef8; }
+        .honest-card { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 980px; margin: 0 auto; padding: 42px; border: 2px dashed rgba(15, 191, 159, .4); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+        .honest h2 { margin-bottom: 12px; color: var(--navy); font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+        .honest p { color: var(--muted); line-height: 1.7; }
+        .honest ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+        .honest li { display: flex; gap: 12px; color: var(--ink); line-height: 1.55; }
+        .honest li::before { flex-shrink: 0; content: "✕"; color: var(--mint); font-weight: 800; }
+        .honest .privacy { margin-top: 22px; padding: 18px 20px; border-radius: 14px; background: var(--pale); color: var(--navy); font-size: 15px; }
+
+        footer { padding: 75px 0 38px; color: #d6defa; background: var(--navy-deep); }
+        .footer-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding-bottom: 58px; }
+        .footer-top h2 { max-width: 650px; margin-bottom: 0; color: #fff; font-size: clamp(31px, 4vw, 47px); font-weight: 800; line-height: 1.07; letter-spacing: -.04em; }
+        footer .soon { flex-shrink: 0; color: #fff; border-color: rgba(25, 227, 192, .6); background: rgba(255, 255, 255, .06); }
+        .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 25px; border-top: 1px solid rgba(214, 222, 250, .2); font-size: 13px; }
+        .footer-bottom a { color: var(--mint-bright); }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        @media (max-width: 900px) {
+            .audience-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 780px) {
+            .hero { min-height: auto; }
+            .hero-grid, .story-grid, .honest-card { grid-template-columns: 1fr; gap: 52px; }
+            .hero-grid { padding: 55px 0 80px; }
+            .hero-copy { text-align: center; }
+            .lead { margin-right: auto; margin-left: auto; }
+            .actions { justify-content: center; }
+            .promise { justify-content: center; text-align: left; }
+            .phone { width: 320px; transform: rotate(0); }
+            .feature-grid { grid-template-columns: 1fr; }
+            .honest-card { gap: 28px; }
+            .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+            section { padding: 82px 0; }
+        }
+        @media (max-width: 430px) {
+            .container { width: min(100% - 30px, 1120px); }
+            .nav-link { display: none; }
+            h1 { font-size: 44px; }
+            .phone { width: 295px; }
+            .audience-grid { grid-template-columns: 1fr; }
+            .honest-card { padding: 28px; }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #080d26;
+                --card: #111a3d;
+                --mint: #3fe8c9;
+                --navy: #cfe0ff;
+                --navy-deep: #eef3ff;
+                --pale: #12343a;
+                --ink: #eceffa;
+                --muted: #aab3cf;
+                --line: rgba(160, 200, 255, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            .hero {
+                background:
+                    radial-gradient(circle at 86% 14%, rgba(25, 227, 192, .16) 0, transparent 30%),
+                    radial-gradient(circle at 70% 92%, rgba(26, 63, 160, .3) 0, transparent 32%),
+                    linear-gradient(135deg, #0a1030, #0e1842);
+            }
+            .hero::before, .hero::after { border-color: rgba(63, 232, 201, .2); }
+            .button-secondary { color: var(--navy); background: rgba(17, 26, 61, .82); }
+            .soon { color: var(--navy); border-color: rgba(63, 232, 201, .5); background: rgba(63, 232, 201, .08); }
+            .story { background: linear-gradient(135deg, #060c2e 0%, #0d2266 55%, #07574f 100%); }
+            .honest { background: #0b1433; }
+            footer { background: #050920; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(20, 20, 35, 0.92);
+                color: #eef0fa;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/prospectelio-marketing.html">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <nav aria-label="Navigation principale">
+                <a class="brand" href="#accueil" aria-label="Prospectelio, accueil"><img class="brand-mark" src="prospectelio.png" alt=""><span class="wordmark">Prospectelio</span></a>
+                <a class="nav-link" href="#fonctionnalites">Découvrir l’application ↓</a>
+            </nav>
+            <div class="hero-grid" id="accueil">
+                <div class="hero-copy">
+                    <p class="eyebrow">PROSPECTION &amp; SUIVI CLIENT</p>
+                    <h1>Trouvez vos clients. <span class="highlight">Gardez le contact.</span></h1>
+                    <p class="lead">Prospectelio transforme vos listes de prospects en fiches prêtes à appeler. Notez chaque appel en quelques secondes, ne ratez plus une relance et suivez vos affaires jusqu’à la signature, depuis votre iPhone.</p>
+                    <div class="actions">
+                        <span class="soon">Bientôt disponible sur l’App Store</span>
+                        <a class="button button-secondary" href="#fonctionnalites">Voir les fonctionnalités</a>
+                    </div>
+                    <p class="promise"><span>●</span> Vos listes Kompass, Lemlist, Excel ou CSV importées en quelques secondes, sans doublons.</p>
+                    <p class="promise"><span>●</span> Un appel, un compte rendu, une relance : l’écran Aujourd’hui vous dit qui rappeler.</p>
+                    <p class="promise"><span>●</span> Affaires, carte, statistiques et export Excel pour savoir ce que votre prospection rapporte.</p>
+                    <p class="promise"><span>●</span> Sans compte, sans publicité : vos fiches restent sur votre iPhone ou votre iPad.</p>
+                </div>
+                <div class="phone" aria-label="Aperçu illustré de l’écran Aujourd’hui de Prospectelio">
+                    <div class="screen" aria-hidden="true">
+                        <div class="screen-status"><span>9:41</span><span>●●●  ▰</span></div>
+                        <div class="screen-title">Aujourd’hui</div>
+                        <div class="today">
+                            <small>Bonjour Camille</small>
+                            <strong>3 actions vous attendent aujourd’hui.</strong>
+                            <div class="chips"><span>12 400 € d’affaires en cours</span><span>2 clients à recontacter</span></div>
+                        </div>
+                        <div class="section-label">À FAIRE</div>
+                        <div class="row"><div class="icon">☎</div><div><b>Rappeler Boulangerie du Port</b><em>Proposition envoyée · 10:30</em></div><span class="tag late">En retard</span></div>
+                        <div class="row"><div class="icon">✉</div><div><b>Relance email · Atelier Lumière</b><em>Intéressé · à envoyer</em></div><span class="tag">Aujourd’hui</span></div>
+                        <div class="row"><div class="icon">◎</div><div><b>Rendez-vous · Garage des Lacs</b><em>Client · 14:00</em></div><span class="tag">14:00</span></div>
+                        <div class="section-label">VOS CHIFFRES</div>
+                        <div class="mini-stats">
+                            <div><small>Gagné cette année</small><strong>18 600 €</strong></div>
+                            <div><small>Taux de réussite</small><strong>72 %</strong></div>
+                        </div>
+                        <div class="tabbar"><span>◷<br>Aujourd’hui</span><span>▤<br>Fiches</span><span>☺<br>Contacts</span><span>✓<br>Actions</span><span>▥<br>Statistiques</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="fonctionnalites">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">TOUT POUR VENDRE MIEUX</p><h2>De la première liste à la signature.</h2><p>Les gestes d’un bon commercial, rassemblés dans une seule application : importer, appeler, noter, relancer, conclure, et voir ce que ça rapporte.</p></div>
+                <div class="feature-grid">
+                    <article class="feature"><div class="feature-icon">⇣</div><h3>Importez vos listes</h3><p>Un export Kompass ou Lemlist, un tableau Excel ou CSV fait à la main : Prospectelio reconnaît les colonnes, vous les vérifiez, et vos fiches sont prêtes. Un nouvel import complète les fiches sans créer de doublons.</p></article>
+                    <article class="feature"><div class="feature-icon">▤</div><h3>Vos fiches, rangées</h3><p>Entreprises, contacts et particuliers au même endroit. Filtrez par ville, activité, étape ou fichier importé, et triez par nom, par ville ou par dernier échange.</p></article>
+                    <article class="feature"><div class="feature-icon">↗</div><h3>Prospects et clients</h3><p>Suivez chaque prospect étape par étape : à contacter, contacté, intéressé, proposition envoyée. Un geste suffit pour le passer en client, et le motif d’un refus est conservé.</p></article>
+                    <article class="feature"><div class="feature-icon">☎</div><h3>Appelez, notez</h3><p>Touchez un numéro pour appeler. À la fin de l’appel, un compte rendu rapide vous attend : répondeur, à rappeler, intéressé, rendez-vous pris… La relance se programme toute seule, week-ends exclus.</p></article>
+                    <article class="feature"><div class="feature-icon">⟳</div><h3>La session d’appels</h3><p>Enchaînez vos appels de prospection, une fiche après l’autre, sans revenir à la liste. Un bilan récapitule ensuite vos appels, vos rendez-vous et vos relances.</p></article>
+                    <article class="feature"><div class="feature-icon">◷</div><h3>L’écran Aujourd’hui</h3><p>Les actions du jour, celles en retard, les fiches restées sans suite et celles jamais contactées : chaque matin, vous savez par où commencer.</p></article>
+                    <article class="feature"><div class="feature-icon">✓</div><h3>Actions et rappels</h3><p>Appels, emails, rendez-vous, relances : planifiez vos actions avec une date et une heure. Une notification vous prévient au bon moment.</p></article>
+                    <article class="feature"><div class="feature-icon">€</div><h3>Vos affaires</h3><p>Pour chaque opportunité, un montant, une étape et une date de signature prévue. Le total de vos affaires en cours s’affiche sur l’écran Aujourd’hui.</p></article>
+                    <article class="feature"><div class="feature-icon">★</div><h3>Le suivi de vos clients</h3><p>Choisissez à quel rythme garder le contact avec chaque client. Prospectelio vous signale ceux qui sont sans nouvelles depuis trop longtemps.</p></article>
+                    <article class="feature"><div class="feature-icon">⌖</div><h3>La carte et « Autour de moi »</h3><p>Vos fiches sur une carte, en couleur selon leur relation. En déplacement, touchez « Autour de moi » pour voir les plus proches et lancer l’itinéraire.</p></article>
+                    <article class="feature"><div class="feature-icon">▥</div><h3>Vos statistiques</h3><p>Chiffre d’affaires gagné mois par mois, taux de réussite, entonnoir de vos prospects, activité de la semaine et résultats par fichier importé : vous voyez quelle liste rapporte le plus.</p></article>
+                    <article class="feature"><div class="feature-icon">⇅</div><h3>L’export Excel</h3><p>Toutes vos fiches, actions et affaires dans un classeur Excel, ou seulement la liste filtrée. Le classeur se réimporte dans l’application, sur cet iPhone ou un autre, sans doublons.</p></article>
+                    <article class="feature"><div class="feature-icon">✎</div><h3>Vos propres champs</h3><p>Produit, service, projet : ajoutez les champs utiles à votre métier. Ils apparaissent dans chaque action et se remplissent aussi depuis vos classeurs.</p></article>
+                    <article class="feature"><div class="feature-icon">✋</div><h3>« Ne plus contacter »</h3><p>Un prospect ne veut plus être sollicité ? Marquez-le : son historique reste consultable, mais aucune nouvelle action ne peut être programmée.</p></article>
+                    <article class="feature"><div class="feature-icon">⛁</div><h3>Une sauvegarde complète</h3><p>Exportez toutes vos données et vos réglages dans un seul fichier, à garder dans iCloud Drive ou sur un ordinateur, et restaurez-les en un geste.</p></article>
+                    <article class="feature"><div class="feature-icon">▶</div><h3>Une démo pour essayer</h3><p>Des commerces fictifs autour de Nantes, avec leurs appels, leurs affaires et leurs chiffres : découvrez l’application sans rien saisir, sans toucher à vos données.</p></article>
+                    <article class="feature"><div class="feature-icon">▭</div><h3>Pensée pour tous les écrans</h3><p>iPhone, iPad ou iPhone pliable : sur grand écran, la liste et la fiche s’affichent côte à côte. Quatre couleurs au choix pour l’application.</p></article>
+                    <article class="feature"><div class="feature-icon">?</div><h3>Un guide intégré</h3><p>Un doute ? Le guide, rangé en chapitres dans les réglages, explique chaque fonction pas à pas.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="story" id="journee">
+            <div class="container story-grid">
+                <div><p class="eyebrow">UNE JOURNÉE DE PROSPECTION</p><h2>De la liste du matin aux chiffres du soir.</h2><p class="story-copy">Pas de logiciel compliqué ni de formation : votre iPhone suffit pour prospecter, relancer et savoir où vous en êtes.</p></div>
+                <div class="steps">
+                    <div class="step"><div class="step-number">01</div><div><h3>Le matin, préparez</h3><p>Importez votre nouvelle liste ou ouvrez l’écran Aujourd’hui : vos rappels, vos rendez-vous et les fiches à relancer vous attendent.</p></div></div>
+                    <div class="step"><div class="step-number">02</div><div><h3>Dans la journée, appelez</h3><p>Lancez une session d’appels. Après chaque appel, un compte rendu en deux touches, et la relance se programme toute seule.</p></div></div>
+                    <div class="step"><div class="step-number">03</div><div><h3>Le soir, faites le point</h3><p>Ouvrez les statistiques : affaires en cours, chiffre gagné, avancées de vos prospects. Et exportez le tout vers Excel si besoin.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pour-qui">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">POUR QUI ?</p><h2>Pour ceux qui vendent eux-mêmes.</h2><p>Prospectelio accompagne les indépendants et les petites équipes qui prospectent au téléphone et sur le terrain, sans la lourdeur d’un logiciel de gestion commerciale.</p></div>
+                <div class="audience-grid">
+                    <article class="audience"><div class="audience-emoji">🧰</div><h3>Indépendants et artisans</h3><p>Trouver de nouveaux chantiers et garder le contact avec vos clients.</p></article>
+                    <article class="audience"><div class="audience-emoji">🚗</div><h3>Commerciaux terrain</h3><p>Vos tournées, vos visites et les prospects autour de vous.</p></article>
+                    <article class="audience"><div class="audience-emoji">💼</div><h3>Consultants et freelances</h3><p>Des relances suivies et des propositions qui ne tombent pas dans l’oubli.</p></article>
+                    <article class="audience"><div class="audience-emoji">🏪</div><h3>TPE et petites agences</h3><p>Un suivi commercial simple, tenu par la personne qui vend.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="honest" id="transparence">
+            <div class="container">
+                <div class="honest-card">
+                    <div>
+                        <p class="eyebrow">EN TOUTE TRANSPARENCE</p>
+                        <h2>Ce que Prospectelio ne fait pas.</h2>
+                        <p>Pour bien choisir, mieux vaut connaître ses limites. Prospectelio est l’outil d’une personne qui prospecte, pas un logiciel de gestion commerciale pour toute une entreprise.</p>
+                        <p class="privacy"><strong>Vos données restent chez vous.</strong> Pas de compte, pas de publicité : vos fiches, vos appels et vos affaires sont enregistrés uniquement sur votre appareil. Seule la recherche des adresses sur la carte passe par le service de cartes d’Apple, et votre position ne quitte pas votre iPhone. Vous restez responsable des données de vos prospects : la mention « Ne plus contacter » vous aide à respecter leur refus.</p>
+                    </div>
+                    <ul>
+                        <li>Il ne fournit pas de fichiers de prospects : vous importez vos propres listes, achetées ou constituées par vos soins.</li>
+                        <li>Il n’envoie pas d’emails en masse et ne fait pas d’automatisation marketing.</li>
+                        <li>Il ne gère ni devis, ni factures, ni comptabilité.</li>
+                        <li>Il n’est pas fait pour une équipe : pas de partage de fiches entre collègues, et pas de synchronisation automatique entre plusieurs appareils.</li>
+                        <li>Il n’enregistre pas vos appels : il les passe avec le téléphone de votre iPhone et vous aide à les noter.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container"><div class="footer-top"><h2>Prospectez, relancez, signez : tout votre suivi commercial tient dans votre poche.</h2><span class="soon">Bientôt disponible sur l’App Store</span></div><div class="footer-bottom"><span>© 2026 Prospectelio · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a></span><span><a href="#fonctionnalites">Fonctionnalités</a> · <a href="mailto:info@patoswitch.fr?subject=Prospectelio">Contact</a></span></div></div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>
