@@ -1,18 +1,18 @@
-const CACHE_NAME = "pato-apps-v17";
+const CACHE_NAME = "pato-apps-v20";
 const FILES_TO_CACHE = [
   "./", "index.html", "manifest.json", "offline.html",
   "AF_marketing.html", "AM_marketing.html", "EntreNous_marketing.html",
   "face-a-face-marketing.html", "pato-cash-marketing.html", "pato-pong-marketing.html",
   "ascens_marketing.html", "pato-life-blog-page.html", "melovia-blog-page.html",
   "finelio-blog-page.html", "loopa-move-blog-page.html", "page-marketing-encore-la.html",
-  "Pato_meteo_MarketingPage.html", "pulse_marketing.html",
+  "Pato_meteo_MarketingPage.html", "pulse_marketing.html", "prospectelio-marketing.html",
   "ascens_privacy.html", "ascens_support.html", "Pato_meteo_PrivacyPolicy.html",
   "icons-pato/app-192.png", "icons-pato/app-512.png", "icons-pato/app-maskable-512.png",
   "icons-pato/face-a-face.webp", "icons-pato/pato-cash.webp", "icons-pato/finelio.webp",
   "icons-pato/pato-pong-icon.webp", "icons-pato/assistant-maison-logo.webp", "icons-pato/entrenous.webp",
   "icons-pato/ascens-logo.webp", "icons-pato/encore_la.webp", "icons-pato/patolife.webp",
   "icons-pato/loopamove.webp", "icons-pato/melovia.webp", "icons-pato/pato-meteo.webp",
-  "icons-pato/mon_arbre.webp", "icons-pato/pulse_game.webp"
+  "icons-pato/mon_arbre.webp", "icons-pato/pulse_game.webp", "icons-pato/prospectelio.webp", "icons-pato/video-pato-apps.webp"
 ];
 
 self.addEventListener("install", event => {

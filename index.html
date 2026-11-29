@@ -348,6 +348,111 @@ header p {
     to { transform: translateX(120%); }
 }
 
+/* Lien vers la vidéo de présentation : une vignette avec un bouton ▶ dont l'anneau
+   « respire » trois fois au chargement, puis plus rien ne bouge. */
+.video-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.video-link__thumb {
+    position: relative;
+    flex-shrink: 0;
+    width: 176px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(17, 19, 26, 0.16);
+}
+
+.video-link__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.video-link__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin: -23px 0 0 -23px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.94);
+    color: var(--pato-blue);
+    box-shadow: 0 6px 18px rgba(17, 19, 26, 0.25);
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.video-link__play svg {
+    width: 18px;
+    height: 18px;
+    margin-left: 3px;
+}
+
+.video-link__play::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.9);
+    opacity: 0;
+    animation: video-breathe 1.6s ease-out 1s 3 both;
+}
+
+.video-link__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+}
+
+.video-link__text strong {
+    margin: 0;
+    color: var(--ink);
+    font-size: 17px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.video-link__text small {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.video-link:hover .video-link__thumb img,
+.video-link:focus-visible .video-link__thumb img {
+    transform: scale(1.05);
+}
+
+.video-link:hover .video-link__play,
+.video-link:focus-visible .video-link__play {
+    color: white;
+    background: var(--pato-blue);
+    transform: scale(1.08);
+}
+
+@keyframes video-breathe {
+    from {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    to {
+        transform: scale(1.9);
+        opacity: 0;
+    }
+}
+
 .pato-guide {
     margin: 10px 0 26px;
     padding: 28px;
@@ -422,6 +527,33 @@ header p {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
+}
+
+/* A suggested app in the guide: icon, name and a short line, on two lines. */
+.intent-result--app {
+    flex: 1 1 250px;
+    gap: 12px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 18px;
+}
+
+.intent-result__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+.intent-result__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.intent-result__phrase {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.75;
 }
 
 .guide-result {
@@ -973,6 +1105,10 @@ html[data-theme="dark"] .card a:hover {
     .duo-badge__screen--right {
         animation: none;
     }
+
+    .video-link__play::before {
+        display: none;
+    }
 }
 </style>
 </head>
@@ -1003,6 +1139,18 @@ html[data-theme="dark"] .card a:hover {
             <p>
                 Des applications simples, élégantes et pensées pour rendre service sans transformer l’iPhone en tableau de bord d’Airbus. Ici, le premium reste lisible, humain et légèrement espiègle.
             </p>
+            <a class="video-link" href="https://youtu.be/EahTTB2IeoA" target="_blank" rel="noopener noreferrer" aria-label="Découvrir les apps en vidéo, sur YouTube, 1 minute 07 (nouvel onglet)">
+                <span class="video-link__thumb">
+                    <img src="icons-pato/video-pato-apps.webp" width="480" height="270" loading="lazy" decoding="async" alt="">
+                    <span class="video-link__play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
+                    </span>
+                </span>
+                <span class="video-link__text">
+                    <strong>Découvrir les apps en vidéo</strong>
+                    <small>YouTube · 1 min 07</small>
+                </span>
+            </a>
         </div>
         <div class="panel-card stat-card">
             <div>
@@ -1025,17 +1173,10 @@ html[data-theme="dark"] .card a:hover {
         <h2 id="pato-guide-title">Que voulez-vous faire aujourd’hui ?</h2>
         <p>Choisissez une envie, nous vous orientons vers les applications les plus utiles. Rien n’est envoyé : ce choix reste sur votre appareil.</p>
         <div class="intent-options" aria-label="Choisir une intention">
-            <button class="intent-option" type="button" data-intent="bouger" aria-pressed="false">Bouger dehors</button>
-            <button class="intent-option" type="button" data-intent="sortie" aria-pressed="false">Préparer une sortie</button>
-            <button class="intent-option" type="button" data-intent="animal" aria-pressed="false">Prendre soin d’un animal</button>
-            <button class="intent-option" type="button" data-intent="epargne" aria-pressed="false">Comprendre mon épargne</button>
-            <button class="intent-option" type="button" data-intent="vente" aria-pressed="false">Tenir une petite vente</button>
-            <button class="intent-option" type="button" data-intent="proche" aria-pressed="false">Rassurer un proche</button>
-            <button class="intent-option" type="button" data-intent="famille" aria-pressed="false">Explorer mon histoire familiale</button>
-            <button class="intent-option" type="button" data-intent="souvenirs" aria-pressed="false">Partager mes souvenirs</button>
-            <button class="intent-option" type="button" data-intent="detente" aria-pressed="false">Me détendre</button>
-            <button class="intent-option" type="button" data-intent="duo" aria-pressed="false">Jouer à deux</button>
-            <button class="intent-option" type="button" data-intent="maison" aria-pressed="false">Piloter ma maison</button>
+            <button class="intent-option" type="button" data-intent="jouer" aria-pressed="false">Me détendre et jouer</button>
+            <button class="intent-option" type="button" data-intent="bouger" aria-pressed="false">Sortir et bouger</button>
+            <button class="intent-option" type="button" data-intent="proches" aria-pressed="false">Ma famille et mes proches</button>
+            <button class="intent-option" type="button" data-intent="quotidien" aria-pressed="false">Gérer mon quotidien</button>
         </div>
         <div class="guide-result" id="guide-result" aria-live="polite" hidden>
             <p id="guide-result-text"></p>
@@ -1051,6 +1192,24 @@ html[data-theme="dark"] .card a:hover {
     </section>
 
     <section class="apps" id="apps">
+
+        <!-- Prospectelio n'est pas encore sur l'App Store : pas de data-app-id, la carte reste donc hors du tri et des favoris.
+             data-guide-id lui permet quand même d'apparaître dans « Que voulez-vous faire aujourd'hui ? ». -->
+        <div class="card card--soon" data-guide-id="prospectelio" data-app-name="Prospectelio" data-app-page="prospectelio-marketing.html">
+            <div class="icon-wrap">
+                <img class="icon" src="icons-pato/prospectelio.webp" width="76" height="76" loading="lazy" decoding="async" alt="Icône Prospectelio">
+            </div>
+            <h2>Prospectelio</h2>
+            <p>
+                Votre prospection, enfin organisée : vos listes deviennent
+                des fiches prêtes à appeler, avec comptes rendus, relances
+                et affaires. Appelez. Notez. Relancez. Signez.
+            </p>
+            <div class="card-actions">
+                <span class="soon-badge">Bientôt disponible</span>
+                <a class="details-link" href="prospectelio-marketing.html" aria-label="En savoir plus sur Prospectelio">En savoir plus</a>
+            </div>
+        </div>
 
         <div class="card" data-app-id="face-a-face" data-app-name="Face à Face" data-app-page="face-a-face-marketing.html">
             <button class="favorite-button" type="button" aria-pressed="false" aria-label="Ajouter Face à Face aux favoris">♡</button>
@@ -1400,49 +1559,41 @@ window.addEventListener("load", () => {
 });
 
 const guideRecommendations = {
+    // Four broad themes, each app in exactly one: a new app joins a theme instead of adding a button.
+    jouer: {
+        message: "Pour une soirée à deux, un défi de quelques secondes ou une pause lecture, voici de quoi souffler.",
+        apps: [
+            { id: "face-a-face", phrase: "Répondez en secret, pensez-vous pareil ?" },
+            { id: "pulse", phrase: "Touchez au moment parfait" },
+            { id: "pato-pong", phrase: "Le classique de la balle, revisité" },
+            { id: "patolife", phrase: "L’univers du blog Pato" }
+        ]
+    },
     bouger: {
-        message: "Pour une envie de bouger, composez un parcours puis choisissez le meilleur créneau.",
-        apps: ["loopa", "meteo"]
+        message: "Pour une marche, une course, une sortie vélo ou une journée d’escalade, préparez le parcours et le bon moment.",
+        apps: [
+            { id: "loopa", phrase: "Des boucles autour de chez vous" },
+            { id: "ascens", phrase: "Salles, blocs et falaises proches" },
+            { id: "meteo", phrase: "Le meilleur créneau pour sortir" }
+        ]
     },
-    sortie: {
-        message: "Pour préparer une sortie, repérez le terrain, imaginez votre boucle et vérifiez les conditions.",
-        apps: ["ascens", "loopa", "meteo"]
+    proches: {
+        message: "Pour veiller sur ceux qui comptent, garder vos souvenirs et transmettre votre histoire.",
+        apps: [
+            { id: "toujours", phrase: "Rassurer un proche chaque jour" },
+            { id: "entrenous", phrase: "Vos souvenirs, en cercle privé" },
+            { id: "arbre-familial", phrase: "Votre histoire familiale" },
+            { id: "melovia", phrase: "La vie de vos animaux" }
+        ]
     },
-    animal: {
-        message: "Pour garder l’essentiel de la vie de votre compagnon bien organisé, Melovia est le bon point de départ.",
-        apps: ["melovia"]
-    },
-    epargne: {
-        message: "Pour comprendre ce que vos placements vous rapportent vraiment, commencez avec Finelio.",
-        apps: ["finelio"]
-    },
-    vente: {
-        message: "Pour une brocante, un marché ou une fête d’association, Pato Cash calcule vos ventes et prépare le bilan de la journée.",
-        apps: ["pato-cash"]
-    },
-    proche: {
-        message: "Pour installer un repère simple et rassurant avec ceux qui comptent, découvrez Toujours Là.",
-        apps: ["toujours"]
-    },
-    famille: {
-        message: "Pour explorer les générations et transmettre les souvenirs qui comptent, découvrez Arbre familial.",
-        apps: ["arbre-familial"]
-    },
-    souvenirs: {
-        message: "Pour garder les moments importants et les partager dans un cercle privé, découvrez EntreNous.",
-        apps: ["entrenous"]
-    },
-    detente: {
-        message: "Pour une pause plus calme ou un défi de quelques secondes, voici vos compagnons Pato.",
-        apps: ["patolife", "pulse", "pato-pong"]
-    },
-    duo: {
-        message: "Pour une soirée entre amis, en couple ou en famille, Face à Face vous fait répondre en secret, puis révèle si vous pensez pareil.",
-        apps: ["face-a-face"]
-    },
-    maison: {
-        message: "Pour garder vos appareils Home Assistant à portée de main, Ma Maison est faite pour ça.",
-        apps: ["am"]
+    quotidien: {
+        message: "Pour vos comptes, vos ventes, votre activité ou votre maison, des outils simples qui font gagner du temps.",
+        apps: [
+            { id: "finelio", phrase: "Comprendre votre épargne" },
+            { id: "pato-cash", phrase: "Calculette, caisse et courses" },
+            { id: "prospectelio", phrase: "Organiser votre prospection" },
+            { id: "am", phrase: "Piloter Home Assistant" }
+        ]
     }
 };
 
@@ -1529,17 +1680,36 @@ function showRecommendation(intent) {
     guideResultText.textContent = recommendation.message;
     guideResultLinks.replaceChildren();
 
-    recommendation.apps.forEach(appID => {
+    recommendation.apps.forEach(({ id: appID, phrase }) => {
         // Cards not yet on the App Store have no data-app-id, only a data-guide-id.
         const card = getCard(appID) ?? document.querySelector(`.card[data-guide-id="${appID}"]`);
         if (!card) {
             return;
         }
 
+        // The app's icon, its name, then a short line saying what it is for.
         const link = document.createElement("a");
-        link.className = "intent-result";
+        link.className = "intent-result intent-result--app";
         link.href = card.dataset.appPage;
-        link.textContent = card.dataset.appName;
+
+        const icon = document.createElement("img");
+        icon.className = "intent-result__icon";
+        icon.src = card.querySelector(".icon").getAttribute("src");
+        icon.width = 40;
+        icon.height = 40;
+        icon.alt = "";
+        icon.decoding = "async";
+
+        const text = document.createElement("span");
+        text.className = "intent-result__text";
+        const name = document.createElement("strong");
+        name.textContent = card.dataset.appName;
+        const line = document.createElement("span");
+        line.className = "intent-result__phrase";
+        line.textContent = card.classList.contains("card--soon") ? `${phrase} · Bientôt disponible` : phrase;
+        text.append(name, line);
+
+        link.append(icon, text);
         guideResultLinks.append(link);
     });
 
@@ -1568,8 +1738,11 @@ renderFavorites();
 
 try {
     const savedIntent = JSON.parse(localStorage.getItem(intentStorageKey));
-    if (typeof savedIntent === "string") {
+    if (typeof savedIntent === "string" && guideRecommendations[savedIntent]) {
         showRecommendation(savedIntent);
+    } else if (savedIntent !== null) {
+        // A choice from the former twelve-button guide: forget it, the guide starts without a theme.
+        localStorage.removeItem(intentStorageKey);
     }
 } catch {
     // The guide starts without a preselected intention when browser storage is unavailable.
