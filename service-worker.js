@@ -1,4 +1,4 @@
-const CACHE_NAME = "pato-apps-v20";
+const CACHE_NAME = "pato-apps-v21";
 const FILES_TO_CACHE = [
   "./", "index.html", "manifest.json", "offline.html",
   "AF_marketing.html", "AM_marketing.html", "EntreNous_marketing.html",

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Prospectelio — la prospection et le suivi client sur iPhone, iPad et Mac : importez vos listes, appelez, notez, relancez, suivez vos affaires et vos chiffres. Sans compte, vos données restent chez vous, synchronisées entre vos appareils par votre iCloud.">
+    <meta name="description" content="Prospectelio — la prospection et le suivi client sur iPhone, iPad et Mac : trouvez les entreprises de votre secteur, importez vos listes, appelez ou visitez, notez, relancez, suivez vos affaires et vos chiffres. Sans compte, vos données restent chez vous, synchronisées entre vos appareils par votre iCloud.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Pato Apps">
@@ -78,7 +78,7 @@
         .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
         .button:hover { transform: translateY(-2px); }
         .button-secondary { border: 1px solid var(--line); color: var(--navy); background: rgba(255, 255, 255, .7); }
-        .soon { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 22px; border: 2px dashed rgba(15, 191, 159, .55); border-radius: 12px; color: var(--navy); background: rgba(25, 227, 192, .08); font-size: 15px; font-weight: 800; }
+        .button-primary { color: #fff; background: #0a1447; box-shadow: 0 12px 28px rgba(15, 191, 159, .35); }
         .promise { display: flex; gap: 10px; align-items: baseline; margin: 28px 0 0; color: var(--muted); font-size: 14px; }
         .promise + .promise { margin-top: 10px; }
         .promise span { color: var(--mint); font-weight: 800; }
@@ -147,7 +147,7 @@
         footer { padding: 75px 0 38px; color: #d6defa; background: var(--navy-deep); }
         .footer-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding-bottom: 58px; }
         .footer-top h2 { max-width: 650px; margin-bottom: 0; color: #fff; font-size: clamp(31px, 4vw, 47px); font-weight: 800; line-height: 1.07; letter-spacing: -.04em; }
-        footer .soon { flex-shrink: 0; color: #fff; border-color: rgba(25, 227, 192, .6); background: rgba(255, 255, 255, .06); }
+        footer .button-primary { flex-shrink: 0; color: #0a1447; background: #fff; box-shadow: none; }
         .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 25px; border-top: 1px solid rgba(214, 222, 250, .2); font-size: 13px; }
         .footer-bottom a { color: var(--mint-bright); }
 
@@ -216,7 +216,8 @@
             }
             .hero::before, .hero::after { border-color: rgba(63, 232, 201, .2); }
             .button-secondary { color: var(--navy); background: rgba(17, 26, 61, .82); }
-            .soon { color: var(--navy); border-color: rgba(63, 232, 201, .5); background: rgba(63, 232, 201, .08); }
+            .button-primary { color: #0a1447; background: #19e3c0; box-shadow: 0 12px 28px rgba(25, 227, 192, .25); }
+            footer .button-primary { color: #0a1447; background: #fff; }
             .story { background: linear-gradient(135deg, #060c2e 0%, #0d2266 55%, #07574f 100%); }
             .honest { background: #0b1433; }
             footer { background: #050920; }
@@ -242,12 +243,13 @@
                     <p class="eyebrow">PROSPECTION &amp; SUIVI CLIENT</p>
                     <h1>Votre prospection, <span class="highlight">enfin organisée.</span></h1>
                     <p class="slogan">Appelez. Notez. Relancez. Signez.</p>
-                    <p class="lead">Prospectelio transforme vos listes de prospects en fiches prêtes à appeler. Notez chaque appel en quelques secondes, ne ratez plus une relance et suivez vos affaires jusqu’à la signature, depuis votre iPhone.</p>
+                    <p class="lead">Prospectelio trouve les entreprises de votre secteur et transforme vos listes de prospects en fiches prêtes à appeler ou à visiter. Notez chaque appel en quelques secondes, ne ratez plus une relance et suivez vos affaires jusqu’à la signature, depuis votre iPhone.</p>
                     <div class="actions">
-                        <span class="soon">Bientôt disponible sur l’App Store</span>
+                        <a class="button button-primary" href="https://apps.apple.com/app/prospectelio/id6840316438" target="_blank" rel="noopener noreferrer">Télécharger sur l’App Store</a>
                         <a class="button button-secondary" href="#fonctionnalites">Voir les fonctionnalités</a>
                     </div>
                     <p class="promise"><span>●</span> Vos listes Kompass, Lemlist, Excel ou CSV importées en quelques secondes, sans doublons.</p>
+                    <p class="promise"><span>●</span> Un métier, un rayon : les entreprises autour de vous deviennent des fiches, à visiter en tournée de prospection.</p>
                     <p class="promise"><span>●</span> Un appel, un compte rendu, une relance : l’écran Aujourd’hui vous dit qui rappeler.</p>
                     <p class="promise"><span>●</span> Affaires, carte, statistiques et export Excel pour savoir ce que votre prospection rapporte.</p>
                     <p class="promise"><span>●</span> Sans compte, sans publicité : vos fiches restent sur votre iPhone, votre iPad ou votre Mac.</p>
@@ -280,28 +282,33 @@
     <main>
         <section id="fonctionnalites">
             <div class="container">
-                <div class="intro"><p class="eyebrow">TOUT POUR VENDRE MIEUX</p><h2>De la première liste à la signature.</h2><p>Les gestes d’un bon commercial, rassemblés dans une seule application : importer, appeler, noter, relancer, conclure, et voir ce que ça rapporte.</p></div>
+                <div class="intro"><p class="eyebrow">TOUT POUR VENDRE MIEUX</p><h2>De la première liste à la signature.</h2><p>Les gestes d’un bon commercial, rassemblés dans une seule application : trouver, importer, appeler, visiter, noter, relancer, conclure, et voir ce que ça rapporte.</p></div>
                 <div class="feature-grid">
                     <article class="feature"><div class="feature-icon">⇣</div><h3>Importez vos listes</h3><p>Un export Kompass ou Lemlist, un tableau Excel ou CSV fait à la main : Prospectelio reconnaît les colonnes, vous les vérifiez, et vos fiches sont prêtes. Un nouvel import complète les fiches sans créer de doublons.</p></article>
                     <article class="feature"><div class="feature-icon">▤</div><h3>Vos fiches, rangées</h3><p>Entreprises, contacts et particuliers au même endroit. Filtrez par ville, activité, étape ou fichier importé, et triez par nom, par ville ou par dernier échange. Chaque fichier importé a sa page, pour appeler toute une liste d’un coup.</p></article>
+                    <article class="feature"><div class="feature-icon">⊙</div><h3>Les entreprises autour de vous</h3><p>Tapez un métier, coiffure, garage ou boulangerie, et choisissez un rayon : Prospectelio trouve les établissements ouverts du secteur dans l’annuaire public de l’État et en fait des fiches de prospects, déjà placées sur la carte, avec leur dirigeant.</p></article>
                     <article class="feature"><div class="feature-icon">⌕</div><h3>L’annuaire des entreprises</h3><p>Tapez un nom et une ville, ou un numéro SIRET : Prospectelio retrouve l’entreprise dans l’annuaire public de l’État et remplit sa fiche, adresse, activité et effectif compris.</p></article>
                     <article class="feature"><div class="feature-icon">▣</div><h3>Cartes de visite et contacts</h3><p>Scannez les cartes reçues en salon ou en rendez-vous : nom, fonction, téléphone et email se rangent tout seuls. Vous pouvez aussi reprendre les contacts de votre iPhone, avec leur LinkedIn.</p></article>
                     <article class="feature"><div class="feature-icon">◉</div><h3>Photos et logos</h3><p>Une photo pour chaque contact, un logo pour chaque entreprise : vos listes deviennent colorées et vous reconnaissez vos fiches d’un coup d’œil.</p></article>
                     <article class="feature"><div class="feature-icon">↗</div><h3>Prospects et clients</h3><p>Suivez chaque prospect étape par étape : à contacter, contacté, intéressé, proposition envoyée. Un geste suffit pour le passer en client, et le motif d’un refus est conservé.</p></article>
                     <article class="feature"><div class="feature-icon">☎</div><h3>Appelez, notez</h3><p>Touchez un numéro pour appeler. À la fin de l’appel, un compte rendu rapide vous attend : répondeur, à rappeler, intéressé, rendez-vous pris… La relance se programme toute seule, week-ends exclus.</p></article>
+                    <article class="feature"><div class="feature-icon">@</div><h3>Des emails prêts à partir</h3><p>Premier contact, relance, suite de rendez-vous, envoi de devis : choisissez un modèle, il se remplit avec le prénom et l’entreprise de votre contact. Une fois envoyé, l’email s’ajoute tout seul à l’historique.</p></article>
                     <article class="feature"><div class="feature-icon">⟳</div><h3>La session d’appels</h3><p>Enchaînez vos appels de prospection, une fiche après l’autre, sans revenir à la liste. Un bilan récapitule ensuite vos appels, vos rendez-vous et vos relances.</p></article>
+                    <article class="feature"><div class="feature-icon">↻</div><h3>La tournée de prospection</h3><p>Sur le terrain, à pied en ville ou en voiture à la campagne : vos prospects vous sont proposés en spirale autour de vous, anneau après anneau, sans revenir sur vos pas. L’itinéraire et le dirigeant à demander sont à portée de main.</p></article>
+                    <article class="feature"><div class="feature-icon">⚑</div><h3>Chaque visite notée</h3><p>Rendez-vous pris, intéressé, absent : un geste après chaque visite. Le rendez-vous part dans votre agenda, le prospect avance d’étape, et les fiches visitées passent en gris sur la carte : vous voyez le secteur déjà couvert.</p></article>
                     <article class="feature"><div class="feature-icon">◷</div><h3>L’écran Aujourd’hui</h3><p>Les actions du jour, celles en retard, les fiches restées sans suite et celles jamais contactées : chaque matin, vous savez par où commencer.</p></article>
                     <article class="feature"><div class="feature-icon">◌</div><h3>Un objectif chaque semaine</h3><p>Fixez le nombre d’actions à mener : un anneau se remplit au fil de la semaine, comme celui de l’app Activité, et une flèche verte vous montre quand vous faites mieux que la semaine dernière.</p></article>
                     <article class="feature"><div class="feature-icon">✺</div><h3>Vos victoires fêtées</h3><p>Une affaire signée, un prospect qui devient client : Prospectelio le fête avec vous, confettis compris. La prospection apporte beaucoup de refus, les oui méritent d’être marqués.</p></article>
                     <article class="feature"><div class="feature-icon">☼</div><h3>Un mot pour chaque journée</h3><p>Le message d’accueil suit votre journée : un retard à rattraper, des appels prévus, l’objectif atteint, un lundi qui commence. Toujours pour encourager, jamais pour culpabiliser.</p></article>
                     <article class="feature"><div class="feature-icon">✓</div><h3>Actions et rappels</h3><p>Appels, emails, rendez-vous, devis, relances : planifiez vos actions avec une date et une heure. Une notification vous prévient au bon moment.</p></article>
                     <article class="feature"><div class="feature-icon">◎</div><h3>Préparez vos rendez-vous</h3><p>Avant un rendez-vous, tout tient sur une page : quand et où, l’itinéraire, l’interlocuteur, l’historique des échanges et les points clés de la fiche, pour arriver prêt.</p></article>
-                    <article class="feature"><div class="feature-icon">✦</div><h3>L’essentiel d’une fiche</h3><p>« Résumer cette fiche » montre d’un coup d’œil le dernier échange, la prochaine action, les affaires en cours et vos notes les plus utiles, choisies par l’iPhone lui-même, sans rien envoyer sur Internet.</p></article>
+                    <article class="feature"><div class="feature-icon">✦</div><h3>L’essentiel d’une fiche</h3><p>« Résumer cette fiche » montre d’un coup d’œil le dernier échange, la prochaine action, les affaires en cours et vos notes utiles, sans rien envoyer sur Internet.</p></article>
                     <article class="feature"><div class="feature-icon">€</div><h3>Vos affaires</h3><p>Pour chaque opportunité, un montant, une étape et une date de signature prévue. Le total de vos affaires en cours s’affiche sur l’écran Aujourd’hui.</p></article>
                     <article class="feature"><div class="feature-icon">★</div><h3>Le suivi de vos clients</h3><p>Choisissez à quel rythme garder le contact avec chaque client. Prospectelio vous signale ceux qui sont sans nouvelles depuis trop longtemps.</p></article>
                     <article class="feature"><div class="feature-icon">⌖</div><h3>La carte et « Autour de moi »</h3><p>Vos fiches sur une carte, en couleur selon leur relation. En déplacement, touchez « Autour de moi » pour voir les plus proches et lancer l’itinéraire.</p></article>
                     <article class="feature"><div class="feature-icon">▥</div><h3>Vos statistiques</h3><p>Chiffre d’affaires gagné mois par mois, taux de réussite, entonnoir de vos prospects, activité de la semaine et résultats par fichier importé : vous voyez quelle liste rapporte le plus.</p></article>
                     <article class="feature"><div class="feature-icon">⇅</div><h3>L’export Excel</h3><p>Toutes vos fiches, actions et affaires dans un classeur Excel, ou seulement la liste filtrée. Le classeur se réimporte dans l’application, sur cet iPhone ou un autre, sans doublons.</p></article>
+                    <article class="feature"><div class="feature-icon">⎙</div><h3>Partagez une fiche en PDF</h3><p>Transmettez une fiche à un collègue en une page claire, à vos couleurs : coordonnées, contacts, affaires et derniers échanges. Vous choisissez ce qu’elle contient, et vos notes personnelles restent privées.</p></article>
                     <article class="feature"><div class="feature-icon">✎</div><h3>Vos propres champs</h3><p>Produit, service, projet : ajoutez les champs utiles à votre métier. Ils apparaissent dans chaque action et se remplissent aussi depuis vos classeurs.</p></article>
                     <article class="feature"><div class="feature-icon">✋</div><h3>« Ne plus contacter »</h3><p>Un prospect ne veut plus être sollicité ? Marquez-le : son historique reste consultable, mais aucune nouvelle action ne peut être programmée.</p></article>
                     <article class="feature"><div class="feature-icon">⛁</div><h3>Synchronisé et sauvegardé</h3><p>Vos fiches passent de votre iPhone à votre iPad ou votre Mac par votre iCloud, sans rien faire. Chaque jour, une copie de toutes vos fiches, avec leurs photos et logos, s’enregistre aussi dans votre iCloud Drive.</p></article>
@@ -309,6 +316,7 @@
                     <article class="feature"><div class="feature-icon">▭</div><h3>Pensée pour tous les écrans</h3><p>iPhone, iPhone Duo, iPad ou Mac avec puce Apple Silicon : sur grand écran, la liste et la fiche s’affichent côte à côte. Quatre couleurs au choix pour l’application.</p></article>
                     <article class="feature"><div class="feature-icon">◔</div><h3>Calendrier, widgets et Siri</h3><p>Vos rendez-vous se copient dans l’app Calendrier, vos actions du jour s’affichent en widget, et Siri vous annonce votre journée ou ajoute une action à la voix.</p></article>
                     <article class="feature"><div class="feature-icon">?</div><h3>Un guide intégré</h3><p>Un doute ? Le guide, rangé en chapitres dans les réglages, explique chaque fonction pas à pas.</p></article>
+                    <article class="feature"><div class="feature-icon">♡</div><h3>Gratuite, vraiment</h3><p>Ni publicité, ni abonnement, ni fonction payante : tout est inclus. Si le cœur vous en dit, vous pouvez offrir un café au développeur, depuis les réglages.</p></article>
                 </div>
             </div>
         </section>
@@ -318,7 +326,7 @@
                 <div><p class="eyebrow">UNE JOURNÉE DE PROSPECTION</p><h2>De la liste du matin aux chiffres du soir.</h2><p class="story-copy">Pas de logiciel compliqué ni de formation : votre iPhone suffit pour prospecter, relancer et savoir où vous en êtes.</p></div>
                 <div class="steps">
                     <div class="step"><div class="step-number">01</div><div><h3>Le matin, préparez</h3><p>Importez votre nouvelle liste ou ouvrez l’écran Aujourd’hui : vos rappels, vos rendez-vous et les fiches à relancer vous attendent.</p></div></div>
-                    <div class="step"><div class="step-number">02</div><div><h3>Dans la journée, appelez</h3><p>Lancez une session d’appels. Après chaque appel, un compte rendu en deux touches, et la relance se programme toute seule.</p></div></div>
+                    <div class="step"><div class="step-number">02</div><div><h3>Dans la journée, appelez ou visitez</h3><p>Lancez une session d’appels, ou partez en tournée de prospection autour de vous. Après chaque appel ou visite, un compte rendu en deux touches, et la suite se programme toute seule.</p></div></div>
                     <div class="step"><div class="step-number">03</div><div><h3>Le soir, faites le point</h3><p>Regardez votre anneau de la semaine, puis les statistiques : affaires en cours, chiffre gagné, avancées de vos prospects. Et exportez le tout vers Excel si besoin.</p></div></div>
                 </div>
             </div>
@@ -329,7 +337,7 @@
                 <div class="intro"><p class="eyebrow">POUR QUI ?</p><h2>Pour ceux qui vendent eux-mêmes.</h2><p>Prospectelio accompagne les indépendants et les petites équipes qui prospectent au téléphone et sur le terrain, sans la lourdeur d’un logiciel de gestion commerciale.</p></div>
                 <div class="audience-grid">
                     <article class="audience"><div class="audience-emoji">🧰</div><h3>Indépendants et artisans</h3><p>Trouver de nouveaux chantiers et garder le contact avec vos clients.</p></article>
-                    <article class="audience"><div class="audience-emoji">🚗</div><h3>Commerciaux terrain</h3><p>Vos tournées, vos visites et les prospects autour de vous.</p></article>
+                    <article class="audience"><div class="audience-emoji">🚗</div><h3>Commerciaux terrain</h3><p>Vos tournées de prospection, vos visites et les entreprises autour de vous.</p></article>
                     <article class="audience"><div class="audience-emoji">💼</div><h3>Consultants et freelances</h3><p>Des relances suivies et des propositions qui ne tombent pas dans l’oubli.</p></article>
                     <article class="audience"><div class="audience-emoji">🏪</div><h3>TPE et petites agences</h3><p>Un suivi commercial simple, tenu par la personne qui vend.</p></article>
                 </div>
@@ -343,10 +351,10 @@
                         <p class="eyebrow">EN TOUTE TRANSPARENCE</p>
                         <h2>Ce que Prospectelio ne fait pas.</h2>
                         <p>Pour bien choisir, mieux vaut connaître ses limites. Prospectelio est l’outil d’une personne qui prospecte, pas un logiciel de gestion commerciale pour toute une entreprise.</p>
-                        <p class="privacy"><strong>Vos données restent chez vous.</strong> Pas de compte, pas de publicité : vos fiches, vos appels et vos affaires sont enregistrés sur vos appareils et dans votre iCloud privé, que Pato apps ne peut pas lire. Seules deux recherches passent par Internet : celle des adresses sur la carte, par le service de cartes d’Apple, et celle d’une entreprise dans l’annuaire public de l’État, qui ne reçoit que le nom ou le SIRET tapé. Votre position ne quitte pas votre appareil. Vous restez responsable des données de vos prospects : la mention « Ne plus contacter » vous aide à respecter leur refus.</p>
+                        <p class="privacy"><strong>Vos données restent chez vous.</strong> Pas de compte, pas de publicité : vos fiches, vos appels et vos affaires sont enregistrés sur vos appareils et dans votre iCloud privé, que Pato apps ne peut pas lire. Seules deux recherches passent par Internet : celle des adresses sur la carte, par le service de cartes d’Apple, et celle des entreprises dans l’annuaire public de l’État, qui ne reçoit que le nom ou le SIRET tapé, ou, autour de vous, votre position arrondie à une centaine de mètres, le rayon et l’activité. Votre position n’est jamais enregistrée. Vous restez responsable des données de vos prospects : la mention « Ne plus contacter » vous aide à respecter leur refus.</p>
                     </div>
                     <ul>
-                        <li>Il ne fournit pas de fichiers de prospects : vous importez vos propres listes, achetées ou constituées par vos soins.</li>
+                        <li>Il ne vend pas de fichiers de prospects : il trouve les entreprises de votre secteur dans l’annuaire public, avec leur adresse et leur dirigeant, mais sans téléphone ni email. Pour le reste, vous importez vos propres listes.</li>
                         <li>Il n’envoie pas d’emails en masse et ne fait pas d’automatisation marketing.</li>
                         <li>Il ne rédige ni devis ni factures, et ne tient pas de comptabilité : il vous rappelle seulement de les envoyer et de les relancer.</li>
                         <li>Il n’est pas fait pour une équipe : pas de partage de fiches entre collègues. Vos fiches se synchronisent seulement entre vos propres appareils, avec votre compte iCloud.</li>
@@ -358,7 +366,7 @@
     </main>
 
     <footer>
-        <div class="container"><div class="footer-top"><h2>Prospectez, relancez, signez : tout votre suivi commercial tient dans votre poche.</h2><span class="soon">Bientôt disponible sur l’App Store</span></div><div class="footer-bottom"><span>© 2026 Prospectelio · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a></span><span><a href="#fonctionnalites">Fonctionnalités</a> · <a href="prospectelio-assistance.html">Assistance</a> · <a href="prospectelio-confidentialite.html">Confidentialité</a></span></div></div>
+        <div class="container"><div class="footer-top"><h2>Prospectez, relancez, signez : tout votre suivi commercial tient dans votre poche.</h2><a class="button button-primary" href="https://apps.apple.com/app/prospectelio/id6840316438" target="_blank" rel="noopener noreferrer">Télécharger sur l’App Store</a></div><div class="footer-bottom"><span>© 2026 Prospectelio · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a></span><span><a href="#fonctionnalites">Fonctionnalités</a> · <a href="prospectelio-assistance.html">Assistance</a> · <a href="prospectelio-confidentialite.html">Confidentialité</a></span></div></div>
     </footer>
     <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
 </body>
