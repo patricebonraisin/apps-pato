@@ -278,6 +278,15 @@ header p {
     font-weight: 700;
 }
 
+.stat-card .free-tag {
+    display: block;
+    margin-top: 6px;
+    color: #FFC48F;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
 .stat-card .compat-note {
     display: block;
     margin-top: 8px;
@@ -811,6 +820,76 @@ header p {
     font-size: 12px;
 }
 
+/* Mot de fin sur la gratuité : texte centré, sans carte, pour garder la page épurée. */
+.free-note {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0 0 8px;
+    text-align: center;
+}
+
+/* Séparation avec le footer : un trait dégradé qui s'efface aux extrémités, avec un point orange au centre. */
+.free-note__divider {
+    position: relative;
+    width: min(280px, 70%);
+    height: 2px;
+    margin: 56px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(52,84,195,0.55) 30%, rgba(250,151,72,0.75) 70%, transparent);
+}
+
+.free-note__divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--pato-orange);
+    box-shadow: 0 0 0 5px rgba(250,151,72,0.15);
+}
+
+.free-note__cup {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 26px;
+    opacity: 0.85;
+}
+
+.free-note h2 {
+    margin: 0 0 14px;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+.free-note p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.free-note a {
+    color: var(--pato-blue);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(52,84,195,0.3);
+    transition: border-color 0.2s ease;
+}
+
+.free-note a:hover {
+    border-bottom-color: var(--pato-blue);
+}
+
+.free-note a:focus-visible {
+    outline: 3px solid rgba(250,151,72,0.75);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 footer {
     display: flex;
     flex-direction: column;
@@ -987,6 +1066,15 @@ html[data-theme="dark"] .install-prompt {
 
 html[data-theme="dark"] footer { color: #c0c7d6; }
 
+html[data-theme="dark"] .free-note a {
+    color: #A9B7FF;
+    border-bottom-color: rgba(169,183,255,0.35);
+}
+
+html[data-theme="dark"] .free-note a:hover {
+    border-bottom-color: #A9B7FF;
+}
+
 html[data-theme="dark"] .card {
     border-color: rgba(255,255,255,0.14);
 }
@@ -1156,6 +1244,7 @@ html[data-theme="dark"] .card a:hover {
             <div>
                 <span id="apps-count">15</span>
                 <small>apps publiées dans la collection sur l'App Store</small>
+                <small class="free-tag">Toutes gratuites</small>
                 <small class="compat-note">Compatible iPhone 11 ou plus récent • iOS 26 requis (iOS 27 pour Face à Face)</small>
                 <div class="duo-badge">
                     <svg class="duo-badge__icon" viewBox="0 0 22 16" aria-hidden="true" focusable="false">
@@ -1450,6 +1539,17 @@ html[data-theme="dark"] .card a:hover {
             </div>
         </div>
 
+    </section>
+
+    <section class="free-note" aria-labelledby="free-note-title">
+        <span class="free-note__cup" aria-hidden="true">☕</span>
+        <h2 id="free-note-title" class="gradient-text">Gratuites par choix, exigeantes par nature.</h2>
+        <p>
+            Je développe mes applications avec passion et exigence, pour que chacun puisse en profiter librement.
+            La qualité n’a pas forcément besoin d’un prix. Et si l’envie de m’offrir un café vous prend,
+            <a href="prospectelio-marketing.html#cafe">Prospectelio</a> le permet pour 0,99&nbsp;€. Rien d’obligatoire, juste un sourire.
+        </p>
+        <div class="free-note__divider" aria-hidden="true"></div>
     </section>
     </main>
 
