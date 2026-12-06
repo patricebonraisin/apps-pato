@@ -19,16 +19,14 @@
     <link rel="apple-touch-icon" href="accueil.png">
     <script>
         (function () {
-            let storedTheme = null;
+            // The theme always follows the device setting; forget any choice saved by the former toggle.
             try {
-                storedTheme = localStorage.getItem("pato-apps-theme");
+                localStorage.removeItem("pato-apps-theme");
             } catch {
-                storedTheme = null;
+                // Nothing to forget when browser storage is unavailable.
             }
 
-            const theme = storedTheme === "light" || storedTheme === "dark"
-                ? storedTheme
-                : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            const theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
             document.documentElement.setAttribute("data-theme", theme);
 
@@ -96,35 +94,6 @@ header {
     position: relative;
     text-align: center;
     padding: 34px 0 54px;
-}
-
-.theme-toggle {
-    position: absolute;
-    top: 18px;
-    right: 4px;
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    border: 1px solid rgba(52, 84, 195, 0.12);
-    border-radius: 50%;
-    background: rgba(255,255,255,0.76);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    box-shadow: var(--shadow-soft);
-    font-size: 19px;
-    line-height: 1;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.theme-toggle:hover {
-    transform: translateY(-2px);
-}
-
-.theme-toggle:focus-visible {
-    outline: 3px solid rgba(250,151,72,0.75);
-    outline-offset: 3px;
 }
 
 .badge {
@@ -1053,7 +1022,6 @@ html[data-theme="dark"] body::before {
 }
 
 html[data-theme="dark"] .badge,
-html[data-theme="dark"] .theme-toggle,
 html[data-theme="dark"] .secondary-action,
 html[data-theme="dark"] .panel-card,
 html[data-theme="dark"] .pato-guide,
@@ -1206,9 +1174,6 @@ html[data-theme="dark"] .card a:hover {
 <div class="page-shell">
 
     <header>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Activer le thème sombre">
-            <span aria-hidden="true">🌙</span>
-        </button>
         <div class="badge">Collection maison</div>
         <h1>Des apps <span class="mobile-title-break"></span>très utiles,<br><span class="gradient-text">avec une touche <span class="mobile-title-break"></span>très... "Pato"</span></h1>
         <p>
@@ -1848,9 +1813,6 @@ try {
     // The guide starts without a preselected intention when browser storage is unavailable.
 }
 
-const themeStorageKey = "pato-apps-theme";
-const themeToggle = document.getElementById("theme-toggle");
-const themeToggleIcon = themeToggle.querySelector("span");
 const prefersDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 function applyTheme(theme) {
@@ -1860,37 +1822,11 @@ function applyTheme(theme) {
     if (appIcon) {
         appIcon.href = theme === "dark" ? "accueil_dark.png" : "accueil.png";
     }
-
-    themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-    themeToggle.setAttribute("aria-label", theme === "dark" ? "Activer le thème clair" : "Activer le thème sombre");
-    themeToggleIcon.textContent = theme === "dark" ? "☀️" : "🌙";
 }
 
-applyTheme(document.documentElement.getAttribute("data-theme") || "light");
-
-themeToggle.addEventListener("click", () => {
-    const nextTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(nextTheme);
-
-    try {
-        localStorage.setItem(themeStorageKey, nextTheme);
-    } catch {
-        // The toggle still works for this visit when browser storage is unavailable.
-    }
-});
-
+// Follow the device's light/dark setting, including when it changes while the page is open.
 prefersDarkQuery.addEventListener("change", event => {
-    let hasManualTheme = false;
-
-    try {
-        hasManualTheme = localStorage.getItem(themeStorageKey) !== null;
-    } catch {
-        hasManualTheme = false;
-    }
-
-    if (!hasManualTheme) {
-        applyTheme(event.matches ? "dark" : "light");
-    }
+    applyTheme(event.matches ? "dark" : "light");
 });
 
 const updateButton = document.getElementById("update-button");
