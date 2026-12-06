@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Assistance de Miss Kiko, l’application d’histoires interactives pour les enfants de 6 à 12 ans : questions fréquentes et contact.">
+    <title>Assistance — Miss Kiko</title>
+    <style>
+        :root {
+            --canvas: #f3f5ff;
+            --card: #ffffff;
+            --sky: #2f7cf6;
+            --sky-bright: #5aa2ff;
+            --indigo: #3b2fa8;
+            --indigo-deep: #1d1660;
+            --accent: #5b4bdb;
+            --ink: #161a3a;
+            --muted: #5a6082;
+            --line: rgba(29, 22, 96, .12);
+            --shadow: 0 22px 55px rgba(29, 22, 96, .14);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+        }
+        a { color: var(--indigo); }
+        .container { width: min(780px, calc(100% - 40px)); margin: 0 auto; }
+
+        header { background: radial-gradient(circle at 88% 10%, rgba(90, 162, 255, .26) 0, transparent 32%), linear-gradient(135deg, #f8f9ff, #e8e6ff); border-bottom: 1px solid var(--line); }
+        nav { display: flex; align-items: center; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--indigo); font-weight: 700; text-decoration: none; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; background: #fff; box-shadow: 0 6px 16px rgba(29, 22, 96, .25); }
+        .wordmark { font-size: 20px; letter-spacing: -.02em; }
+        .intro { padding: 40px 0 56px; }
+        .eyebrow { margin: 0 0 14px; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .15em; }
+        h1 { margin: 0 0 18px; color: var(--indigo-deep); font-size: clamp(36px, 6vw, 54px); font-weight: 700; line-height: 1.05; letter-spacing: -.04em; }
+        .lead { margin: 0; color: var(--muted); font-size: 19px; }
+
+        .contact { margin: -28px 0 48px; padding: 28px 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+        .contact h2 { margin-bottom: 8px; }
+        .contact p { margin: 0 0 10px; }
+        .button { display: inline-flex; align-items: center; min-height: 48px; margin-top: 6px; padding: 0 22px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #2f7cf6 0%, #3b2fa8 100%); font-size: 15px; font-weight: 700; text-decoration: none; }
+
+        main section { padding-bottom: 30px; }
+        h2 { margin: 0 0 14px; color: var(--indigo); font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+        details { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+        summary { padding: 16px 20px; color: var(--indigo-deep); font-weight: 650; cursor: pointer; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::before { content: "+"; display: inline-block; width: 22px; color: var(--sky); font-weight: 800; }
+        details[open] summary::before { content: "–"; }
+        .answer { padding: 0 20px 16px 42px; }
+        .answer p { margin: 0 0 10px; }
+        .answer ol, .answer ul { margin: 0 0 10px; padding-left: 20px; }
+        .answer li { margin-bottom: 4px; }
+        .muted { color: var(--muted); font-size: 15px; }
+
+        .limits { padding: 24px 28px; border: 1px dashed rgba(47, 124, 246, .55); border-radius: 18px; background: var(--card); }
+        .limits p { margin: 0 0 12px; }
+        .limits ul { margin: 0; padding-left: 20px; }
+        .limits li { margin-bottom: 8px; }
+
+        footer { margin-top: 30px; padding: 30px 0 38px; color: #dcdaf8; background: var(--indigo-deep); font-size: 13px; }
+        footer a { color: var(--sky-bright); }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        /* Mode sombre : mêmes couleurs que la page de présentation. */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #0b0a26;
+                --card: #16143f;
+                --sky: #6aaeff;
+                --indigo: #d6d2ff;
+                --indigo-deep: #f0eeff;
+                --accent: #9d93ff;
+                --ink: #eceefa;
+                --muted: #aeb0d2;
+                --line: rgba(180, 170, 255, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            header { background: radial-gradient(circle at 88% 10%, rgba(90, 162, 255, .16) 0, transparent 32%), linear-gradient(135deg, #100e33, #1a1650); }
+            .limits { border-color: rgba(106, 174, 255, .5); }
+            footer { background: #07061c; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(20, 20, 35, 0.92);
+                color: #eef0fa;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/miss-kiko-assistance.html">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="brand" href="miss-kiko-marketing.html" aria-label="Miss Kiko, présentation"><img class="brand-mark" src="data:image/png;base64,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" alt=""><span class="wordmark">Miss Kiko</span></a>
+            </nav>
+            <div class="intro">
+                <p class="eyebrow">ASSISTANCE</p>
+                <h1>Besoin d’un coup de main ?</h1>
+                <p class="lead">Miss Kiko invite les enfants de 6 à 12 ans à vivre des histoires interactives : observer, choisir, résoudre une énigme et inventer la suite. Retrouvez ici les réponses aux questions les plus fréquentes. Si vous ne trouvez pas la vôtre, écrivez-nous.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="contact">
+            <h2>Nous écrire</h2>
+            <p>Une question, une idée, un souci ? Écrivez-nous à <a href="mailto:info@patoswitch.fr">info@patoswitch.fr</a> : Pato Switch lit chaque message et répond dès que possible.</p>
+            <p class="muted">Depuis l’application, touchez <strong>Pour les parents › Aide et assistance › Écrire un e-mail</strong>. Après une petite vérification parentale, le message indique déjà la version de l’application.</p>
+            <a class="button" href="mailto:info@patoswitch.fr?subject=Miss%20Kiko%20%E2%80%93%20Assistance">Écrire un e-mail</a>
+        </div>
+
+        <main>
+            <section>
+                <h2>Questions fréquentes</h2>
+
+                <details>
+                    <summary>Comment reprendre une aventure ?</summary>
+                    <div class="answer">
+                        <p>La progression est enregistrée automatiquement. Touchez <strong>Pause</strong> à tout moment, puis <strong>Reprendre l’aventure</strong> sur l’écran d’accueil : l’enfant retrouve l’étape où il s’était arrêté.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment changer d’histoire ou de niveau ?</summary>
+                    <div class="answer">
+                        <p>L’histoire et le niveau se choisissent avant de commencer. Pendant une aventure, touchez <strong>Recommencer avec d’autres choix</strong> sur l’écran d’accueil : l’aventure en cours est effacée et vous pouvez choisir à nouveau.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Quel niveau choisir ?</summary>
+                    <div class="answer">
+                        <p>Le niveau <strong>Découverte</strong> accompagne les 6–8 ans. Le niveau <strong>Exploration</strong> propose aux 9–12 ans des textes et des énigmes plus riches. N’hésitez pas à changer selon l’envie et l’aisance de l’enfant.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>L’enfant bloque sur une énigme</summary>
+                    <div class="answer">
+                        <p>Miss Kiko propose jusqu’à deux indices. Après un premier essai, le bouton <strong>Explique-moi la solution</strong> apparaît. Aucun point n’est perdu : se tromper fait partie de l’aventure.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>À quoi servent les mots soulignés ?</summary>
+                    <div class="answer">
+                        <p>Les mots un peu difficiles peuvent être touchés pour afficher une définition simple, adaptée à l’âge de l’enfant.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment fonctionne le carnet d’aventures ?</summary>
+                    <div class="answer">
+                        <p>Chaque fin d’histoire offre un autocollant, rangé dans <strong>Mon carnet d’aventures</strong>. À la fin, l’enfant peut aussi dessiner son idée avec le doigt ou l’Apple Pencil : le dessin est gardé avec l’autocollant.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>La voix de Miss Kiko semble robotique</summary>
+                    <div class="answer">
+                        <p>Le bouton <strong>Écouter Miss Kiko</strong> utilise les voix installées sur l’appareil. Pour une voix plus douce et plus naturelle, téléchargez une voix française de meilleure qualité :</p>
+                        <ol>
+                            <li>Ouvrez l’app <strong>Réglages</strong> de l’iPhone ou de l’iPad.</li>
+                            <li>Touchez <strong>Accessibilité</strong>, puis <strong>Contenu énoncé</strong>.</li>
+                            <li>Touchez <strong>Voix</strong>, puis <strong>Français</strong>.</li>
+                            <li>Choisissez une voix de France, par exemple <strong>Audrey</strong> ou <strong>Thomas</strong>.</li>
+                            <li>Touchez la version <strong>Améliorée</strong> ou <strong>Premium</strong> pour la télécharger. Elle est gratuite, mais pèse plusieurs centaines de Mo : connectez-vous de préférence en Wi-Fi.</li>
+                            <li>Revenez dans Miss Kiko : la nouvelle voix est utilisée automatiquement.</li>
+                        </ol>
+                        <p>Ces étapes figurent aussi dans la carte <strong>Une voix plus naturelle</strong> de la page <strong>Pour les parents</strong>.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment utiliser Miss Kiko sur un iPhone pliable ?</summary>
+                    <div class="answer">
+                        <p>Posez l’iPhone à moitié ouvert, comme un petit ordinateur : l’histoire s’affiche en haut et les choix en bas. Plié ou déplié à plat, l’aventure s’affiche sur un seul écran.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Faut-il une connexion Internet ?</summary>
+                    <div class="answer">
+                        <p>Non. Les histoires, les illustrations et la voix fonctionnent hors ligne, sans compte et sans publicité.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Où sont enregistrées les aventures ?</summary>
+                    <div class="answer">
+                        <p>Uniquement sur l’iPhone ou l’iPad, sans compte ni serveur Pato Switch. Consultez notre <a href="miss-kiko-confidentialite.html">politique de confidentialité</a> pour plus de détails.</p>
+                    </div>
+                </details>
+            </section>
+
+            <section>
+                <h2>Ce que Miss Kiko ne fait pas</h2>
+                <div class="limits">
+                    <p>Miss Kiko accompagne un moment d’histoire et d’imagination ; elle ne remplace ni la lecture partagée, ni l’école.</p>
+                    <ul>
+                        <li>Elle ne note pas l’enfant : aucun chronomètre, aucun score, aucun point perdu.</li>
+                        <li>Elle n’invente pas d’histoires avec une intelligence artificielle : chaque histoire, chaque énigme et chaque réponse est écrite à l’avance. Une nouvelle aventure tire simplement une autre énigme parmi celles prévues.</li>
+                        <li>Elle ne synchronise pas la progression entre plusieurs appareils : chaque iPhone ou iPad garde sa propre aventure.</li>
+                        <li>Elle n’a ni compte, ni publicité, ni achat intégré.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            © 2026 Miss Kiko · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a> · <a href="miss-kiko-confidentialite.html">Confidentialité</a> · <a href="miss-kiko-marketing.html">Présentation de l’application</a> · <a href="/">Pato Apps</a>
+        </div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>
