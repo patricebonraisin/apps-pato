@@ -29,11 +29,6 @@
             const theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
             document.documentElement.setAttribute("data-theme", theme);
-
-            const appIcon = document.querySelector('link[rel="apple-touch-icon"]');
-            if (appIcon && theme === "dark") {
-                appIcon.href = "accueil_dark.png";
-            }
         })();
     </script>
     <link rel="manifest" href="manifest.json">
@@ -1247,6 +1242,24 @@ html[data-theme="dark"] .card a:hover {
 
     <section class="apps" id="apps">
 
+        <!-- Miss Kiko n'est pas encore sur l'App Store : pas de data-app-id, la carte reste donc hors du tri et des favoris.
+             data-guide-id lui permet quand même d'apparaître dans « Que voulez-vous faire aujourd'hui ? ». -->
+        <div class="card card--soon" data-guide-id="miss-kiko" data-app-name="Miss Kiko" data-app-page="miss-kiko-marketing.html">
+            <div class="icon-wrap">
+                <img class="icon" src="icons-pato/miss-kiko.webp" width="76" height="76" loading="lazy" decoding="async" alt="Icône Miss Kiko">
+            </div>
+            <h2>Miss Kiko</h2>
+            <p>
+                Des histoires interactives pour les 6–12 ans : six univers,
+                des énigmes, des mots qui font grandir et une fin à inventer.
+                Observer. Choisir. Imaginer.
+            </p>
+            <div class="card-actions">
+                <span class="soon-badge">Bientôt disponible</span>
+                <a class="details-link" href="miss-kiko-marketing.html" aria-label="En savoir plus sur Miss Kiko">En savoir plus</a>
+            </div>
+        </div>
+
         <div class="card" data-app-id="prospectelio" data-app-name="Prospectelio" data-app-page="prospectelio-marketing.html">
             <button class="favorite-button" type="button" aria-pressed="false" aria-label="Ajouter Prospectelio aux favoris">♡</button>
             <div class="icon-wrap">
@@ -1628,6 +1641,7 @@ const guideRecommendations = {
     jouer: {
         message: "Pour une soirée à deux, un défi de quelques secondes ou une pause lecture, voici de quoi souffler.",
         apps: [
+            { id: "miss-kiko", phrase: "Des histoires à vivre avec les enfants" },
             { id: "face-a-face", phrase: "Répondez en secret, pensez-vous pareil ?" },
             { id: "pulse", phrase: "Touchez au moment parfait" },
             { id: "pato-pong", phrase: "Le classique de la balle, revisité" },
@@ -1817,11 +1831,6 @@ const prefersDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-
-    const appIcon = document.querySelector('link[rel="apple-touch-icon"]');
-    if (appIcon) {
-        appIcon.href = theme === "dark" ? "accueil_dark.png" : "accueil.png";
-    }
 }
 
 // Follow the device's light/dark setting, including when it changes while the page is open.
