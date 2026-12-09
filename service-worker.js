@@ -1,4 +1,4 @@
-const CACHE_NAME = "pato-apps-v22";
+const CACHE_NAME = "pato-apps-v23";
 const FILES_TO_CACHE = [
   "./", "index.html", "manifest.json", "offline.html",
   "AF_marketing.html", "AM_marketing.html", "EntreNous_marketing.html",
@@ -6,7 +6,7 @@ const FILES_TO_CACHE = [
   "ascens_marketing.html", "pato-life-blog-page.html", "melovia-blog-page.html",
   "finelio-blog-page.html", "loopa-move-blog-page.html", "page-marketing-encore-la.html",
   "Pato_meteo_MarketingPage.html", "pulse_marketing.html", "prospectelio-marketing.html",
-  "miss-kiko-marketing.html",
+  "miss-kiko-marketing.html", "relancelio-marketing.html",
   "ascens_privacy.html", "ascens_support.html", "Pato_meteo_PrivacyPolicy.html",
   "icons-pato/app-192.png", "icons-pato/app-512.png", "icons-pato/app-maskable-512.png",
   "icons-pato/face-a-face.webp", "icons-pato/pato-cash.webp", "icons-pato/finelio.webp",
@@ -14,7 +14,7 @@ const FILES_TO_CACHE = [
   "icons-pato/ascens-logo.webp", "icons-pato/encore_la.webp", "icons-pato/patolife.webp",
   "icons-pato/loopamove.webp", "icons-pato/melovia.webp", "icons-pato/pato-meteo.webp",
   "icons-pato/mon_arbre.webp", "icons-pato/pulse_game.webp", "icons-pato/prospectelio.webp", "icons-pato/video-pato-apps.webp",
-  "icons-pato/miss-kiko.webp"
+  "icons-pato/miss-kiko.webp", "icons-pato/relancelio.webp"
 ];
 
 self.addEventListener("install", event => {

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Relancelio — vos réclamations, remboursements et démarches enfin suivis, sur iPhone et iPad : un dossier par démarche, des courriers prêts à envoyer, des relances au bon moment et vos factures lues en un geste. Sans compte ni publicité, vos données restent chez vous et dans votre iCloud.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Pato Apps">
+    <meta property="og:title" content="Relancelio — Vos démarches, enfin suivies">
+    <meta property="og:description" content="Un dossier par démarche, des courriers prêts à envoyer et un rappel quand on tarde à vous répondre. Relancelio garde le fil, vous récupérez ce qui vous est dû.">
+    <meta property="og:url" content="https://www.patoswitch.fr/relancelio-marketing.html">
+    <meta property="og:image" content="https://www.patoswitch.fr/relancelio.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Relancelio — Vos démarches, enfin suivies</title>
+    <style>
+        /* Couleurs tirées de l’icône : du violet indigo au corail. */
+        :root {
+            --canvas: #f5f4fd;
+            --card: #ffffff;
+            --violet: #5b4ee8;
+            --violet-bright: #8f7dff;
+            --coral: #f57378;
+            --navy: #2a2470;
+            --navy-deep: #1b1650;
+            --pale: #efeafd;
+            --ink: #1b1840;
+            --muted: #5f5b80;
+            --line: rgba(42, 36, 112, .12);
+            --shadow: 0 22px 55px rgba(27, 22, 80, .14);
+            --logo-gradient: linear-gradient(135deg, #544deb 0%, #9452e6 50%, #f57378 100%);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+        h1, h2, h3, p { margin-top: 0; }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 760px;
+            background:
+                radial-gradient(circle at 86% 14%, rgba(245, 115, 120, .2) 0, transparent 30%),
+                radial-gradient(circle at 70% 92%, rgba(84, 77, 235, .14) 0, transparent 32%),
+                linear-gradient(135deg, #faf9ff, #ece8fb);
+        }
+        .hero::before, .hero::after {
+            position: absolute;
+            width: 460px;
+            height: 460px;
+            border: 1px solid rgba(91, 78, 232, .2);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+        .hero::before { top: -260px; right: -110px; box-shadow: 0 0 0 55px rgba(91, 78, 232, .05), 0 0 0 112px rgba(91, 78, 232, .03); }
+        .hero::after { bottom: -370px; left: -150px; }
+        nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 800; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 6px 16px rgba(27, 22, 80, .25); }
+        .wordmark { font-size: 20px; letter-spacing: -.02em; }
+        .nav-link { font-size: 14px; font-weight: 650; color: var(--navy); }
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 72px; padding: 80px 0 120px; }
+        .eyebrow { margin-bottom: 16px; color: var(--violet); font-size: 13px; font-weight: 800; letter-spacing: .15em; }
+        h1 { max-width: 670px; margin-bottom: 24px; color: var(--navy-deep); font-size: clamp(44px, 6vw, 74px); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
+        h1 .highlight { background: var(--logo-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .slogan { margin: -8px 0 22px; color: var(--navy); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.02em; }
+        .lead { max-width: 555px; margin-bottom: 32px; color: var(--muted); font-size: 19px; line-height: 1.65; }
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 700; transition: transform .2s, box-shadow .2s; }
+        a.button:hover { transform: translateY(-2px); }
+        .button-secondary { border: 1px solid var(--line); color: var(--navy); background: rgba(255, 255, 255, .7); }
+        .button-primary { color: #fff; background: var(--navy-deep); box-shadow: 0 12px 28px rgba(245, 115, 120, .35); }
+        .button-soon { cursor: default; }
+        .button-soon small { margin-left: 8px; padding: 3px 8px; border-radius: 99px; background: var(--logo-gradient); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+        .promise { display: flex; gap: 10px; align-items: baseline; margin: 28px 0 0; color: var(--muted); font-size: 14px; }
+        .promise + .promise { margin-top: 10px; }
+        .promise span { color: var(--coral); font-weight: 800; }
+
+        /* Maquette de l’iPhone : l’écran Accueil de l’application. */
+        .phone { position: relative; width: min(100%, 355px); margin: 0 auto; padding: 10px; border: 7px solid #120f33; border-radius: 43px; background: #120f33; box-shadow: 0 32px 58px rgba(27, 22, 80, .3), inset 0 0 0 1px rgba(255,255,255,.08); transform: rotate(3deg); }
+        .phone::before { position: absolute; z-index: 3; top: 10px; left: 50%; width: 108px; height: 25px; border-radius: 0 0 15px 15px; background: #120f33; content: ""; transform: translateX(-50%); }
+        .screen { overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 590px; padding: 40px 12px 14px; border-radius: 29px; background: #f2f2f7; color: #1b1840; }
+        .screen-status { display: flex; justify-content: space-between; padding: 0 8px; color: #2b2a3d; font-size: 8px; font-weight: 750; }
+        .screen-title { padding: 2px 6px 0; font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+        .screen-sub { margin: -8px 6px 0; color: #6b6a80; font-size: 9px; }
+        .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat { padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(27, 22, 80, .06); }
+        .stat i { display: grid; place-items: center; width: 22px; height: 22px; margin-bottom: 6px; border-radius: 50%; color: #fff; font-size: 10px; font-style: normal; font-weight: 800; }
+        .stat strong { display: block; font-size: 17px; line-height: 1.1; }
+        .stat small { color: #6b6a80; font-size: 8px; font-weight: 700; }
+        .indigo { background: #5856d6; } .pink { background: #ff2d55; } .orange { background: #ff9500; } .green { background: #34c759; }
+        .section-label { margin: 4px 6px -2px; color: #5b4ee8; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+        .row { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(27, 22, 80, .06); }
+        .row .icon { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: var(--logo-gradient); font-size: 13px; font-weight: 800; }
+        .row b { display: block; font-size: 11px; }
+        .row em { display: block; color: #6b6a80; font-size: 9px; font-style: normal; }
+        .row .tag { margin-left: auto; padding: 3px 7px; border-radius: 99px; color: #a3123a; background: #ffe3ea; font-size: 8px; font-weight: 800; white-space: nowrap; }
+        .bilan { padding: 12px 14px; border-radius: 16px; color: #fff; background: var(--logo-gradient); box-shadow: 0 6px 14px rgba(27, 22, 80, .14); }
+        .bilan small { display: block; font-size: 9px; font-weight: 700; opacity: .85; }
+        .bilan strong { font-size: 16px; }
+        .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: auto; padding: 8px 4px 2px; border-top: 1px solid rgba(27, 22, 80, .08); color: #8e8da3; font-size: 7px; font-weight: 700; text-align: center; }
+        .tabbar span:first-child { color: #5b4ee8; }
+
+        section { padding: 112px 0; }
+        .intro { text-align: center; }
+        .intro h2, .section-heading h2 { margin-bottom: 16px; color: var(--navy-deep); font-size: clamp(32px, 4vw, 50px); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+        .intro p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 17px; line-height: 1.7; }
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+        .feature { min-height: 230px; padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 8px 22px rgba(27, 22, 80, .04); }
+        .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 26px; border-radius: 14px; color: #fff; background: var(--logo-gradient); font-size: 22px; font-weight: 700; box-shadow: 0 8px 16px rgba(148, 82, 230, .25); }
+        .feature h3 { margin-bottom: 9px; color: var(--navy); font-size: 20px; font-weight: 750; }
+        .feature p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+        .story { color: #fff; background: linear-gradient(135deg, #1b1650 0%, #4a37b8 55%, #c4557a 100%); }
+        .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+        .story .eyebrow { color: #ffc2c4; }
+        .story h2 { margin-bottom: 20px; font-size: clamp(34px, 4.2vw, 52px); font-weight: 800; line-height: 1.06; letter-spacing: -.04em; }
+        .story-copy { color: #e6e1ff; font-size: 17px; line-height: 1.75; }
+        .steps { display: grid; gap: 3px; }
+        .step { display: grid; grid-template-columns: 54px 1fr; gap: 20px; padding: 23px 0; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+        .step-number { color: #ffc2c4; font-size: 27px; font-weight: 800; }
+        .step h3 { margin: 0 0 4px; font-size: 18px; }
+        .step p { margin: 0; color: #e6e1ff; font-size: 15px; }
+
+        .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 50px; }
+        .audience { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); text-align: center; }
+        .audience-emoji { margin-bottom: 12px; font-size: 34px; }
+        .audience h3 { margin-bottom: 6px; color: var(--navy); font-size: 18px; }
+        .audience p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+        .honest { background: #ece8fb; }
+        .honest-card { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 980px; margin: 0 auto; padding: 42px; border: 2px dashed rgba(91, 78, 232, .4); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+        .honest h2 { margin-bottom: 12px; color: var(--navy); font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+        .honest p { color: var(--muted); line-height: 1.7; }
+        .honest ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+        .honest li { display: flex; gap: 12px; color: var(--ink); line-height: 1.55; }
+        .honest li::before { flex-shrink: 0; content: "✕"; color: var(--coral); font-weight: 800; }
+        .honest .privacy { margin-top: 22px; padding: 18px 20px; border-radius: 14px; background: var(--pale); color: var(--navy); font-size: 15px; }
+
+        footer { padding: 75px 0 38px; color: #dcd7fb; background: var(--navy-deep); }
+        .footer-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding-bottom: 58px; }
+        .footer-top h2 { max-width: 650px; margin-bottom: 0; color: #fff; font-size: clamp(31px, 4vw, 47px); font-weight: 800; line-height: 1.07; letter-spacing: -.04em; }
+        footer .button-primary { flex-shrink: 0; color: var(--navy-deep); background: #fff; box-shadow: none; }
+        .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 25px; border-top: 1px solid rgba(220, 215, 251, .2); font-size: 13px; }
+        .footer-bottom a { color: #ffb3b6; }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        @media (max-width: 900px) {
+            .audience-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 780px) {
+            .hero { min-height: auto; }
+            .hero-grid, .story-grid, .honest-card { grid-template-columns: 1fr; gap: 52px; }
+            .hero-grid { padding: 55px 0 80px; }
+            .hero-copy { text-align: center; }
+            .lead { margin-right: auto; margin-left: auto; }
+            .actions { justify-content: center; }
+            .promise { justify-content: center; text-align: left; }
+            .phone { width: 320px; transform: rotate(0); }
+            .feature-grid { grid-template-columns: 1fr; }
+            .honest-card { gap: 28px; }
+            .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+            section { padding: 82px 0; }
+        }
+        @media (max-width: 430px) {
+            .container { width: min(100% - 30px, 1120px); }
+            .nav-link { display: none; }
+            h1 { font-size: 44px; }
+            .phone { width: 295px; }
+            .audience-grid { grid-template-columns: 1fr; }
+            .honest-card { padding: 28px; }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #0d0b24;
+                --card: #18153a;
+                --violet: #a99bff;
+                --coral: #ff9a9e;
+                --navy: #ddd8ff;
+                --navy-deep: #f1efff;
+                --pale: #241f52;
+                --ink: #eceaf9;
+                --muted: #b1acd3;
+                --line: rgba(190, 180, 255, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            .hero {
+                background:
+                    radial-gradient(circle at 86% 14%, rgba(245, 115, 120, .14) 0, transparent 30%),
+                    radial-gradient(circle at 70% 92%, rgba(84, 77, 235, .3) 0, transparent 32%),
+                    linear-gradient(135deg, #100d2e, #1b1650);
+            }
+            .hero::before, .hero::after { border-color: rgba(169, 155, 255, .2); }
+            .button-secondary { color: var(--navy); background: rgba(24, 21, 58, .82); }
+            .button-primary { color: #1b1650; background: #fff; box-shadow: 0 12px 28px rgba(245, 115, 120, .25); }
+            footer .button-primary { color: #1b1650; background: #fff; }
+            .story { background: linear-gradient(135deg, #0b0926 0%, #2f2380 55%, #8a3a5a 100%); }
+            .honest { background: #120f30; }
+            footer { background: #08061a; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(20, 20, 35, 0.92);
+                color: #eef0fa;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/relancelio-marketing.html">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <nav aria-label="Navigation principale">
+                <a class="brand" href="#accueil" aria-label="Relancelio, accueil"><img class="brand-mark" src="data:image/png;base64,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" alt="" width="38" height="38"><span class="wordmark">Relancelio</span></a>
+                <a class="nav-link" href="#fonctionnalites">Découvrir l’application ↓</a>
+            </nav>
+            <div class="hero-grid" id="accueil">
+                <div class="hero-copy">
+                    <p class="eyebrow">RÉCLAMATIONS &amp; DÉMARCHES</p>
+                    <h1>Vos démarches, <span class="highlight">enfin suivies.</span></h1>
+                    <p class="slogan">Notez. Écrivez. Relancez. Récupérez.</p>
+                    <p class="lead">Un colis jamais livré, un remboursement qui traîne, une garantie qu’on vous refuse : Relancelio rassemble chaque démarche dans un dossier, prépare vos courriers et vous prévient quand il est temps de relancer. Vous ne perdez plus le fil, vous récupérez ce qui vous est dû.</p>
+                    <div class="actions">
+                        <span class="button button-primary button-soon" role="note">App Store <small>BIENTÔT</small></span>
+                        <a class="button button-secondary" href="#fonctionnalites">Voir les fonctionnalités</a>
+                    </div>
+                    <p class="promise"><span>●</span> Un dossier par démarche : échanges, documents, montants et référence au même endroit.</p>
+                    <p class="promise"><span>●</span> Sans réponse depuis trop longtemps ? Relancelio vous le signale, au jour près.</p>
+                    <p class="promise"><span>●</span> Des courriers de réclamation, de relance ou de mise en demeure, prêts à envoyer.</p>
+                    <p class="promise"><span>●</span> Numérisez une facture : le montant, la date et la référence rejoignent le dossier.</p>
+                    <p class="promise"><span>●</span> Sans compte, sans publicité : vos dossiers restent sur votre iPhone et dans votre iCloud.</p>
+                </div>
+                <div class="phone" aria-label="Aperçu illustré de l’écran Accueil de Relancelio">
+                    <div class="screen" aria-hidden="true">
+                        <div class="screen-status"><span>9:41</span><span>●●●  ▰</span></div>
+                        <div class="screen-title">Bonjour Camille 👋</div>
+                        <p class="screen-sub">2 dossiers attendent votre relance. Un petit coup de pouce et ça repart !</p>
+                        <div class="stats">
+                            <div class="stat"><i class="indigo">▤</i><strong>5</strong><small>Dossiers ouverts</small></div>
+                            <div class="stat"><i class="pink">➤</i><strong>2</strong><small>À relancer</small></div>
+                            <div class="stat"><i class="orange">⧗</i><strong>2</strong><small>En attente</small></div>
+                            <div class="stat"><i class="green">✓</i><strong>7</strong><small>Résolus</small></div>
+                        </div>
+                        <div class="section-label">UN PETIT COUP DE POUCE ?</div>
+                        <div class="row"><div class="icon">€</div><div><b>Remboursement billet de train</b><em>SNCF · sans réponse depuis 21 jours</em></div><span class="tag">À relancer</span></div>
+                        <div class="row"><div class="icon">⚒</div><div><b>Garantie du lave-linge</b><em>Boulanger · sans réponse depuis 16 jours</em></div><span class="tag">À relancer</span></div>
+                        <div class="section-label">VOTRE BILAN</div>
+                        <div class="bilan"><small>Déjà récupéré</small><strong>340,00 €</strong></div>
+                        <div class="tabbar"><span>⌂<br>Accueil</span><span>▤<br>Dossiers</span><span>▦<br>Échéances</span><span>⚙<br>Réglages</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="fonctionnalites">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">TOUT POUR FAIRE VALOIR VOS DROITS</p><h2>De la première demande à la résolution.</h2><p>Les bons réflexes pour obtenir une réponse, rassemblés dans une seule application : tout noter, garder les preuves, écrire au bon ton, relancer au bon moment, et voir ce que vous avez récupéré.</p></div>
+                <div class="feature-grid">
+                    <article class="feature"><div class="feature-icon">▤</div><h3>Un dossier par démarche</h3><p>Réclamation, remboursement, service après-vente, garantie, assurance, administration ou litige : chaque démarche a son dossier, avec son statut, sa priorité et sa date limite. Seul le titre est obligatoire.</p></article>
+                    <article class="feature"><div class="feature-icon">#</div><h3>Votre référence toujours sous la main</h3><p>Numéro client, de commande ou de sinistre : notez-le une fois, copiez-le d’une touche au téléphone, et retrouvez-le dans l’objet de chacun de vos courriers.</p></article>
+                    <article class="feature"><div class="feature-icon">⌂</div><h3>Des fiches organisme</h3><p>Saisissez une fois l’adresse, l’e-mail et le téléphone d’une entreprise ou d’une administration. Tous vos dossiers chez elle et tous vos courriers les reprennent.</p></article>
+                    <article class="feature"><div class="feature-icon">❝</div><h3>La chronologie des échanges</h3><p>Appels, e-mails, courriers, formulaires en ligne, rendez-vous : notez chaque contact avec sa date, votre interlocuteur et ce qui a été dit. Le jour où il faut prouver, tout est là.</p></article>
+                    <article class="feature"><div class="feature-icon">➤</div><h3>Relancer au bon moment</h3><p>Un dossier reste « en attente » sans nouvelles ? Après 7, 14, 21 ou 30 jours, au choix, Relancelio vous prévient à 9 h. Notez votre relance, et le compteur repart.</p></article>
+                    <article class="feature"><div class="feature-icon">☼</div><h3>Un accueil qui vous guide</h3><p>Chaque matin, l’écran Accueil vous dit où vous en êtes : dossiers ouverts, à relancer, en attente, résolus, et la prochaine étape conseillée pour chacun. Toujours pour encourager, jamais pour culpabiliser.</p></article>
+                    <article class="feature"><div class="feature-icon">✎</div><h3>Des courriers prêts à envoyer</h3><p>Réclamation, demande de remboursement, relance ou mise en demeure, sur un ton courtois, professionnel ou ferme. Le brouillon reprend votre référence, l’adresse de l’organisme, vos échanges datés, les montants et la liste de vos pièces.</p></article>
+                    <article class="feature"><div class="feature-icon">@</div><h3>Envoyé, et noté</h3><p>Envoyez le courrier par e-mail, l’adresse est déjà remplie, ou en PDF à imprimer et poster. Il s’ajoute à la chronologie et le dossier passe en attente de réponse : la relance est déjà programmée.</p></article>
+                    <article class="feature"><div class="feature-icon">✉</div><h3>Vos coordonnées, une fois pour toutes</h3><p>Votre nom et votre adresse se placent en tête de chaque courrier et sous votre signature, présentés selon les usages postaux de France, de Belgique, de Suisse, du Luxembourg ou du Canada.</p></article>
+                    <article class="feature"><div class="feature-icon">▣</div><h3>Vos preuves, rangées</h3><p>Factures, bons de commande, photos, courriers reçus : ajoutez-les depuis Fichiers ou Photos, ou numérisez-les avec l’appareil photo. Le texte de vos documents est lu automatiquement.</p></article>
+                    <article class="feature"><div class="feature-icon">✦</div><h3>Vos factures lues en un geste</h3><p>Juste après une numérisation, Apple Intelligence repère le montant, la date limite, la référence et l’organisme. Vous cochez ce qui convient, et tout rejoint le dossier, rappel compris. L’analyse se fait sur votre appareil.</p></article>
+                    <article class="feature"><div class="feature-icon">⇪</div><h3>Depuis vos autres apps</h3><p>Une pièce jointe dans Mail, une photo, un PDF dans Fichiers : touchez Partager, puis Relancelio, et choisissez le dossier. Le document y est rangé.</p></article>
+                    <article class="feature"><div class="feature-icon">▦</div><h3>Échéances et rappels</h3><p>Une date limite de réponse, un délai de rétractation, un rendez-vous : ajoutez une échéance et autant de rappels que vous voulez. Reportez-la d’un geste si besoin.</p></article>
+                    <article class="feature"><div class="feature-icon">€</div><h3>Ce qu’on vous doit</h3><p>Montant réclamé, montant accepté, remboursements reçus : Relancelio calcule ce qu’il reste à percevoir. En euros, francs suisses, dollars canadiens ou américains et livres sterling.</p></article>
+                    <article class="feature"><div class="feature-icon">⌕</div><h3>Tout se retrouve</h3><p>La recherche fouille vos dossiers, vos échanges et même le texte de vos documents, et vous dit où elle a trouvé le mot. Filtrez et triez par statut, catégorie, priorité ou échéance.</p></article>
+                    <article class="feature"><div class="feature-icon">⎙</div><h3>Le dossier en PDF</h3><p>Pour un conciliateur, une association de consommateurs ou un avocat : choisissez les rubriques, ajoutez vos pièces, et partagez ou imprimez un dossier complet, à son nom.</p></article>
+                    <article class="feature"><div class="feature-icon">◔</div><h3>Widget, Siri et Spotlight</h3><p>Le widget « À relancer » sur l’écran d’accueil ou l’écran verrouillé, Siri qui vous dit combien de dossiers attendent, et vos dossiers retrouvés depuis la recherche de l’iPhone.</p></article>
+                    <article class="feature"><div class="feature-icon">⚿</div><h3>Protégé par Face ID</h3><p>Verrouillez l’application avec Face ID, Touch ID ou votre code. Le contenu de vos dossiers reste alors caché partout : dans le sélecteur d’apps, le widget, Spotlight et Siri.</p></article>
+                    <article class="feature"><div class="feature-icon">⛁</div><h3>Synchronisé par iCloud</h3><p>Vos dossiers passent de votre iPhone à votre iPad par votre iCloud privé, sans rien faire, et vous les retrouvez si vous changez d’appareil.</p></article>
+                    <article class="feature"><div class="feature-icon">▭</div><h3>Pensée pour tous les écrans</h3><p>iPhone, iPhone Duo ou iPad : sur grand écran, la liste et le dossier s’affichent côte à côte. Mode clair ou sombre, au choix.</p></article>
+                    <article class="feature"><div class="feature-icon">?</div><h3>Un guide intégré</h3><p>Une présentation au premier lancement, puis un mode d’emploi rangé par sujets dans les réglages, qui explique chaque fonction pas à pas.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="story" id="parcours">
+            <div class="container story-grid">
+                <div><p class="eyebrow">UNE DÉMARCHE AVEC RELANCELIO</p><h2>De la facture contestée au remboursement reçu.</h2><p class="story-copy">Pas besoin de connaître le droit ni de savoir rédiger : votre iPhone garde le fil, vous gardez la main.</p></div>
+                <div class="steps">
+                    <div class="step"><div class="step-number">01</div><div><h3>Ouvrez le dossier</h3><p>Donnez-lui un titre, numérisez la facture : le montant, la référence et l’organisme sont déjà repérés.</p></div></div>
+                    <div class="step"><div class="step-number">02</div><div><h3>Écrivez et envoyez</h3><p>Choisissez le type de courrier et le ton : le brouillon reprend tout votre dossier. Un coup d’œil, et il part par e-mail ou par la poste.</p></div></div>
+                    <div class="step"><div class="step-number">03</div><div><h3>Relancez, jusqu’au bout</h3><p>Sans réponse, Relancelio vous fait signe. Notez chaque échange, relancez, et quand le remboursement arrive, vous bouclez le dossier. Bravo !</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pour-qui">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">POUR QUI ?</p><h2>Pour tous ceux qui attendent une réponse.</h2><p>Relancelio accompagne celles et ceux qui ont une démarche en cours et ne veulent plus la laisser filer, sans tableur ni pile de papiers.</p></div>
+                <div class="audience-grid">
+                    <article class="audience"><div class="audience-emoji">🛒</div><h3>Consommateurs</h3><p>Colis perdus, produits défectueux, garanties et remboursements.</p></article>
+                    <article class="audience"><div class="audience-emoji">🏛️</div><h3>Démarches administratives</h3><p>Dossiers, attestations et demandes qui n’avancent pas.</p></article>
+                    <article class="audience"><div class="audience-emoji">☂️</div><h3>Assurés et locataires</h3><p>Sinistres, indemnisations, dépôts de garantie à récupérer.</p></article>
+                    <article class="audience"><div class="audience-emoji">🤝</div><h3>Aidants</h3><p>Les démarches d’un proche, suivies avec rigueur et sans rien oublier.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="honest" id="transparence">
+            <div class="container">
+                <div class="honest-card">
+                    <div>
+                        <p class="eyebrow">EN TOUTE TRANSPARENCE</p>
+                        <h2>Ce que Relancelio ne fait pas.</h2>
+                        <p>Pour bien choisir, mieux vaut connaître ses limites. Relancelio est un carnet de bord pour vos démarches, pas un service juridique.</p>
+                        <p class="privacy"><strong>Vos données restent chez vous.</strong> Pas de compte, pas de publicité, aucun pistage : vos dossiers, vos échanges et vos documents sont enregistrés sur vos appareils et dans votre iCloud privé, que Pato apps ne peut pas lire. La lecture des factures par Apple Intelligence se fait sur votre appareil, et vos e-mails partent de votre propre application Mail. Relancelio n’envoie rien d’autre sur Internet.</p>
+                    </div>
+                    <ul>
+                        <li>Il ne donne pas de conseil juridique : ses courriers sont des modèles à vérifier et à compléter, qui ne remplacent pas un professionnel du droit.</li>
+                        <li>Il n’envoie rien à votre place : chaque e-mail part de votre application Mail, chaque courrier se poste par vos soins, recommandé compris.</li>
+                        <li>Il n’est pas relié aux entreprises ni aux administrations : il ne voit pas leurs réponses, c’est vous qui les notez.</li>
+                        <li>Il n’est pas fait pour plusieurs personnes : vos dossiers se synchronisent seulement entre vos propres appareils, avec votre compte iCloud.</li>
+                        <li>La lecture intelligente des factures demande un appareil compatible avec Apple Intelligence. Sans elle, le texte de vos documents est quand même lu et retrouvé par la recherche.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container"><div class="footer-top"><h2>Réclamez, relancez, récupérez : toutes vos démarches tiennent dans votre poche.</h2><span class="button button-primary button-soon" role="note">Bientôt sur l’App Store</span></div><div class="footer-bottom"><span>© 2026 Relancelio · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a></span><span><a href="#fonctionnalites">Fonctionnalités</a> · <a href="relancelio-assistance.html">Assistance</a> · <a href="relancelio-confidentialite.html">Confidentialité</a></span></div></div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>

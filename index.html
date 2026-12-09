@@ -1260,6 +1260,23 @@ html[data-theme="dark"] .card a:hover {
             </div>
         </div>
 
+        <!-- Relancelio n'est pas encore sur l'App Store : même principe que Miss Kiko (data-guide-id, sans favoris). -->
+        <div class="card card--soon" data-guide-id="relancelio" data-app-name="Relancelio" data-app-page="relancelio-marketing.html">
+            <div class="icon-wrap">
+                <img class="icon" src="icons-pato/relancelio.webp" width="76" height="76" loading="lazy" decoding="async" alt="Icône Relancelio">
+            </div>
+            <h2>Relancelio</h2>
+            <p>
+                Vos réclamations et démarches enfin suivies : un dossier
+                par démarche, des courriers prêts à envoyer et un rappel
+                quand on tarde à vous répondre. Notez. Écrivez. Relancez. Récupérez.
+            </p>
+            <div class="card-actions">
+                <span class="soon-badge">Bientôt disponible</span>
+                <a class="details-link" href="relancelio-marketing.html" aria-label="En savoir plus sur Relancelio">En savoir plus</a>
+            </div>
+        </div>
+
         <div class="card" data-app-id="prospectelio" data-app-name="Prospectelio" data-app-page="prospectelio-marketing.html">
             <button class="favorite-button" type="button" aria-pressed="false" aria-label="Ajouter Prospectelio aux favoris">♡</button>
             <div class="icon-wrap">
@@ -1671,6 +1688,7 @@ const guideRecommendations = {
             { id: "finelio", phrase: "Comprendre votre épargne" },
             { id: "pato-cash", phrase: "Calculette, caisse et courses" },
             { id: "prospectelio", phrase: "Organiser votre prospection" },
+            { id: "relancelio", phrase: "Suivre vos réclamations" },
             { id: "am", phrase: "Piloter Home Assistant" }
         ]
     }
