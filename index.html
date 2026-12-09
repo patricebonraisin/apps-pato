@@ -1242,12 +1242,12 @@ html[data-theme="dark"] .card a:hover {
 
     <section class="apps" id="apps">
 
-        <!-- Miss Kiko n'est pas encore sur l'App Store : pas de data-app-id, la carte reste donc hors du tri et des favoris.
-             data-guide-id lui permet quand même d'apparaître dans « Que voulez-vous faire aujourd'hui ? ». -->
-        <div class="card card--soon" data-guide-id="miss-kiko" data-app-name="Miss Kiko" data-app-page="miss-kiko-marketing.html">
+        <div class="card" data-app-id="miss-kiko" data-app-name="Miss Kiko" data-app-page="miss-kiko-marketing.html">
+            <button class="favorite-button" type="button" aria-pressed="false" aria-label="Ajouter Miss Kiko aux favoris">♡</button>
             <div class="icon-wrap">
                 <img class="icon" src="icons-pato/miss-kiko.webp" width="76" height="76" loading="lazy" decoding="async" alt="Icône Miss Kiko">
             </div>
+            <span class="update-sticker"><time datetime="2026-12-09">Nouveau sur l’App Store</time></span>
             <h2>Miss Kiko</h2>
             <p>
                 Des histoires interactives pour les 6–12 ans : six univers,
@@ -1255,12 +1255,13 @@ html[data-theme="dark"] .card a:hover {
                 Observer. Choisir. Imaginer.
             </p>
             <div class="card-actions">
-                <span class="soon-badge">Bientôt disponible</span>
+                <a href="https://apps.apple.com/app/miss-kiko/id6843433599" target="_blank" rel="noopener noreferrer" aria-label="Télécharger Miss Kiko sur l’App Store">Télécharger</a>
                 <a class="details-link" href="miss-kiko-marketing.html" aria-label="En savoir plus sur Miss Kiko">En savoir plus</a>
             </div>
         </div>
 
-        <!-- Relancelio n'est pas encore sur l'App Store : même principe que Miss Kiko (data-guide-id, sans favoris). -->
+        <!-- Relancelio n'est pas encore sur l'App Store : pas de data-app-id, la carte reste donc hors du tri et des favoris.
+             data-guide-id lui permet quand même d'apparaître dans « Que voulez-vous faire aujourd'hui ? ». -->
         <div class="card card--soon" data-guide-id="relancelio" data-app-name="Relancelio" data-app-page="relancelio-marketing.html">
             <div class="icon-wrap">
                 <img class="icon" src="icons-pato/relancelio.webp" width="76" height="76" loading="lazy" decoding="async" alt="Icône Relancelio">
