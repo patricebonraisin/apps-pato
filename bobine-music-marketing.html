@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bobine Music — vos albums Apple Music comme sur cassette, sur iPhone et iPad : une platine animée, des compilations à enregistrer, étiqueter et offrir, des widgets et l’affichage sur la télé. Gratuite et sans publicité.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Pato Apps">
+    <meta property="og:title" content="Bobine Music — Vos albums, comme sur cassette">
+    <meta property="og:description" content="Une platine à cassettes pour votre musique Apple Music, et des compilations à enregistrer, étiqueter et offrir, comme autrefois.">
+    <meta property="og:url" content="https://www.patoswitch.fr/bobine-music-marketing.html">
+    <meta property="og:image" content="https://www.patoswitch.fr/bobine-music-compilation.jpg">
+    <title>Bobine Music — Vos albums, comme sur cassette</title>
+    <style>
+        /* Couleurs de l’application : le turquoise et le rose de la jaquette, le jaune des bobines, le crème de l’étiquette. */
+        :root {
+            --canvas: #f7f5eb;
+            --card: #fcfaf0;
+            --turquoise: #00786f;
+            --turquoise-bright: #00ada3;
+            --turquoise-deep: #00615c;
+            --pink: #cc1a6b;
+            --yellow: #facc14;
+            --pale: #e3f1ee;
+            --ink: #1d2626;
+            --muted: #5c5c60;
+            --line: rgba(0, 97, 92, .14);
+            --shadow: 0 22px 55px rgba(0, 61, 58, .13);
+            --stripes: linear-gradient(90deg, #008c85 0 33.3%, #facc14 33.3% 66.6%, #e0297d 66.6%);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+        h1, h2, h3, p { margin-top: 0; }
+        h1, h2 { font-family: Georgia, "Times New Roman", serif; }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 86% 14%, rgba(250, 204, 20, .30) 0, transparent 30%),
+                radial-gradient(circle at 70% 92%, rgba(224, 41, 125, .12) 0, transparent 32%),
+                linear-gradient(135deg, #fbf9f0, #e3f1ee);
+        }
+        .hero::after { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--stripes); content: ""; }
+        nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--turquoise-deep); font-weight: 700; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; background: #fff; box-shadow: 0 6px 16px rgba(0, 61, 58, .25); }
+        .wordmark { font-family: Georgia, "Times New Roman", serif; font-size: 21px; letter-spacing: -.01em; }
+        .nav-link { font-size: 14px; font-weight: 650; color: var(--turquoise-deep); }
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 72px; padding: 70px 0 110px; }
+        .eyebrow { margin-bottom: 16px; color: var(--pink); font-size: 13px; font-weight: 800; letter-spacing: .15em; }
+        h1 { max-width: 640px; margin-bottom: 24px; color: var(--turquoise-deep); font-size: clamp(44px, 6vw, 72px); font-weight: 700; line-height: 1.02; letter-spacing: -.03em; }
+        h1 em { color: var(--pink); }
+        .slogan { margin: -6px 0 22px; color: var(--turquoise); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.01em; }
+        .lead { max-width: 555px; margin-bottom: 32px; color: var(--muted); font-size: 19px; line-height: 1.65; }
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 700; transition: transform .2s; }
+        a.button:hover { transform: translateY(-2px); }
+        .button-primary { color: #fff; background: var(--turquoise-deep); box-shadow: 0 12px 28px rgba(0, 97, 92, .3); }
+        .button-soon { cursor: default; }
+        .button-secondary { border: 1px solid var(--line); color: var(--turquoise-deep); background: rgba(255, 255, 255, .7); }
+        .promise { display: flex; gap: 10px; align-items: baseline; margin: 26px 0 0; color: var(--muted); font-size: 14px; }
+        .promise + .promise { margin-top: 10px; }
+        .promise span { color: var(--yellow); font-weight: 800; text-shadow: 0 0 1px rgba(0, 0, 0, .35); }
+
+        /* L’iPhone : une vraie capture de la platine. */
+        .phone { width: min(100%, 330px); margin: 0 auto; padding: 9px; border-radius: 50px; background: #1b2222; box-shadow: 0 32px 58px rgba(0, 61, 58, .3), inset 0 0 0 1px rgba(255, 255, 255, .08); transform: rotate(2deg); }
+        .phone img { display: block; width: 100%; height: auto; border-radius: 42px; }
+
+        section { padding: 108px 0; }
+        .intro { text-align: center; }
+        .intro h2, .section-heading h2 { margin-bottom: 16px; color: var(--turquoise-deep); font-size: clamp(32px, 4vw, 48px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+        .intro p { max-width: 660px; margin: 0 auto; color: var(--muted); font-size: 17px; line-height: 1.7; }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+        .feature { padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 8px 22px rgba(0, 61, 58, .04); }
+        .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 24px; border-radius: 14px; color: #fff; background: var(--turquoise-deep); font-size: 22px; font-weight: 700; }
+        .feature:nth-child(3n+2) .feature-icon { background: #cc1a6b; }
+        .feature:nth-child(3n) .feature-icon { color: #29210a; background: var(--yellow); }
+        .feature h3 { margin-bottom: 9px; color: var(--turquoise-deep); font-size: 20px; font-weight: 750; }
+        .feature p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+        .mixtape { color: #fff; background: linear-gradient(135deg, #003d3a 0%, #00615c 55%, #00786f 100%); }
+        .mixtape-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+        .mixtape .eyebrow { color: var(--yellow); }
+        .mixtape h2 { margin-bottom: 20px; font-size: clamp(34px, 4.2vw, 50px); font-weight: 700; line-height: 1.06; letter-spacing: -.02em; }
+        .mixtape-copy { color: #d5ebe8; font-size: 17px; line-height: 1.75; }
+        .steps { display: grid; gap: 2px; margin-top: 26px; }
+        .step { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .2); }
+        .step-number { color: var(--yellow); font-family: "SF Mono", Menlo, monospace; font-size: 22px; font-weight: 800; }
+        .step h3 { margin: 0 0 4px; font-size: 18px; }
+        .step p { margin: 0; color: #d5ebe8; font-size: 15px; }
+        .jacket { width: 100%; max-width: 480px; margin: 0 auto; border-radius: 10px; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); transform: rotate(-2deg); }
+        .jacket img { display: block; width: 100%; height: auto; border-radius: 10px; }
+        .caption { margin: 18px 0 0; color: #b9dcd8; font-size: 13px; text-align: center; }
+
+        .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 50px; }
+        .audience { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); text-align: center; }
+        .audience-emoji { margin-bottom: 12px; font-size: 34px; }
+        .audience h3 { margin-bottom: 6px; color: var(--turquoise-deep); font-size: 18px; }
+        .audience p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+        .honest { background: var(--pale); }
+        .honest-card { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 980px; margin: 0 auto; padding: 42px; border: 2px dashed rgba(204, 26, 107, .4); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+        .honest h2 { margin-bottom: 12px; color: var(--turquoise-deep); font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+        .honest p { color: var(--muted); line-height: 1.7; }
+        .honest ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+        .honest li { display: flex; gap: 12px; color: var(--ink); line-height: 1.55; }
+        .honest li::before { flex-shrink: 0; content: "✕"; color: var(--pink); font-weight: 800; }
+        .honest .privacy { margin-top: 22px; padding: 18px 20px; border-radius: 14px; background: var(--pale); color: var(--turquoise-deep); font-size: 15px; }
+        .honest .privacy a { text-decoration: underline; }
+        .trademark { max-width: 980px; margin: 26px auto 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+        footer { position: relative; padding: 75px 0 38px; color: #d5ebe8; background: var(--turquoise-deep); }
+        footer::before { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--stripes); content: ""; }
+        .footer-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding-bottom: 58px; }
+        .footer-top h2 { max-width: 650px; margin-bottom: 0; color: #fff; font-size: clamp(31px, 4vw, 46px); font-weight: 700; line-height: 1.07; letter-spacing: -.02em; }
+        footer .button-primary { flex-shrink: 0; color: var(--turquoise-deep); background: #fff; box-shadow: none; }
+        .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 25px; border-top: 1px solid rgba(213, 235, 232, .2); font-size: 13px; }
+        .footer-bottom a { color: var(--yellow); }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        @media (max-width: 900px) {
+            .audience-grid { grid-template-columns: 1fr 1fr; }
+            .feature-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 780px) {
+            .hero-grid, .mixtape-grid, .honest-card { grid-template-columns: 1fr; gap: 52px; }
+            .hero-grid { padding: 50px 0 80px; }
+            .hero-copy { text-align: center; }
+            .lead { margin-right: auto; margin-left: auto; }
+            .actions { justify-content: center; }
+            .promise { justify-content: center; text-align: left; }
+            .phone { width: 290px; transform: rotate(0); }
+            .feature-grid { grid-template-columns: 1fr; }
+            .honest-card { gap: 28px; }
+            .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+            section { padding: 80px 0; }
+        }
+        @media (max-width: 430px) {
+            .container { width: min(100% - 30px, 1120px); }
+            .nav-link { display: none; }
+            h1 { font-size: 44px; }
+            .phone { width: 260px; }
+            .audience-grid { grid-template-columns: 1fr; }
+            .honest-card { padding: 28px; }
+        }
+
+        /* Mode sombre : les couleurs de l’application en mode sombre. */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #1f2929;
+                --card: #2b3636;
+                --turquoise: #40c7bd;
+                --turquoise-deep: #7fdcd4;
+                --pink: #ff80b3;
+                --pale: #182424;
+                --ink: #ecf2f1;
+                --muted: #b3c0be;
+                --line: rgba(127, 220, 212, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            .hero {
+                background:
+                    radial-gradient(circle at 86% 14%, rgba(250, 204, 20, .14) 0, transparent 30%),
+                    radial-gradient(circle at 70% 92%, rgba(224, 41, 125, .16) 0, transparent 32%),
+                    linear-gradient(135deg, #172020, #1d3533);
+            }
+            .button-primary { color: #0f2423; background: #7fdcd4; box-shadow: 0 12px 28px rgba(64, 199, 189, .2); }
+            .button-secondary { background: rgba(43, 54, 54, .82); }
+            .feature-icon { color: #0f2423; }
+            .feature:nth-child(3n+2) .feature-icon { color: #fff; }
+            .mixtape { background: linear-gradient(135deg, #0c1a19 0%, #0f3432 55%, #10504b 100%); }
+            footer { color: #c9dcda; background: #111919; }
+            footer .button-primary { color: #0f2423; background: #fff; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(20, 30, 30, 0.92);
+                color: #eef4f3;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/bobine-music-marketing.html">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <nav aria-label="Navigation principale">
+                <a class="brand" href="#accueil" aria-label="Bobine Music, accueil"><img class="brand-mark" src="data:image/png;base64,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" alt="" width="38" height="38"><span class="wordmark">Bobine Music</span></a>
+                <a class="nav-link" href="#platine">Découvrir la platine ↓</a>
+            </nav>
+            <div class="hero-grid" id="accueil">
+                <div class="hero-copy">
+                    <p class="eyebrow">APPLE MUSIC · IPHONE ET IPAD</p>
+                    <h1>Vos albums, <em>comme sur cassette.</em></h1>
+                    <p class="slogan">Insérer. Écouter. Retourner.</p>
+                    <p class="lead">Bobine Music transforme votre iPhone en platine à cassettes. Touchez un album ou une playlist Apple Music : la cassette s’insère avec son petit clac, les bobines se mettent à tourner et la bande défile. Et comme autrefois, vous pouvez enregistrer vos propres compilations.</p>
+                    <div class="actions">
+                        <span class="button button-primary button-soon" aria-label="Bientôt disponible sur l’App Store">Bientôt sur l’App Store</span>
+                        <a class="button button-secondary" href="#compilations">Voir les compilations</a>
+                    </div>
+                    <p class="promise"><span>●</span> Une vraie platine animée : bobines, bande, compteur et touches de magnéto.</p>
+                    <p class="promise"><span>●</span> Des compilations C-46, C-60 ou C-90, face A et face B, à étiqueter et à offrir.</p>
+                    <p class="promise"><span>●</span> Des widgets, l’affichage sur la télé, l’iPad et l’iPhone pliable.</p>
+                    <p class="promise"><span>●</span> Gratuite, sans publicité, sans compte : vos cassettes restent sur votre appareil.</p>
+                </div>
+                <div class="phone">
+                    <img src="bobine-music-platine.jpg" width="689" height="1500" alt="La platine de Bobine Music sur un iPhone : une cassette transparente aux motifs turquoise, rose et jaune, ses deux bobines jaunes, son étiquette et les cinq touches de lecture.">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="platine">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">LA PLATINE</p><h2>Le plaisir d’écouter un album en entier.</h2><p>Bobine ne remplace pas l’app Musique : elle vous offre une autre façon de l’écouter, plus lente et plus tactile, où l’on choisit une cassette et on la laisse tourner.</p></div>
+                <div class="feature-grid">
+                    <article class="feature"><div class="feature-icon">◎</div><h3>Des bobines qui tournent</h3><p>La bande passe d’une bobine à l’autre au fil de l’album, et accélère quand on rembobine ou qu’on avance.</p></article>
+                    <article class="feature"><div class="feature-icon">⏏</div><h3>Le clac de la cassette</h3><p>Chaque album s’insère avec le bruit de la mécanique, et les touches répondent d’une légère vibration. Le bruit respecte le mode silencieux.</p></article>
+                    <article class="feature"><div class="feature-icon">00</div><h3>Le compteur</h3><p>Sur l’étiquette, le titre en cours, l’artiste, le temps écoulé et le temps restant, comme sur la fenêtre d’un magnéto.</p></article>
+                    <article class="feature"><div class="feature-icon">▤</div><h3>La jaquette</h3><p>Sur iPad et sur l’iPhone pliable déplié, la jaquette s’affiche à côté de la cassette : la pochette et la liste des titres, à toucher pour les écouter.</p></article>
+                    <article class="feature"><div class="feature-icon">♫</div><h3>Toute votre musique</h3><p>Vos albums, vos playlists, vos artistes, vos écoutes récentes, les suggestions d’Apple Music, et la recherche dans tout le catalogue.</p></article>
+                    <article class="feature"><div class="feature-icon">▦</div><h3>Des widgets</h3><p>Sur l’écran d’accueil, la cassette en cours avec sa pochette, ou l’icône de Bobine en grand pour lancer l’app d’un geste.</p></article>
+                    <article class="feature"><div class="feature-icon">▭</div><h3>Sur la télé</h3><p>Par AirPlay ou par câble, la cassette et la jaquette s’affichent en plein écran sur la télé, et l’iPhone devient la télécommande.</p></article>
+                    <article class="feature"><div class="feature-icon">◧</div><h3>Pensée pour l’iPhone pliable</h3><p>Posé à moitié ouvert, la cassette se tient debout sur la moitié haute, et la jaquette et les touches restent sous vos doigts.</p></article>
+                    <article class="feature"><div class="feature-icon">♿</div><h3>Accessible</h3><p>Chaque touche est décrite pour VoiceOver, le texte suit la taille choisie dans les réglages, et les couleurs restent lisibles en mode clair comme en mode sombre.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="mixtape" id="compilations">
+            <div class="container mixtape-grid">
+                <div>
+                    <p class="eyebrow">VOS COMPILATIONS</p>
+                    <h2>Enregistrez la cassette que vous auriez aimé offrir.</h2>
+                    <p class="mixtape-copy">Souvenez-vous des compilations qu’on préparait pour un voyage, une fête ou quelqu’un qu’on aimait. Bobine vous les fait retrouver, avec les morceaux d’Apple Music.</p>
+                    <div class="steps">
+                        <div class="step"><div class="step-number">01</div><div><h3>Choisissez une cassette vierge</h3><p>Donnez-lui un nom et une longueur : C-46, C-60 ou C-90.</p></div></div>
+                        <div class="step"><div class="step-number">02</div><div><h3>Enregistrez vos morceaux</h3><p>La face A se remplit d’abord, puis la face B. Un geste suffit pour passer un titre sur l’autre face.</p></div></div>
+                        <div class="step"><div class="step-number">03</div><div><h3>Écrivez l’étiquette</h3><p>Choisissez la couleur du boîtier, et écrivez le nom et une dédicace au feutre.</p></div></div>
+                        <div class="step"><div class="step-number">04</div><div><h3>Retournez la cassette</h3><p>Sur la platine, la face A, puis la face B, comme au bon vieux temps.</p></div></div>
+                        <div class="step"><div class="step-number">05</div><div><h3>Offrez-la</h3><p>Partagez une image de la cassette et de sa jaquette, ou enregistrez-la en playlist dans Apple Music.</p></div></div>
+                    </div>
+                </div>
+                <figure style="margin: 0;">
+                    <div class="jacket"><img src="bobine-music-compilation.jpg" width="689" height="928" alt="Une compilation partagée depuis Bobine Music : une cassette turquoise étiquetée « Été 89 – la plage », la dédicace « Pour Julie, avec tout mon amour » et la liste des titres de la face A et de la face B."></div>
+                    <figcaption class="caption">L’image envoyée quand on partage une compilation.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="pour-qui">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">POUR QUI ?</p><h2>Pour ceux qui ont grandi avec un walkman, et les autres.</h2><p>Il suffit d’un abonnement Apple Music. La cassette de démonstration se lit même sans.</p></div>
+                <div class="audience-grid">
+                    <article class="audience"><div class="audience-emoji">📼</div><h3>Les nostalgiques</h3><p>Retrouver le geste de la cassette qu’on insère et des bobines qui tournent.</p></article>
+                    <article class="audience"><div class="audience-emoji">💿</div><h3>Les amoureux d’albums</h3><p>Écouter un disque du début à la fin, dans l’ordre voulu par l’artiste.</p></article>
+                    <article class="audience"><div class="audience-emoji">💌</div><h3>Ceux qui aiment offrir</h3><p>Composer une compilation pour quelqu’un, avec une dédicace écrite à la main.</p></article>
+                    <article class="audience"><div class="audience-emoji">🛋️</div><h3>Les soirées à la maison</h3><p>Mettre la cassette sur la télé et laisser tourner la musique pour tout le monde.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="honest" id="transparence">
+            <div class="container">
+                <div class="honest-card">
+                    <div>
+                        <p class="eyebrow">EN TOUTE TRANSPARENCE</p>
+                        <h2>Ce que Bobine Music ne fait pas.</h2>
+                        <p>Pour bien choisir, mieux vaut connaître ses limites. Bobine est une autre façon d’écouter Apple Music ; elle ne remplace ni l’app Musique, ni votre abonnement.</p>
+                        <p class="privacy"><strong>Votre musique vous appartient.</strong> Pas de compte, pas de publicité, pas de suivi : Pato Switch ne reçoit aucune donnée. Vos compilations et vos réglages restent sur votre appareil. <a href="bobine-music-confidentialite.html">Lire la politique de confidentialité</a></p>
+                    </div>
+                    <ul>
+                        <li>Elle ne vend pas de musique et n’enregistre aucun fichier audio : tout ce que vous écoutez vient d’Apple Music.</li>
+                        <li>Elle ne fonctionne pas avec d’autres services de musique, comme Spotify ou Deezer.</li>
+                        <li>Elle n’imite pas le souffle ni les défauts d’une vraie bande : le son reste celui d’Apple Music.</li>
+                        <li>Elle ne synchronise pas les compilations entre plusieurs appareils : pour les retrouver ailleurs, enregistrez-les en playlists dans Apple Music.</li>
+                        <li>Elle n’a ni compte, ni publicité, ni achat intégré.</li>
+                    </ul>
+                </div>
+                <p class="trademark">Apple Music est une marque d’Apple Inc., déposée aux États-Unis et dans d’autres pays et régions. Bobine Music n’est ni affilié à Apple, ni approuvé par Apple.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container"><div class="footer-top"><h2>Insérez la cassette, et laissez tourner.</h2><span class="button button-primary button-soon" aria-label="Bientôt disponible sur l’App Store">Bientôt sur l’App Store</span></div><div class="footer-bottom"><span>© 2026 Bobine Music · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a></span><span><a href="#platine">La platine</a> · <a href="bobine-music-assistance.html">Assistance</a> · <a href="bobine-music-confidentialite.html">Confidentialité</a></span></div></div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>

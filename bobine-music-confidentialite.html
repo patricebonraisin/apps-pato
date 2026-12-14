@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Politique de confidentialité de Bobine Music, l’application qui fait écouter vos albums Apple Music comme sur cassette, développée par Pato Switch : aucune donnée collectée, tout reste sur l’appareil.">
+    <title>Confidentialité — Bobine Music</title>
+    <style>
+        :root {
+            --canvas: #f7f5eb;
+            --card: #fcfaf0;
+            --turquoise: #00786f;
+            --turquoise-deep: #00615c;
+            --pink: #cc1a6b;
+            --yellow: #facc14;
+            --ink: #1d2626;
+            --muted: #5c5c60;
+            --line: rgba(0, 97, 92, .14);
+            --shadow: 0 22px 55px rgba(0, 61, 58, .13);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+        }
+        a { color: var(--turquoise); }
+        .container { width: min(780px, calc(100% - 40px)); margin: 0 auto; }
+
+        header { background: radial-gradient(circle at 88% 10%, rgba(250, 204, 20, .28) 0, transparent 32%), linear-gradient(135deg, #fbf9f0, #e3f1ee); border-bottom: 1px solid var(--line); }
+        nav { display: flex; align-items: center; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--turquoise-deep); font-weight: 700; text-decoration: none; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; background: #fff; box-shadow: 0 6px 16px rgba(0, 61, 58, .25); }
+        .wordmark { font-family: Georgia, "Times New Roman", serif; font-size: 21px; letter-spacing: -.01em; }
+        .intro { padding: 40px 0 56px; }
+        .eyebrow { margin: 0 0 14px; color: var(--pink); font-size: 13px; font-weight: 700; letter-spacing: .15em; }
+        h1 { margin: 0 0 18px; color: var(--turquoise-deep); font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 52px); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; }
+        .lead { margin: 0; color: var(--muted); font-size: 19px; }
+
+        .summary { margin: -28px 0 48px; padding: 28px 30px; border: 1px solid var(--line); border-top: 5px solid var(--yellow); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+        .summary ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+        .summary li { display: flex; gap: 12px; }
+        .summary li::before { content: "✓"; color: var(--turquoise); font-weight: 800; }
+
+        main section { padding-bottom: 34px; }
+        h2 { margin: 0 0 12px; color: var(--turquoise-deep); font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+        p, li { color: var(--ink); }
+        main ul { padding-left: 22px; }
+        main li { margin-bottom: 6px; }
+        .muted { color: var(--muted); font-size: 15px; }
+        .highlight { padding: 22px 26px; border-left: 4px solid var(--pink); border-radius: 14px; background: var(--card); }
+        .highlight h2 { margin-top: 0; }
+
+        footer { margin-top: 30px; padding: 30px 0 38px; color: #d5ebe8; background: var(--turquoise-deep); font-size: 13px; }
+        footer a { color: var(--yellow); }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        /* Mode sombre : les couleurs de l’application en mode sombre. */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #1f2929;
+                --card: #2b3636;
+                --turquoise: #40c7bd;
+                --turquoise-deep: #7fdcd4;
+                --pink: #ff80b3;
+                --ink: #ecf2f1;
+                --muted: #b3c0be;
+                --line: rgba(127, 220, 212, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            header { background: radial-gradient(circle at 88% 10%, rgba(250, 204, 20, .14) 0, transparent 32%), linear-gradient(135deg, #172020, #1d3533); }
+            footer { color: #c9dcda; background: #111919; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(20, 30, 30, 0.92);
+                color: #eef4f3;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/bobine-music-confidentialite.html">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="brand" href="bobine-music-marketing.html" aria-label="Bobine Music, présentation"><img class="brand-mark" src="data:image/png;base64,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" alt=""><span class="wordmark">Bobine Music</span></a>
+            </nav>
+            <div class="intro">
+                <p class="eyebrow">POLITIQUE DE CONFIDENTIALITÉ</p>
+                <h1>Votre musique, vos cassettes, rien que pour vous.</h1>
+                <p class="lead">Bobine Music fait écouter vos albums Apple Music comme sur cassette. Elle ne collecte aucune donnée : ce qu’elle enregistre reste sur votre iPhone ou votre iPad. Cette page explique, en clair, ce que fait l’application.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="summary">
+            <ul>
+                <li>Aucune donnée collectée, transmise ou vendue à Pato Switch ni à personne d’autre.</li>
+                <li>Aucun compte à créer : l’application utilise votre compte Apple Music.</li>
+                <li>Aucune publicité, aucune mesure d’audience, aucun suivi, aucun service tiers.</li>
+                <li>Une seule autorisation : l’accès à votre bibliothèque Apple Music.</li>
+            </ul>
+        </div>
+
+        <main>
+            <section>
+                <h2>Aucune donnée collectée</h2>
+                <p>Bobine Music ne collecte, ne transmet et ne vend aucune donnée personnelle. Pato Switch ne reçoit rien : ni votre nom, ni votre adresse e-mail, ni ce que vous écoutez, ni ce que vous recherchez.</p>
+                <p>L’application ne contient ni publicité, ni outil de mesure d’audience, ni suivi publicitaire, ni service tiers.</p>
+            </section>
+
+            <section class="highlight">
+                <h2>Apple Music</h2>
+                <p>Pour lire votre musique, Bobine Music vous demande l’accès à Apple Music. Avec votre accord, elle peut :</p>
+                <ul>
+                    <li>afficher vos albums et vos playlists, et rechercher dans le catalogue Apple Music ;</li>
+                    <li>lire la musique ;</li>
+                    <li>ajouter un album à votre bibliothèque, quand vous le demandez ;</li>
+                    <li>enregistrer une compilation en playlist dans votre bibliothèque, quand vous le demandez.</li>
+                </ul>
+                <p>Ces échanges se font directement entre votre appareil et Apple, comme dans l’app Musique. Ils relèvent de votre abonnement et de la <a href="https://www.apple.com/fr/legal/privacy/fr-ww/">politique de confidentialité d’Apple</a>. Les pochettes des albums sont elles aussi téléchargées depuis les serveurs d’Apple.</p>
+                <p>Vous pouvez retirer cet accès à tout moment dans <strong>Réglages › Applications › Bobine Music</strong>.</p>
+            </section>
+
+            <section>
+                <h2>Ce qui reste sur l’appareil</h2>
+                <p>Pour que vous retrouviez vos cassettes, l’application enregistre uniquement sur votre iPhone ou votre iPad :</p>
+                <ul>
+                    <li>vos compilations : leur nom, leur étiquette, leur dédicace et la liste de leurs titres ;</li>
+                    <li>vos réglages : apparence, sons, vibrations, affichage sur la télé ;</li>
+                    <li>vos dernières recherches ;</li>
+                    <li>le titre, l’artiste et la pochette de la cassette en cours, pour les widgets de l’écran d’accueil.</li>
+                </ul>
+                <p>Ces informations ne quittent jamais l’appareil, sauf dans la sauvegarde iCloud ou sur ordinateur que vous avez vous-même activée pour tout l’appareil. Pato Switch n’y a jamais accès.</p>
+            </section>
+
+            <section>
+                <h2>Partager une compilation</h2>
+                <p>Quand vous partagez une compilation, l’application crée une image de la cassette et de sa jaquette, puis ouvre la feuille de partage d’Apple. C’est vous qui choisissez à qui et par quel moyen l’envoyer. Rien n’est envoyé sans votre geste.</p>
+            </section>
+
+            <section>
+                <h2>Aucune autre autorisation</h2>
+                <p>L’application n’accède ni au microphone, ni à l’appareil photo, ni aux photos, ni aux contacts, ni à la localisation. Elle n’envoie aucune notification.</p>
+            </section>
+
+            <section>
+                <h2>Supprimer les données</h2>
+                <ul>
+                    <li><strong>Effacer l’historique</strong>, dans Recherche, efface vos dernières recherches.</li>
+                    <li><strong>Supprimer la cassette</strong> efface une compilation de l’application.</li>
+                    <li>Supprimer l’application efface toutes ses données de l’appareil.</li>
+                </ul>
+                <p>Les albums ajoutés et les playlists enregistrées dans Apple Music restent dans votre bibliothèque : vous pouvez les supprimer depuis l’app Musique.</p>
+            </section>
+
+            <section>
+                <h2>Vos droits</h2>
+                <p>Comme Pato Switch ne reçoit aucune donnée, il n’y a rien à consulter, corriger ou effacer chez nous. Tout reste dans l’application, sur votre appareil, et vous en gardez la maîtrise complète. Pour vos données Apple Music, adressez-vous à Apple.</p>
+            </section>
+
+            <section>
+                <h2>Évolution de cette politique</h2>
+                <p>Cette politique peut évoluer avec l’application. Toute modification sera publiée sur cette page.</p>
+                <p class="muted">Dernière mise à jour : 14 décembre 2026.</p>
+            </section>
+
+            <section>
+                <h2>Contact</h2>
+                <p>Bobine Music est éditée par Pato Switch. Pour toute question sur cette politique de confidentialité, écrivez-nous :<br>
+                Site : <a href="https://www.patoswitch.fr">www.patoswitch.fr</a><br>
+                E-mail : <a href="mailto:info@patoswitch.fr">info@patoswitch.fr</a></p>
+                <p class="muted">Apple Music est une marque d’Apple Inc., déposée aux États-Unis et dans d’autres pays et régions. Bobine Music n’est ni affilié à Apple, ni approuvé par Apple.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            © 2026 Bobine Music · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a> · <a href="bobine-music-assistance.html">Assistance</a> · <a href="bobine-music-marketing.html">Présentation de l’application</a> · <a href="/">Pato Apps</a>
+        </div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>

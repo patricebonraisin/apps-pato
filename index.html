@@ -1278,6 +1278,23 @@ html[data-theme="dark"] .card a:hover {
             </div>
         </div>
 
+        <!-- Bobine Music n'est pas encore sur l'App Store : même principe que Relancelio (data-guide-id, pas de data-app-id). -->
+        <div class="card card--soon" data-guide-id="bobine-music" data-app-name="Bobine Music" data-app-page="bobine-music-marketing.html">
+            <div class="icon-wrap">
+                <img class="icon" src="icons-pato/bobine-music.png" width="76" height="76" loading="lazy" decoding="async" alt="Icône Bobine Music">
+            </div>
+            <h2>Bobine Music</h2>
+            <p>
+                Vos albums Apple Music comme sur cassette : une platine
+                animée, et des compilations à enregistrer, étiqueter
+                et offrir, comme autrefois. Insérer. Écouter. Retourner.
+            </p>
+            <div class="card-actions">
+                <span class="soon-badge">Bientôt disponible</span>
+                <a class="details-link" href="bobine-music-marketing.html" aria-label="En savoir plus sur Bobine Music">En savoir plus</a>
+            </div>
+        </div>
+
         <div class="card" data-app-id="prospectelio" data-app-name="Prospectelio" data-app-page="prospectelio-marketing.html">
             <button class="favorite-button" type="button" aria-pressed="false" aria-label="Ajouter Prospectelio aux favoris">♡</button>
             <div class="icon-wrap">
@@ -1562,6 +1579,9 @@ html[data-theme="dark"] .card a:hover {
             <svg class="footer-link__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c2.67 0 3 .01 4.05.06 1.05.05 1.77.22 2.4.46.65.25 1.2.6 1.73 1.12.52.53.87 1.08 1.12 1.73.24.63.41 1.35.46 2.4.05 1.05.06 1.38.06 4.05s-.01 3-.06 4.05c-.05 1.05-.22 1.77-.46 2.4-.25.65-.6 1.2-1.12 1.73-.53.52-1.08.87-1.73 1.12-.63.24-1.35.41-2.4.46-1.05.05-1.38.06-4.05.06s-3-.01-4.05-.06c-1.05-.05-1.77-.22-2.4-.46a4.9 4.9 0 0 1-1.73-1.12 4.9 4.9 0 0 1-1.12-1.73c-.24-.63-.41-1.35-.46-2.4C2.21 15 2.2 14.67 2.2 12s.01-3 .06-4.05c.05-1.05.22-1.77.46-2.4.25-.65.6-1.2 1.12-1.73.53-.52 1.08-.87 1.73-1.12.63-.24 1.35-.41 2.4-.46C9 2.21 9.33 2.2 12 2.2Zm0 1.8c-2.63 0-2.94.01-3.98.06-.86.04-1.32.18-1.63.3-.41.16-.7.35-1.01.66-.31.31-.5.6-.66 1.01-.12.31-.26.77-.3 1.63C4.37 8.7 4.36 9 4.36 12s.01 3.3.06 4.34c.04.86.18 1.32.3 1.63.16.41.35.7.66 1.01.31.31.6.5 1.01.66.31.12.77.26 1.63.3 1.04.05 1.35.06 3.98.06s2.94-.01 3.98-.06c.86-.04 1.32-.18 1.63-.3.41-.16.7-.35 1.01-.66.31-.31.5-.6.66-1.01.12-.31.26-.77.3-1.63.05-1.04.06-1.35.06-4.34s-.01-3.3-.06-4.34c-.04-.86-.18-1.32-.3-1.63a2.7 2.7 0 0 0-.66-1.01 2.7 2.7 0 0 0-1.01-.66c-.31-.12-.77-.26-1.63-.3C14.94 4.01 14.63 4 12 4Zm0 3.05a4.95 4.95 0 1 1 0 9.9 4.95 4.95 0 0 1 0-9.9Zm0 1.8a3.15 3.15 0 1 0 0 6.3 3.15 3.15 0 0 0 0-6.3Zm5.1-3.15a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1Z" fill="currentColor"/></svg>
             <span>Instagram</span>
         </a>
+        <a class="footer-link" href="mentions-legales.html">
+            <span>Mentions légales</span>
+        </a>
     </div>
     <button class="update-button" id="update-button" type="button">Vérifier les nouveautés</button>
     <span class="update-status" id="update-status" role="status" aria-live="polite"></span>
@@ -1660,6 +1680,7 @@ const guideRecommendations = {
         message: "Pour une soirée à deux, un défi de quelques secondes ou une pause lecture, voici de quoi souffler.",
         apps: [
             { id: "miss-kiko", phrase: "Des histoires à vivre avec les enfants" },
+            { id: "bobine-music", phrase: "Vos albums comme sur cassette" },
             { id: "face-a-face", phrase: "Répondez en secret, pensez-vous pareil ?" },
             { id: "pulse", phrase: "Touchez au moment parfait" },
             { id: "pato-pong", phrase: "Le classique de la balle, revisité" },
