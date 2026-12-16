@@ -1202,7 +1202,7 @@ html[data-theme="dark"] .card a:hover {
         </div>
         <div class="panel-card stat-card">
             <div>
-                <span id="apps-count">15</span>
+                <span id="apps-count">17</span>
                 <small>apps publiées dans la collection sur l'App Store</small>
                 <small class="free-tag">Toutes gratuites</small>
                 <small class="compat-note">Compatible iPhone 11 ou plus récent • iOS 26 requis (iOS 27 pour Face à Face)</small>
@@ -1278,11 +1278,12 @@ html[data-theme="dark"] .card a:hover {
             </div>
         </div>
 
-        <!-- Bobine Music n'est pas encore sur l'App Store : même principe que Relancelio (data-guide-id, pas de data-app-id). -->
-        <div class="card card--soon" data-guide-id="bobine-music" data-app-name="Bobine Music" data-app-page="bobine-music-marketing.html">
+        <div class="card" data-app-id="bobine-music" data-app-name="Bobine Music" data-app-page="bobine-music-marketing.html">
+            <button class="favorite-button" type="button" aria-pressed="false" aria-label="Ajouter Bobine Music aux favoris">♡</button>
             <div class="icon-wrap">
                 <img class="icon" src="icons-pato/bobine-music.png" width="76" height="76" loading="lazy" decoding="async" alt="Icône Bobine Music">
             </div>
+            <span class="update-sticker"><time datetime="2026-12-16">Nouveau sur l’App Store</time></span>
             <h2>Bobine Music</h2>
             <p>
                 Vos albums Apple Music comme sur cassette : une platine
@@ -1290,7 +1291,7 @@ html[data-theme="dark"] .card a:hover {
                 et offrir, comme autrefois. Insérer. Écouter. Retourner.
             </p>
             <div class="card-actions">
-                <span class="soon-badge">Bientôt disponible</span>
+                <a href="https://apps.apple.com/fr/app/bobine-music/id6846728702" target="_blank" rel="noopener noreferrer" aria-label="Télécharger Bobine Music sur l’App Store">Télécharger</a>
                 <a class="details-link" href="bobine-music-marketing.html" aria-label="En savoir plus sur Bobine Music">En savoir plus</a>
             </div>
         </div>
