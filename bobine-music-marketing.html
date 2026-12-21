@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Bobine Music — vos albums Apple Music comme sur cassette, sur iPhone et iPad : une platine animée, des compilations à enregistrer, étiqueter et offrir, des widgets et l’affichage sur la télé. Gratuite et sans publicité.">
+    <meta name="description" content="Bobine Music — vos albums Apple Music et vos propres fichiers audio comme sur cassette, sur iPhone et iPad : une platine animée, des compilations à enregistrer, étiqueter et offrir, des widgets et l’affichage sur la télé. Gratuite, sans publicité, et même sans abonnement.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Pato Apps">
     <meta property="og:title" content="Bobine Music — Votre musique a une face B">
-    <meta property="og:description" content="Une platine à cassettes pour votre musique Apple Music, et des compilations à enregistrer, étiqueter et offrir, comme autrefois.">
+    <meta property="og:description" content="Une platine à cassettes pour votre musique Apple Music ou vos propres fichiers, et des compilations à enregistrer, étiqueter et offrir, comme autrefois.">
     <meta property="og:url" content="https://www.patoswitch.fr/bobine-music-marketing.html">
     <meta property="og:image" content="https://www.patoswitch.fr/bobine-music-compilation.jpg">
     <title>Bobine Music — Votre musique a une face B</title>
@@ -110,6 +110,8 @@
         .audience h3 { margin-bottom: 6px; color: var(--turquoise-deep); font-size: 18px; }
         .audience p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
+        /* Ma discothèque (2.0) : vos propres fichiers, sur le fond pâle de l’application. */
+        .discotheque { background: var(--pale); }
         .honest { background: var(--pale); }
         .honest-card { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 980px; margin: 0 auto; padding: 42px; border: 2px dashed rgba(204, 26, 107, .4); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
         .honest h2 { margin-bottom: 12px; color: var(--turquoise-deep); font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
@@ -219,18 +221,19 @@
             </nav>
             <div class="hero-grid" id="accueil">
                 <div class="hero-copy">
-                    <p class="eyebrow">APPLE MUSIC · IPHONE ET IPAD</p>
+                    <p class="eyebrow">APPLE MUSIC · VOS FICHIERS · IPHONE ET IPAD</p>
                     <h1>Votre musique <em>a une face B.</em></h1>
                     <p class="slogan">Insérer. Écouter. Retourner.</p>
-                    <p class="lead">Bobine Music transforme votre iPhone en platine à cassettes. Touchez un album ou une playlist Apple Music : la cassette s’insère avec son petit clac, les bobines se mettent à tourner et la bande défile. Et comme autrefois, vous pouvez enregistrer vos propres compilations.</p>
+                    <p class="lead">Bobine Music transforme votre iPhone en platine à cassettes. Touchez un album ou une playlist Apple Music, ou un album de vos propres fichiers : la cassette s’insère avec son petit clac, les bobines se mettent à tourner et la bande défile. Et comme autrefois, vous pouvez enregistrer vos propres compilations.</p>
                     <div class="actions">
                         <a class="button button-primary" href="https://apps.apple.com/fr/app/bobine-music/id6846728702" target="_blank" rel="noopener noreferrer">Télécharger sur l’App Store</a>
                         <a class="button button-secondary" href="#compilations">Voir les compilations</a>
                     </div>
                     <p class="promise"><span>●</span> Une vraie platine animée : bobines à tourner du doigt, bande, compteur et touches de magnéto.</p>
-                    <p class="promise"><span>●</span> Des compilations C-46, C-60 ou C-90, face A et face B, à étiqueter et à offrir.</p>
+                    <p class="promise"><span>●</span> Nouveau : Ma discothèque, pour écouter vos CD copiés et vos MP3, même sans abonnement Apple Music.</p>
+                    <p class="promise"><span>●</span> Des compilations C-46, C-60 ou C-90, face A et face B, à étiqueter et à offrir, ou composées pour vous par Apple Intelligence.</p>
                     <p class="promise"><span>●</span> Des widgets, AirPlay vers la télé et les enceintes, l’iPad et l’iPhone pliable.</p>
-                    <p class="promise"><span>●</span> Gratuite, sans publicité, sans compte : vos cassettes restent sur votre appareil.</p>
+                    <p class="promise"><span>●</span> Gratuite, sans publicité, sans compte : Pato Switch ne reçoit aucune donnée.</p>
                 </div>
                 <div class="phone">
                     <img src="bobine-music-platine.jpg" width="689" height="1500" alt="La platine de Bobine Music sur un iPhone : une cassette transparente aux motifs turquoise, rose et jaune, ses deux bobines jaunes, son étiquette et les cinq touches de lecture.">
@@ -240,6 +243,17 @@
     </header>
 
     <main>
+        <section class="discotheque" id="discotheque">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">NOUVEAU · MA DISCOTHÈQUE</p><h2>Vos CD et vos MP3 ont enfin leur platine.</h2><p>Plus besoin d’Apple Music : importez vos propres fichiers audio, et Bobine Music en fait des cassettes, avec leurs pochettes, leur clac et leurs bobines qui tournent.</p></div>
+                <div class="feature-grid">
+                    <article class="feature"><div class="feature-icon">◉</div><h3>Vos propres fichiers</h3><p>Vos CD copiés, vos MP3, vos fichiers AAC, ALAC, WAV, AIFF ou FLAC : choisissez-les dans l’app Fichiers, sur l’iPhone, dans iCloud Drive ou sur une clé USB, ou partagez-les vers Bobine Music. Ils sont rangés par album, avec leur pochette.</p></article>
+                    <article class="feature"><div class="feature-icon">✓</div><h3>Sans abonnement</h3><p>Toute l’app fonctionne avec vos fichiers : la platine, les compilations, l’étiquette, la jaquette, la télé. Et avec Apple Music, vous mélangez les deux sur la même étagère.</p></article>
+                    <article class="feature"><div class="feature-icon">⇪</div><h3>Une sauvegarde .bobine</h3><p>Un seul fichier réunit la musique, les pochettes et l’étiquette d’une cassette. Gardez-le dans Fichiers ou passez-le par AirDrop sur un autre de vos appareils.</p></article>
+                </div>
+            </div>
+        </section>
+
         <section id="platine">
             <div class="container">
                 <div class="intro"><p class="eyebrow">LA PLATINE</p><h2>Le plaisir d’écouter un album en entier.</h2><p>Bobine Music ne remplace pas l’app Musique : elle vous offre une autre façon de l’écouter, plus lente et plus tactile, où l’on choisit une cassette et on la laisse tourner.</p></div>
@@ -250,10 +264,10 @@
                     <article class="feature"><div class="feature-icon">✎</div><h3>Le crayon</h3><p>Tournez une bobine du bout du doigt pour revenir en arrière ou avancer dans le titre, comme avec un crayon autrefois.</p></article>
                     <article class="feature"><div class="feature-icon">☕</div><h3>Des cassettes qui vieillissent</h3><p>À force d’écoutes, l’étiquette jaunit, ses coins s’usent, et un jour apparaît une trace de tasse de café.</p></article>
                     <article class="feature"><div class="feature-icon">▤</div><h3>La jaquette</h3><p>Sur iPad et sur l’iPhone pliable déplié, la jaquette s’affiche à côté de la cassette : la pochette et la liste des titres, à toucher pour les écouter.</p></article>
-                    <article class="feature"><div class="feature-icon">♫</div><h3>Toute votre musique</h3><p>Vos albums, vos playlists, vos artistes, vos écoutes récentes, les suggestions d’Apple Music, et la recherche dans tout le catalogue.</p></article>
+                    <article class="feature"><div class="feature-icon">♫</div><h3>Toute votre musique</h3><p>Vos albums, vos playlists, vos artistes, vos écoutes récentes, les suggestions d’Apple Music, la recherche dans tout le catalogue, et vos propres fichiers dans Ma discothèque.</p></article>
                     <article class="feature"><div class="feature-icon">⌕</div><h3>Une recherche futée</h3><p>Suggestions d’Apple Music pendant la saisie, recherches récentes, et un appui long sur un titre pour l’ajouter à une compilation.</p></article>
                     <article class="feature"><div class="feature-icon">▦</div><h3>Des widgets</h3><p>Sur l’écran d’accueil, la cassette en cours avec sa pochette, ou l’icône de Bobine Music en grand pour lancer l’app d’un geste.</p></article>
-                    <article class="feature"><div class="feature-icon">▭</div><h3>Sur la télé et vos enceintes</h3><p>Par AirPlay ou par câble, la cassette et la jaquette s’affichent en plein écran sur la télé, et l’iPhone devient la télécommande. Pour le son seul, « Écouter sur… » envoie la musique vers une enceinte AirPlay.</p></article>
+                    <article class="feature"><div class="feature-icon">▭</div><h3>Sur la télé et vos enceintes</h3><p>Par AirPlay ou par câble, la cassette et la jaquette s’affichent en plein écran sur la télé, et l’iPhone devient la télécommande. Pour le son seul, la touche AirPlay de la platine envoie la musique vers une enceinte, et devient turquoise quand le son passe ailleurs.</p></article>
                     <article class="feature"><div class="feature-icon">◧</div><h3>Pensée pour l’iPhone pliable</h3><p>Plié, la cassette passe en plein écran, les touches rangées sur le côté : posé sur un bureau, l’iPhone devient un vrai lecteur de cassettes. À moitié ouvert, la cassette se tient debout sur la moitié haute, et la jaquette et les touches restent sous vos doigts.</p></article>
                     <article class="feature"><div class="feature-icon">♿</div><h3>Accessible</h3><p>Chaque touche est décrite pour VoiceOver, le texte suit la taille choisie dans les réglages, et les couleurs restent lisibles en mode clair comme en mode sombre.</p></article>
                 </div>
@@ -265,10 +279,10 @@
                 <div>
                     <p class="eyebrow">VOS COMPILATIONS</p>
                     <h2>Enregistrez la cassette que vous auriez aimé offrir.</h2>
-                    <p class="mixtape-copy">Souvenez-vous des compilations qu’on préparait pour un voyage, une fête ou quelqu’un qu’on aimait. Bobine Music vous les fait retrouver, avec les morceaux d’Apple Music.</p>
+                    <p class="mixtape-copy">Souvenez-vous des compilations qu’on préparait pour un voyage, une fête ou quelqu’un qu’on aimait. Bobine Music vous les fait retrouver, avec les morceaux d’Apple Music ou vos propres fichiers.</p>
                     <div class="steps">
                         <div class="step"><div class="step-number">01</div><div><h3>Choisissez une cassette vierge</h3><p>Donnez-lui un nom et une longueur : C-46, C-60 ou C-90.</p></div></div>
-                        <div class="step"><div class="step-number">02</div><div><h3>Enregistrez vos morceaux</h3><p>La face A se remplit d’abord, puis la face B. Un geste suffit pour passer un titre sur l’autre face.</p></div></div>
+                        <div class="step"><div class="step-number">02</div><div><h3>Enregistrez vos morceaux</h3><p>La face A se remplit d’abord, puis la face B. Un geste suffit pour passer un titre sur l’autre face. Pas d’idée ? « Compose-moi une cassette » : Apple Intelligence la remplit pour vous, d’après une envie et vos écoutes.</p></div></div>
                         <div class="step"><div class="step-number">03</div><div><h3>Écrivez l’étiquette et signez-la</h3><p>Choisissez la couleur du boîtier, écrivez le nom et une dédicace au feutre : votre prénom signe la cassette, « Compilé par … ».</p></div></div>
                         <div class="step"><div class="step-number">04</div><div><h3>Retournez la cassette</h3><p>Sur la platine, la face A, puis la face B, comme au bon vieux temps.</p></div></div>
                         <div class="step"><div class="step-number">05</div><div><h3>Offrez-la</h3><p>Partagez une image de la cassette et de sa jaquette, ou enregistrez-la en playlist dans Apple Music.</p></div></div>
@@ -283,7 +297,7 @@
 
         <section id="pour-qui">
             <div class="container">
-                <div class="intro"><p class="eyebrow">POUR QUI ?</p><h2>Pour ceux qui ont grandi avec un walkman, et les autres.</h2><p>Il suffit d’un abonnement Apple Music. La cassette de démonstration se lit même sans.</p></div>
+                <div class="intro"><p class="eyebrow">POUR QUI ?</p><h2>Pour ceux qui ont grandi avec un walkman, et les autres.</h2><p>Avec un abonnement Apple Music, tout le catalogue passe en cassette. Sans abonnement, ce sont vos propres fichiers audio. Et la cassette de démonstration se lit dans tous les cas.</p></div>
                 <div class="audience-grid">
                     <article class="audience"><div class="audience-emoji">📼</div><h3>Les nostalgiques</h3><p>Retrouver le geste de la cassette qu’on insère et des bobines qui tournent.</p></article>
                     <article class="audience"><div class="audience-emoji">💿</div><h3>Les amoureux d’albums</h3><p>Écouter un disque du début à la fin, dans l’ordre voulu par l’artiste.</p></article>
@@ -299,15 +313,16 @@
                     <div>
                         <p class="eyebrow">EN TOUTE TRANSPARENCE</p>
                         <h2>Ce que Bobine Music ne fait pas.</h2>
-                        <p>Pour bien choisir, mieux vaut connaître ses limites. Bobine Music est une autre façon d’écouter Apple Music ; elle ne remplace ni l’app Musique, ni votre abonnement.</p>
-                        <p class="privacy"><strong>Votre musique vous appartient.</strong> Pas de compte, pas de publicité, pas de suivi : Pato Switch ne reçoit aucune donnée. Vos compilations et vos réglages restent sur votre appareil. <a href="bobine-music-confidentialite.html">Lire la politique de confidentialité</a></p>
+                        <p>Pour bien choisir, mieux vaut connaître ses limites. Bobine Music est une autre façon d’écouter Apple Music et vos propres fichiers ; elle ne remplace ni l’app Musique, ni votre abonnement.</p>
+                        <p class="privacy"><strong>Votre musique vous appartient.</strong> Pas de compte, pas de publicité, pas de suivi : Pato Switch ne reçoit aucune donnée. Vos compilations Apple Music vous suivent sur vos appareils par votre propre compte iCloud ; les fichiers de Ma discothèque restent sur l’appareil où vous les avez importés. <a href="bobine-music-confidentialite.html">Lire la politique de confidentialité</a></p>
                     </div>
                     <ul>
-                        <li>Elle ne vend pas de musique et n’enregistre aucun fichier audio : tout ce que vous écoutez vient d’Apple Music.</li>
+                        <li>Elle ne vend pas de musique et ne télécharge aucun morceau : vous écoutez Apple Music, ou les fichiers que vous importez vous-même.</li>
+                        <li>Elle ne lit pas les fichiers protégés (anciens achats iTunes protégés, téléchargements de Spotify, Deezer ou Apple Music).</li>
                         <li>Elle ne fonctionne pas avec d’autres services de musique, comme Spotify ou Deezer.</li>
                         <li>Elle ne diffuse pas vers Chromecast (Google Cast) : pour la télé et les enceintes, elle passe par AirPlay.</li>
-                        <li>Elle n’imite pas le souffle ni les défauts d’une vraie bande : le son reste celui d’Apple Music.</li>
-                        <li>Elle ne synchronise pas les compilations entre plusieurs appareils : pour les retrouver ailleurs, enregistrez-les en playlists dans Apple Music.</li>
+                        <li>Elle n’imite pas le souffle ni les défauts d’une vraie bande : le son reste celui de votre musique.</li>
+                        <li>Elle ne synchronise pas Ma discothèque entre plusieurs appareils : pour passer vos cassettes ailleurs, utilisez la sauvegarde .bobine.</li>
                         <li>Elle n’a ni compte, ni publicité, ni achat intégré.</li>
                     </ul>
                 </div>
