@@ -2008,5 +2008,211 @@ html[data-theme="dark"] .duo-edge-background::before {
     updateDuoEdge();
 })();
 </script>
+
+<!-- Popup Bonne Année : affiché une fois par an et par appareil, du 1er au 31 janvier -->
+<style>
+.ny-overlay {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(17, 19, 26, 0.45);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
+    padding: 20px;
+}
+.ny-overlay[hidden] { display: none; }
+.ny-overlay.is-visible { opacity: 1; pointer-events: auto; }
+.ny-card {
+    position: relative; max-width: 380px; width: 100%;
+    background: var(--surface-strong); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 28px;
+    box-shadow: var(--shadow); padding: 36px 28px 28px; text-align: center;
+    transform: scale(.92); transition: transform .35s cubic-bezier(.2,.9,.3,1.2);
+}
+.ny-overlay.is-visible .ny-card { transform: scale(1); }
+.ny-emoji { font-size: 56px; line-height: 1; margin-bottom: 12px; }
+.ny-card h2 {
+    margin: 0 0 10px; font-size: 28px;
+    background: linear-gradient(90deg, var(--pato-blue), var(--pato-orange));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ny-card p { margin: 0 0 22px; color: var(--ink-soft); line-height: 1.5; }
+.ny-btn {
+    border: 0; border-radius: 999px; padding: 12px 28px; cursor: pointer;
+    font: inherit; font-weight: 600; color: #fff; background: var(--pato-blue);
+}
+.ny-close {
+    position: absolute; top: 12px; right: 14px; border: 0; background: none;
+    font-size: 22px; color: var(--muted); cursor: pointer;
+}
+.ny-confetti {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 10000; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .ny-overlay, .ny-card { transition: none; }
+}
+</style>
+
+<div class="ny-overlay" id="nyPopup" role="dialog" aria-modal="true" aria-labelledby="nyTitle" hidden>
+    <div class="ny-card">
+        <button class="ny-close" type="button" aria-label="Fermer">×</button>
+        <div class="ny-emoji" aria-hidden="true">🎉</div>
+        <h2 id="nyTitle">Bonne année <span id="nyYear"></span> !</h2>
+        <p>Merci d'utiliser mes applis. Je vous souhaite une très belle année, pleine de réussites et de bonheur.<br>— Pato</p>
+        <button class="ny-btn" type="button">Merci !</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    const LAST_DAY = 31;              // Affiché du 1er au 31 janvier inclus
+    const STORAGE_KEY = 'patoNewYearShown';
+    const popup = document.getElementById('nyPopup');
+    if (!popup) return;
+
+    function alreadyShown(year) {
+        try { return localStorage.getItem(STORAGE_KEY) === String(year); }
+        catch (e) { return false; }
+    }
+
+    function isNewYearPeriod(d) {
+        return d.getMonth() === 0 && d.getDate() <= LAST_DAY;
+    }
+
+    // Confettis dessinés sur un canvas : deux « canons » tirent depuis les coins bas de l'écran.
+    function launchConfetti() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'ny-confetti';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) { canvas.remove(); return; }
+
+        function resize() {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const colors = ['#3454C3', '#FA9748', '#FFD166', '#EF476F', '#06D6A0', '#8EA8FF', '#FFFFFF'];
+        const pieces = [];
+        const rand = (min, max) => min + Math.random() * (max - min);
+
+        function burst(fromLeft, count) {
+            const w = window.innerWidth, h = window.innerHeight;
+            const power = Math.sqrt(h) * 0.8;   // s'adapte à la hauteur de l'écran
+            for (let i = 0; i < count; i++) {
+                const angle = (fromLeft ? -60 : -120) * Math.PI / 180 + rand(-0.3, 0.3);
+                const speed = power * rand(0.6, 1.1);
+                pieces.push({
+                    x: fromLeft ? rand(-10, w * 0.05) : rand(w * 0.95, w + 10),
+                    y: h + 10,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: rand(6, 11),
+                    rot: rand(0, Math.PI * 2),
+                    vr: rand(-0.25, 0.25),
+                    flip: rand(0, Math.PI * 2),
+                    vflip: rand(0.08, 0.2),
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    round: Math.random() < 0.3
+                });
+            }
+        }
+
+        burst(true, 90);
+        burst(false, 90);
+        setTimeout(() => { burst(true, 50); burst(false, 50); }, 650);
+
+        let last = performance.now();
+        const started = last;
+
+        function frame(now) {
+            const dt = Math.min((now - last) / 16.67, 3);   // normalisé à 60 i/s
+            last = now;
+            const h = window.innerHeight;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = pieces.length - 1; i >= 0; i--) {
+                const p = pieces[i];
+                p.vy += 0.28 * dt;              // gravité
+                p.vx *= Math.pow(0.985, dt);    // résistance de l'air
+                p.vy *= Math.pow(0.985, dt);
+                p.x += p.vx * dt + Math.sin(p.flip) * 0.6;
+                p.y += p.vy * dt;
+                p.rot += p.vr * dt;
+                p.flip += p.vflip * dt;
+
+                if (p.y > h + 30 && p.vy > 0) { pieces.splice(i, 1); continue; }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.scale(1, Math.cos(p.flip));  // effet de papier qui virevolte
+                ctx.fillStyle = p.color;
+                if (p.round) {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size / 1.5);
+                }
+                ctx.restore();
+            }
+
+            // On continue tant qu'il reste des confettis (avec une limite de sécurité de 10 s)
+            if ((pieces.length > 0 || now - started < 1000) && now - started < 10000) {
+                requestAnimationFrame(frame);
+            } else {
+                window.removeEventListener('resize', resize);
+                canvas.remove();
+            }
+        }
+        requestAnimationFrame(frame);
+    }
+
+    function show() {
+        const year = new Date().getFullYear();
+        if (alreadyShown(year) || !popup.hidden) return;
+        document.getElementById('nyYear').textContent = year;
+        popup.hidden = false;
+        requestAnimationFrame(() => popup.classList.add('is-visible'));
+        popup.querySelector('.ny-btn').focus();
+        launchConfetti();
+    }
+
+    function hide() {
+        popup.classList.remove('is-visible');
+        setTimeout(() => { popup.hidden = true; }, 350);
+        try { localStorage.setItem(STORAGE_KEY, String(new Date().getFullYear())); } catch (e) {}
+    }
+
+    popup.querySelector('.ny-close').addEventListener('click', hide);
+    popup.querySelector('.ny-btn').addEventListener('click', hide);
+    popup.addEventListener('click', (e) => { if (e.target === popup) hide(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !popup.hidden) hide(); });
+
+    // Pour tester à tout moment : ajouter ?bonneannee à l'adresse de la page
+    if (new URLSearchParams(location.search).has('bonneannee')) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        show();
+        return;
+    }
+
+    const now = new Date();
+    if (isNewYearPeriod(now)) {
+        show();
+    } else if (now.getMonth() === 11 && now.getDate() === 31) {
+        // Page ouverte le 31 décembre : déclenchement automatique à minuit pile
+        const midnight = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+        setTimeout(show, midnight - now);
+    }
+})();
+</script>
 </body>
 </html>
