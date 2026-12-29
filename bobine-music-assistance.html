@@ -139,7 +139,7 @@
                 <details>
                     <summary>Faut-il un abonnement Apple Music ?</summary>
                     <div class="answer">
-                        <p>Pour écouter le catalogue Apple Music, oui. <strong>Sans abonnement</strong>, Bobine Music joue vos propres fichiers audio (vos CD copiés, vos MP3…) dans <strong>Collection › Ma discothèque</strong>, et vous pouvez en faire des cassettes. La cassette de démonstration s’écoute aussi sans compte : appuyez sur <strong>Lecture</strong> dans l’onglet Lecteur.</p>
+                        <p>Pour écouter le catalogue Apple Music, oui. <strong>Sans abonnement</strong>, Bobine Music joue vos propres fichiers audio (vos CD copiés, vos MP3…) dans <strong>Collection › Ma discothèque</strong>, et vous pouvez en faire des cassettes. Elle joue aussi la musique de votre propre serveur Navidrome ou compatible Subsonic, dans <strong>Collection › Mon serveur</strong>. La cassette de démonstration s’écoute aussi sans compte : appuyez sur <strong>Lecture</strong> dans l’onglet Lecteur.</p>
                         <p>Pour brancher Apple Music, allez dans <strong>Réglages › Source</strong> et acceptez l’accès à votre bibliothèque. Votre abonnement et votre compte restent gérés par Apple.</p>
                     </div>
                 </details>
@@ -165,6 +165,32 @@
                             <li>Les morceaux sont rangés par album, avec leur pochette. Un appui long sur un morceau permet de corriger son titre ou son artiste ; le menu <strong>•••</strong> en haut de la page d’un album › <strong>Modifier l’album</strong> corrige l’album.</li>
                             <li>Aucun abonnement n’est nécessaire. Les fichiers restent sur cet appareil.</li>
                         </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment écouter la musique de mon serveur Navidrome ou Subsonic ?</summary>
+                    <div class="answer">
+                        <p>Allez dans <strong>Réglages › Serveur de musique › Brancher un serveur</strong>, ou dans <strong>Collection › Mon serveur</strong>. Tapez l’adresse du serveur (chez vous, l’adresse locale suffit, par exemple 192.168.1.20:4533), puis votre identifiant et votre mot de passe, ou une <strong>clé d’API</strong> si votre serveur en propose. Pas de serveur ? Touchez <strong>Essayer le serveur de démonstration</strong>.</p>
+                        <ul>
+                            <li><strong>Écouter</strong> : dans Mon serveur, choisissez Albums, Artistes ou Playlists, puis touchez <strong>Lire la cassette</strong>. Le premier morceau s’enregistre sur l’appareil, la cassette démarre, et la suite arrive pendant l’écoute.</li>
+                            <li><strong>Rechercher</strong> : l’onglet Recherche a une section <strong>Mon serveur</strong>.</li>
+                            <li><strong>Compilations</strong> : un appui long sur un morceau du serveur › <strong>Ajouter à une compilation</strong> le copie dans Ma discothèque. Sur une playlist, <strong>Copier en cassette</strong> en fait une cassette entière.</li>
+                            <li><strong>Enregistrer sur mon serveur</strong> : sur une cassette de Ma discothèque, ce bouton crée, puis met à jour, une playlist du même nom sur votre serveur. Seuls les morceaux venus du serveur y vont ; Bobine Music indique combien sont restés de côté.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Mon serveur ne se branche pas</summary>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>« Le serveur ne répond pas »</strong> : vérifiez l’adresse et le port (Navidrome utilise souvent 4533), et que le serveur est allumé. Hors de chez vous, une adresse locale (192.168…) ne répond pas : utilisez l’adresse publique de votre serveur.</li>
+                            <li><strong>Sur votre réseau local</strong>, iOS demande la permission d’accéder aux appareils du réseau : acceptez-la. Si vous l’avez refusée, activez-la dans <strong>Réglages › Applications › Bobine Music › Réseau local</strong>.</li>
+                            <li><strong>« Identifiant, mot de passe ou clé d’API incorrect »</strong> : vérifiez-les dans la page web de votre serveur.</li>
+                            <li><strong>« Cette adresse ne mène pas à un serveur Subsonic »</strong> : l’adresse ouvre une autre page web. Ajoutez le chemin du serveur s’il en a un (par exemple monsite.fr/navidrome).</li>
+                        </ul>
+                        <p>Pour changer de serveur ou de compte, touchez <strong>Débrancher le serveur</strong> dans Réglages › Serveur de musique, puis branchez-le à nouveau.</p>
                     </div>
                 </details>
 
@@ -279,9 +305,10 @@
             <section>
                 <h2>Ce que Bobine Music ne fait pas</h2>
                 <div class="limits">
-                    <p>Bobine Music est une autre façon d’écouter Apple Music et vos propres fichiers ; elle ne remplace ni l’app Musique, ni votre abonnement.</p>
+                    <p>Bobine Music est une autre façon d’écouter Apple Music, vos propres fichiers et votre serveur ; elle ne remplace ni l’app Musique, ni votre abonnement.</p>
                     <ul>
-                        <li>Elle ne vend pas de musique et ne télécharge aucun morceau : vous écoutez Apple Music, ou les fichiers que vous importez vous-même.</li>
+                        <li>Elle ne vend pas de musique : vous écoutez Apple Music, les fichiers que vous importez vous-même, ou ceux de votre propre serveur.</li>
+                        <li>Elle ne fournit pas de serveur de musique : Mon serveur se branche sur le vôtre (Navidrome ou compatible Subsonic).</li>
                         <li>Elle ne lit pas les fichiers protégés (anciens achats iTunes protégés, téléchargements de Spotify, Deezer ou Apple Music).</li>
                         <li>Elle ne fonctionne pas avec d’autres services de musique, comme Spotify ou Deezer.</li>
                         <li>Elle ne diffuse pas vers Chromecast (Google Cast) : pour la télé et les enceintes, elle passe par AirPlay.</li>

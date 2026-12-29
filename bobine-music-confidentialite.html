@@ -160,6 +160,19 @@
                 </ul>
             </section>
 
+            <section class="highlight">
+                <h2>Mon serveur : votre serveur de musique</h2>
+                <p>Si vous branchez votre propre serveur de musique (Navidrome, ou tout serveur compatible Subsonic), Bobine Music échange <strong>directement avec ce serveur</strong>, à l’adresse que vous avez tapée. Rien ne passe par Pato Switch.</p>
+                <ul>
+                    <li>L’adresse du serveur et votre identifiant sont gardés dans les réglages de l’application. Votre mot de passe, ou votre clé d’API, est gardé dans le <strong>trousseau</strong> de l’appareil. Le mot de passe lui-même n’est pas envoyé : chaque demande est signée d’un code calculé à partir de lui. Seuls d’anciens serveurs qui ne connaissent pas cette méthode le reçoivent, simplement encodé ; avec eux, préférez une adresse en https.</li>
+                    <li>Pour lire une cassette, les morceaux sont enregistrés sur l’appareil, dans l’espace de cache de l’application. iOS peut les effacer quand il manque de place ; <strong>Débrancher le serveur</strong> les efface aussi.</li>
+                    <li>Un morceau que vous ajoutez à une compilation est copié dans Ma discothèque, et suit alors ses règles : il reste sur cet appareil.</li>
+                    <li>Bobine Music crée ou modifie une playlist sur votre serveur <strong>seulement quand vous le demandez</strong> (« Enregistrer sur mon serveur »).</li>
+                    <li>Ce compte n’est pas copié dans iCloud : il faut brancher le serveur sur chaque appareil.</li>
+                </ul>
+                <p>Ce que votre serveur garde (vos écoutes, vos playlists) relève de celui qui l’administre. Le <strong>serveur de démonstration</strong> proposé dans l’application est un serveur public du projet Navidrome : tout le monde y utilise le même compte, et les playlists qu’on y crée sont visibles par tous.</p>
+            </section>
+
             <section>
                 <h2>Les cassettes composées par l’IA</h2>
                 <p>Sur les appareils compatibles avec Apple Intelligence, « Compose-moi une cassette » prépare une compilation à partir de votre souhait et de vos goûts dans Apple Music. Le modèle de langage d’Apple fait ce travail <strong>sur l’appareil</strong> : votre souhait et vos goûts ne sont envoyés ni à Pato Switch ni à un autre service. Les titres choisis sont ensuite vérifiés dans le catalogue Apple Music, comme pour une recherche.</p>
@@ -172,6 +185,7 @@
                 <ul>
                     <li>vos compilations : leur nom, leur étiquette, leur dédicace et la liste de leurs titres ;</li>
                     <li>les fichiers audio de Ma discothèque, leurs pochettes et leurs informations (titre, artiste, album) ;</li>
+                    <li>si vous branchez un serveur de musique : son adresse, votre identifiant, votre mot de passe ou votre clé d’API (dans le trousseau), et les morceaux enregistrés pour l’écoute ;</li>
                     <li>votre prénom, si vous le donnez, pour signer vos compilations ;</li>
                     <li>vos réglages : apparence, sons, vibrations, affichage sur la télé ;</li>
                     <li>vos dernières recherches ;</li>
@@ -200,6 +214,7 @@
             <section>
                 <h2>Aucune autre autorisation</h2>
                 <p>L’application n’accède ni au microphone, ni à l’appareil photo, ni aux photos, ni aux contacts, ni à la localisation. Elle n’envoie aucune notification.</p>
+                <p>Si votre serveur de musique est sur votre réseau local (par exemple 192.168.1.20), iOS vous demande l’autorisation d’accéder aux appareils de ce réseau. Elle sert uniquement à joindre ce serveur. Vous pouvez la retirer dans <strong>Réglages › Applications › Bobine Music › Réseau local</strong>.</p>
             </section>
 
             <section>
@@ -207,6 +222,7 @@
                 <ul>
                     <li><strong>Effacer l’historique</strong>, dans Recherche, efface vos dernières recherches, sur tous vos appareils.</li>
                     <li><strong>Supprimer la cassette</strong> efface une compilation de l’application, sur tous vos appareils et dans iCloud.</li>
+                    <li><strong>Débrancher le serveur</strong>, dans Réglages › Serveur de musique, efface l’adresse du serveur, votre compte, votre mot de passe et les morceaux enregistrés pour l’écoute. Votre musique et vos playlists restent sur le serveur.</li>
                     <li>Dans Ma discothèque, <strong>Supprimer l’album</strong> ou <strong>Supprimer le morceau</strong> efface la copie du fichier gardée par l’application. Vos originaux, dans Fichiers, ne sont pas touchés.</li>
                     <li>Supprimer l’application efface ses données de l’appareil, dont les fichiers de Ma discothèque et leurs cassettes : pensez à les sauvegarder avant. Si vous utilisez iCloud, la copie de vos cassettes Apple Music y est gardée pour une prochaine installation. Pour l’effacer aussi, supprimez vos cassettes dans l’application avant de la supprimer.</li>
                 </ul>
@@ -221,7 +237,7 @@
             <section>
                 <h2>Évolution de cette politique</h2>
                 <p>Cette politique peut évoluer avec l’application. Toute modification sera publiée sur cette page.</p>
-                <p class="muted">Dernière mise à jour : 21 décembre 2026 (version 2.0).</p>
+                <p class="muted">Dernière mise à jour : 28 décembre 2026 (version 2.1).</p>
             </section>
 
             <section>
