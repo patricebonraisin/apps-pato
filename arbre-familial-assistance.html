@@ -228,6 +228,14 @@
                 </details>
 
                 <details>
+                    <summary>Comment noter le parrain et la marraine ?</summary>
+                    <div class="answer">
+                        <p>Ouvrez la fiche du filleul, touchez « Modifier », puis, dans la carte « Baptême », touchez <strong>« Choisir dans l’arbre »</strong> sous « Parrain » ou « Marraine ». S’il ne figure pas dans l’arbre (un voisin, un ami de la famille), tapez simplement son nom.</p>
+                        <p>Sur la fiche, le parrain et la marraine apparaissent avec leur lien de parenté (« oncle », « grand-mère ») et s’ouvrent d’un toucher ; leur propre fiche liste leurs filleuls. Ils sont lus et écrits dans les fichiers GEDCOM, compris des autres logiciels de généalogie.</p>
+                    </div>
+                </details>
+
+                <details>
                     <summary>Comment noter la sépulture d’une personne ?</summary>
                     <div class="answer">
                         <p>Ouvrez sa fiche, touchez « Modifier », puis remplissez la carte « Sépulture », sous « Décès » : la date et le lieu de l’inhumation. Dans les registres d’avant 1792, c’est souvent la seule trace d’un décès. Une sépulture notée indique que la personne est décédée.</p>
@@ -267,6 +275,23 @@
                     <div class="answer">
                         <p>Ouvrez la fiche de la personne. Dans la section « Famille », sous le nom du conjoint, touchez la ligne avec le petit cœur. En bas de l’écran qui s’ouvre, touchez « Retirer… des conjoints », puis confirmez.</p>
                         <p>Le lien disparaît des deux fiches, avec les informations de leur union (mariage, date, lieu). Les deux personnes restent dans l’arbre, les enfants gardent leurs parents, et les documents joints à l’union restent sur la fiche. Vous pouvez ensuite ajouter le bon conjoint avec « Ajouter un conjoint ».</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Une même personne figure deux fois : comment réunir les deux fiches ?</summary>
+                    <div class="answer">
+                        <p>Ouvrez la fiche à garder, faites-la défiler jusqu’en bas et touchez <strong>« Fusionner avec une autre fiche »</strong>, puis choisissez la fiche en double : les doublons possibles sont proposés en premier. Si « Vérifier l’arbre » a signalé le doublon, le bouton « Fusionner ces deux fiches » est directement sous l’alerte.</p>
+                        <p>Quand les deux fiches ne disent pas la même chose (deux dates de naissance, deux lieux), vous choisissez la bonne. Le reste est réuni : parents, conjoints, enfants, filleuls, documents et notes passent sur la fiche gardée. La fusion apparaît dans l’historique des modifications.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment supprimer une personne saisie en double ou par erreur ?</summary>
+                    <div class="answer">
+                        <p>Ouvrez sa fiche, faites-la défiler jusqu’en bas et touchez <strong>« Supprimer cette personne »</strong>. Avant de confirmer, l’application indique ce qui disparaîtra : ses liens avec ses parents, ses conjoints et ses enfants, et ses documents joints.</p>
+                        <p>Les personnes qui lui étaient reliées restent dans l’arbre. Ses actes d’union restent sur la fiche du conjoint. La suppression apparaît dans l’historique des modifications, avec les informations de la fiche.</p>
+                        <p class="muted">La suppression est définitive. Si l’arbre est partagé, elle est reprise chez vos proches à la fusion suivante.</p>
                     </div>
                 </details>
 
@@ -553,7 +578,23 @@
                             <li>Choisissez « Partager vers l’app Arbre Familial ».</li>
                             <li>Choisissez Messages, Mail, AirDrop ou Fichiers.</li>
                         </ol>
-                        <p>Votre proche reçoit une archive ZIP qui contient l’arbre complet, toutes ses photos et ses documents.</p>
+                        <p>Votre proche reçoit une archive ZIP qui contient l’arbre complet, toutes ses photos et ses documents. Pour ne lui envoyer que la partie qui le concerne, partagez plutôt sa branche (question suivante).</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment partager seulement une partie de mon arbre, par exemple à un oncle ?</summary>
+                    <div class="answer">
+                        <p>Tout votre arbre ne concerne pas chacun de vos proches : votre oncle n’a que faire de la famille de votre autre parent. Partagez-lui seulement sa branche :</p>
+                        <ol>
+                            <li>Ouvrez la fiche de votre oncle, faites-la défiler jusqu’en bas et touchez <strong>« Partager sa branche »</strong>.</li>
+                            <li>Choisissez ce qui l’accompagne. Lui et ses conjoints sont toujours partagés ; par défaut s’y ajoutent <strong>ses ancêtres</strong>, <strong>ses descendants et leurs conjoints</strong> et <strong>ses frères et sœurs</strong>. Activez « Leurs enfants » pour y ajouter ses neveux et nièces, vous compris.</li>
+                            <li>Vérifiez le nombre de personnes et, avec « Voir la liste », chacune d’elles.</li>
+                            <li>Touchez « Partager vers l’app Arbre Familial », ou « Exporter vers un autre logiciel » pour un GEDCOM.</li>
+                        </ol>
+                        <p>Seuls les photos et documents des personnes partagées partent, et les liens vers les autres sont coupés. Les documents de moins de 75 ans sont retenus, sauf si vous activez « Joindre ces documents ».</p>
+                        <p>Si la branche sort du cercle familial, pour un cousin éloigné rencontré sur un forum par exemple, activez <strong>« Masquer les détails des vivants »</strong> : les personnes présumées vivantes ne gardent que leur nom et leurs liens, sans dates, lieux, notes, photos ni documents.</p>
+                        <p class="muted">Votre oncle reçoit un nouvel arbre, « Branche de… », qui est une copie : ce qu’il y change ne modifie pas votre arbre, et cette branche ne peut pas être fusionnée avec le vôtre.</p>
                     </div>
                 </details>
 
@@ -728,6 +769,14 @@
                     <div class="answer">
                         <p>Oui. Ouvrez la fiche de la personne : la section « Rappels en sa mémoire » propose un rappel à sa date de naissance (« Aujourd’hui, Jeanne aurait eu 92 ans ») et un autre à sa date de décès (« Il y a 5 ans, Jeanne nous quittait »). Il faut que la date correspondante soit complète, avec le jour, le mois et l’année.</p>
                         <p>Ces rappels sont désactivés par défaut et restent propres à votre appareil : ils ne sont pas transmis quand vous partagez l’arbre. « Rappels d’anniversaires » doit aussi être activé dans les Réglages.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment ajouter le widget « Ce jour-là dans la famille » ?</summary>
+                    <div class="answer">
+                        <p>Touchez longuement l’écran d’accueil, puis « Modifier » et « Ajouter un widget », et choisissez Arbre Familial. Le widget montre les anniversaires de vos proches vivants avec leur âge, leurs anniversaires de mariage et les ancêtres nés ou décédés ce jour-là, dans tous vos arbres. S’il n’y a rien aujourd’hui, il annonce le prochain événement.</p>
+                        <p>Touchez un nom pour ouvrir sa fiche. Seules les dates complètes (jour, mois et année) comptent, et le widget se met à jour chaque fois que vous ouvrez puis quittez l’application.</p>
                     </div>
                 </details>
 
