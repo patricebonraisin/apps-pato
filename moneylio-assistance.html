@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Assistance de Moneylio, l’app de budget qui fonctionne à partir de vos relevés bancaires, sans connexion à votre banque : questions fréquentes et contact.">
+    <title>Assistance — Moneylio</title>
+    <link rel="icon" type="image/png" href="moneylio-icon.png">
+    <style>
+        :root {
+            --canvas: #f4f6fc;
+            --card: #ffffff;
+            --blue: #1445db;
+            --blue-deep: #002ea1;
+            --navy: #031459;
+            --mint: #14f5c7;
+            --mint-text: #007d66;
+            --ink: #101833;
+            --muted: #555d78;
+            --line: rgba(0, 46, 161, .12);
+            --shadow: 0 22px 55px rgba(3, 20, 89, .13);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+        }
+        a { color: var(--blue); }
+        .container { width: min(780px, calc(100% - 40px)); margin: 0 auto; }
+
+        header { background: radial-gradient(circle at 88% 10%, rgba(20, 245, 199, .24) 0, transparent 32%), linear-gradient(135deg, #f7f9ff, #e3eafb); border-bottom: 1px solid var(--line); }
+        nav { display: flex; align-items: center; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--blue-deep); font-weight: 700; text-decoration: none; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 6px 16px rgba(3, 20, 89, .25); }
+        .wordmark { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+        .intro { padding: 40px 0 56px; }
+        .eyebrow { margin: 0 0 14px; color: var(--mint-text); font-size: 13px; font-weight: 800; letter-spacing: .15em; }
+        h1 { margin: 0 0 18px; color: var(--navy); font-size: clamp(34px, 6vw, 52px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+        .lead { margin: 0; color: var(--muted); font-size: 19px; }
+
+        .contact { margin: -28px 0 48px; padding: 28px 30px; border: 1px solid var(--line); border-top: 5px solid var(--mint); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+        .contact h2 { margin-bottom: 8px; }
+        .contact p { margin: 0 0 10px; }
+        .button { display: inline-flex; align-items: center; min-height: 48px; margin-top: 6px; padding: 0 22px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #1445db 0%, #002ea1 100%); font-size: 16px; font-weight: 700; text-decoration: none; }
+
+        main section { padding-bottom: 30px; }
+        h2 { margin: 0 0 14px; color: var(--navy); font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+        h3 { margin: 26px 0 12px; color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        details { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+        summary { padding: 16px 20px; color: var(--navy); font-weight: 650; cursor: pointer; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        summary::before { content: "+"; display: inline-block; width: 22px; color: var(--mint-text); font-weight: 800; }
+        details[open] summary::before { content: "–"; }
+        .answer { padding: 0 20px 16px 42px; }
+        .answer p { margin: 0 0 10px; }
+        .answer ol, .answer ul { margin: 0 0 10px; padding-left: 20px; }
+        .answer li { margin-bottom: 4px; }
+        .muted { color: var(--muted); font-size: 15px; }
+        .limits { padding: 24px 28px; border: 1px dashed rgba(20, 69, 219, .45); border-radius: 18px; background: var(--card); }
+        .limits p { margin: 0 0 12px; }
+        .limits ul { margin: 0; padding-left: 20px; }
+        .limits li { margin-bottom: 8px; }
+
+        footer { margin-top: 30px; padding: 30px 0 38px; color: #d3ddfa; background: var(--navy); font-size: 13px; }
+        footer a { color: var(--mint); }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        /* Mode sombre : les couleurs de l’application en mode sombre. */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #0b1230;
+                --card: #151e42;
+                --blue: #8fa8ff;
+                --blue-deep: #b3c5ff;
+                --navy: #eef2ff;
+                --mint-text: #3ee6c0;
+                --ink: #eef2ff;
+                --muted: #aab3d1;
+                --line: rgba(143, 168, 255, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            header { background: radial-gradient(circle at 88% 10%, rgba(20, 245, 199, .12) 0, transparent 32%), linear-gradient(135deg, #0a1030, #122058); }
+            .button { color: #031459; background: #b3c5ff; }
+            .limits { border-color: rgba(143, 168, 255, .45); }
+            footer { color: #c3cdee; background: #060b22; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(15, 22, 52, 0.92);
+                color: #eef2ff;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/moneylio-assistance.html">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="brand" href="moneylio-marketing.html" aria-label="Moneylio, présentation"><img class="brand-mark" src="moneylio-icon.png" alt="" width="38" height="38"><span class="wordmark">Moneylio</span></a>
+            </nav>
+            <div class="intro">
+                <p class="eyebrow">ASSISTANCE</p>
+                <h1>Une question sur votre budget ?</h1>
+                <p class="lead">Moneylio vous aide à tenir votre budget et à anticiper la fin du mois, à partir des relevés que vous téléchargez vous-même sur le site de votre banque. Retrouvez ici les réponses aux questions les plus fréquentes.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="contact">
+            <h2>Nous écrire</h2>
+            <p>Une question, une idée, un souci ? Écrivez-nous à <a href="mailto:info@patoswitch.fr">info@patoswitch.fr</a> : Pato Switch lit chaque message et répond dès que possible.</p>
+            <p class="muted">Pour nous aider, indiquez votre modèle d’iPhone ou d’iPad, la version de l’application et le nom de votre banque. <strong>N’envoyez jamais vos relevés, vos identifiants bancaires ni le mot de passe de vos sauvegardes</strong> : nous n’en avons pas besoin. Tout le fonctionnement de l’app est aussi décrit dans son <strong>Mode d’emploi</strong>, dans Réglages › Aide.</p>
+            <a class="button" href="mailto:info@patoswitch.fr?subject=Moneylio%20%E2%80%93%20Assistance">Écrire un e-mail</a>
+        </div>
+
+        <main>
+            <section>
+                <h2>Questions fréquentes</h2>
+
+                <h3>Bien démarrer</h3>
+
+                <details>
+                    <summary>Comment commencer ?</summary>
+                    <div class="answer">
+                        <ol>
+                            <li>Onglet <strong>Comptes</strong> : touchez <strong>Ajouter un compte</strong>. Donnez-lui un nom, choisissez votre banque et indiquez le solde exact du compte à une date donnée (le « solde de référence »).</li>
+                            <li>Sur le site de votre banque, téléchargez l’historique de vos opérations au format OFX, QIF ou CSV.</li>
+                            <li>Revenez dans Moneylio, touchez le bouton d’import (flèche vers le bas, en haut de l’écran Comptes) et choisissez le fichier.</li>
+                        </ol>
+                        <p>Importez au moins trois mois d’historique la première fois : les propositions de budget, la détection des abonnements et les prévisions seront nettement plus justes.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Puis-je essayer l’application sans importer mes relevés ?</summary>
+                    <div class="answer">
+                        <p>Oui. Touchez <strong>Découvrir avec des données d’exemple</strong> : à la fin de la présentation, sur l’écran Comptes tant qu’aucun compte n’existe, ou dans <strong>Réglages › Aide</strong>. Treize mois d’opérations fictives remplissent tous les onglets.</p>
+                        <p>Un bandeau « Mode démo, données fictives » reste affiché en haut de l’écran ; touchez <strong>Quitter le mode démo</strong> pour revenir à vos propres comptes. Les données d’exemple sont alors effacées.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Pourquoi Moneylio ne se synchronise-t-il pas avec ma banque ?</summary>
+                    <div class="answer">
+                        <p>Parce que cela exigerait de confier vos identifiants bancaires, ou un accès permanent à vos comptes, à un intermédiaire qui conserverait vos opérations sur ses serveurs. Moneylio a fait le choix de ne rien centraliser : vous importez vous-même vos relevés, et vos données restent sur votre appareil.</p>
+                        <p>Une fois par semaine suffit pour un suivi précis du budget et des prévisions. Un bandeau vous rappelle quand le dernier import date un peu.</p>
+                    </div>
+                </details>
+
+                <h3>Importer vos relevés</h3>
+
+                <details>
+                    <summary>Où trouver le fichier de mes opérations ?</summary>
+                    <div class="answer">
+                        <p>Presque toutes les banques permettent de télécharger l’historique des opérations depuis leur site web, plus rarement depuis leur application. La fonction s’appelle souvent « Télécharger », « Exporter mes opérations » ou « Historique des opérations ».</p>
+                        <ol>
+                            <li>Connectez-vous à l’espace client de votre banque, de préférence depuis Safari.</li>
+                            <li>Ouvrez le compte souhaité, puis cherchez la fonction de téléchargement ou d’export.</li>
+                            <li>Choisissez la période et le format, puis enregistrez le fichier dans l’app Fichiers.</li>
+                        </ol>
+                        <p>Préférez le format <strong>OFX</strong> (parfois appelé « Money » ou « Microsoft Money ») : il indique le compte et le solde, ce qui rend l’import plus sûr. QIF et CSV fonctionnent aussi très bien.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment retrouver plus vite la page de téléchargement de ma banque ?</summary>
+                    <div class="answer">
+                        <p>Copiez l’adresse de cette page depuis la barre d’adresse de Safari, puis collez-la dans la fiche du compte : maintenez le doigt sur le compte › <strong>Modifier le compte</strong> › champ <strong>Page de téléchargement des relevés</strong>. <strong>Ouvrir le site de…</strong> apparaît ensuite près de « Importer un relevé ».</p>
+                        <ul>
+                            <li>Seules les adresses https sont acceptées. Avant l’ouverture, Moneylio affiche le domaine : vérifiez qu’il s’agit bien de votre banque.</li>
+                            <li>Si l’adresse contient un numéro de compte ou une longue suite de chiffres après un « ? », vous pouvez en général la couper avant le « ? ».</li>
+                            <li>Si iOS ouvre l’app de votre banque à la place du site, passez par Safari : ces apps proposent rarement le téléchargement des relevés.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Mon fichier CSV n’est pas reconnu</summary>
+                    <div class="answer">
+                        <p>Chaque banque présente ses fichiers CSV différemment. Si Moneylio ne reconnaît pas la présentation, un écran vous demande quelle colonne contient la date, le libellé et le montant (ou le débit et le crédit). Ce choix n’est à faire qu’une fois. Si possible, préférez le format OFX ou QIF proposé par votre banque.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Puis-je importer deux fois le même relevé ?</summary>
+                    <div class="answer">
+                        <p>Oui, sans risque : les opérations déjà présentes sont reconnues et ne sont pas ajoutées de nouveau. Vous pouvez importer des périodes qui se chevauchent.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>J’ai saisi une opération à la main. Apparaîtra-t-elle en double après l’import ?</summary>
+                    <div class="answer">
+                        <p>Non, si le relevé contient une ligne de même montant, au centime près, datée de 3 jours avant à 15 jours après votre saisie : elle complète votre opération au lieu d’être ajoutée, et votre libellé, votre catégorie et votre note sont conservés. Si plusieurs lignes conviennent, Moneylio vous demande laquelle choisir.</p>
+                        <p>Au-delà de ce délai, ou si le montant diffère, les deux opérations apparaissent : supprimez alors celle que vous aviez saisie.</p>
+                    </div>
+                </details>
+
+                <h3>Budget et prévisions</h3>
+
+                <details>
+                    <summary>Comment créer mon budget ?</summary>
+                    <div class="answer">
+                        <ol>
+                            <li>Onglet <strong>Budget</strong> : touchez <strong>Proposer des enveloppes</strong>.</li>
+                            <li>Moneylio analyse vos derniers mois complets et propose un montant par catégorie, d’après vos dépenses réelles.</li>
+                            <li>Écartez si besoin les gros achats ponctuels, ajustez les montants, puis validez.</li>
+                        </ol>
+                        <p>Vous pouvez aussi créer une enveloppe à la main avec <strong>Nouvelle enveloppe</strong>. Un budget réaliste vaut mieux qu’un budget idéal : commencez près de vos dépenses actuelles, puis réduisez progressivement.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Une enveloppe est trop juste</summary>
+                    <div class="answer">
+                        <p>Touchez l’enveloppe, puis <strong>Transférer avec une autre enveloppe</strong> : le budget passe d’une enveloppe à l’autre sans toucher à vos comptes, et le total ne change pas. Pour une dépense exceptionnelle, ouvrez l’opération et décochez <strong>Compter dans mon budget mensuel</strong> : elle apparaît alors dans « Hors budget ».</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment est calculée la prévision de solde ?</summary>
+                    <div class="answer">
+                        <p>Elle part du solde estimé de votre compte courant, puis ajoute les revenus attendus, les prélèvements et abonnements à venir, et vos dépenses courantes estimées par jour, d’après votre rythme habituel. Dans l’onglet Prévisions, <strong>Calcul de la prévision</strong> détaille chaque élément.</p>
+                        <p>Une autorisation de découvert n’est jamais comptée comme de l’argent disponible.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment être prévenu avant de dépasser une enveloppe ou d’être à découvert ?</summary>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>Réglages › Budgets › Alertes budgétaires</strong> : une notification à 75, 90 ou 100 % d’une enveloppe, et un bilan facultatif le dimanche.</li>
+                            <li><strong>Réglages › Prévisions › Alerte découvert</strong> : une notification si un découvert ou un matelas entamé se profile.</li>
+                        </ul>
+                        <p>Les alertes sont calculées sur l’appareil quand vos données changent. Les montants n’apparaissent dans les notifications que si vous l’autorisez.</p>
+                    </div>
+                </details>
+
+                <h3>Soldes et opérations</h3>
+
+                <details>
+                    <summary>Le solde affiché ne correspond pas à celui de ma banque</summary>
+                    <div class="answer">
+                        <p>Moneylio ne lit pas le solde dans votre banque : il le calcule à partir du solde de référence et des opérations importées ou saisies. Importez les opérations récentes, puis mettez à jour le solde de référence avec le solde du jour indiqué par votre banque, dans <strong>Réglages › Mes comptes</strong>.</p>
+                        <p>Un écart peut aussi venir d’opérations saisies à la main que la banque n’a pas encore enregistrées, comme un chèque pas encore encaissé.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Une opération est mal classée</summary>
+                    <div class="answer">
+                        <p>Ouvrez-la, touchez sa catégorie et choisissez la bonne. Indiquez ensuite la portée : seulement cette opération, les prochaines du même commerçant (une règle est créée), ou aussi les opérations passées. Moneylio s’en souviendra.</p>
+                        <p>Dans la liste des opérations, <strong>Catégoriser par commerçant</strong> classe d’un seul choix toutes les opérations d’une enseigne.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Mon livret n’a pas de relevé à télécharger</summary>
+                    <div class="answer">
+                        <p>Ajoutez-le avec l’option <strong>Solde saisi manuellement</strong> : en tapant le nom du compte, Moneylio propose les livrets courants (Livret A, LDDS, LEP…). Pour changer son solde, maintenez le doigt sur le compte › <strong>Mettre à jour le solde</strong>.</p>
+                    </div>
+                </details>
+
+                <h3>Sécurité et sauvegarde</h3>
+
+                <details>
+                    <summary>Mes données sont-elles sur iCloud ?</summary>
+                    <div class="answer">
+                        <p>Non. Elles sont uniquement sur l’appareil, et exclues de ses sauvegardes iCloud. Seules les sauvegardes chiffrées que vous enregistrez vous-même dans iCloud Drive s’y trouvent, illisibles sans votre mot de passe. Consultez notre <a href="moneylio-confidentialite.html">politique de confidentialité</a> pour plus de détails.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment sauvegarder mes données, ou les passer sur un nouvel appareil ?</summary>
+                    <div class="answer">
+                        <p>Dans <strong>Réglages › Sauvegarde et restauration</strong>, touchez <strong>Créer une sauvegarde…</strong>, choisissez un mot de passe d’au moins 8 caractères et enregistrez le fichier où vous voulez. <strong>Activer la sauvegarde automatique…</strong> en garde une copie chaque jour ou chaque semaine ; choisissez de préférence un dossier d’iCloud Drive.</p>
+                        <p>Sur le nouvel appareil, installez Moneylio, puis <strong>Réglages › Sauvegarde et restauration › Restaurer une sauvegarde…</strong>. Saisissez le mot de passe, puis fermez et rouvrez Moneylio : la restauration se termine. Elle remplace toutes les données présentes.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>J’ai oublié le mot de passe de ma sauvegarde</summary>
+                    <div class="answer">
+                        <p>Il est impossible de le retrouver, y compris pour nous : c’est ce qui garantit que personne d’autre ne peut ouvrir le fichier. Créez dès maintenant une nouvelle sauvegarde, avec un mot de passe que vous noterez en lieu sûr.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Que se passe-t-il si je perds mon iPhone ?</summary>
+                    <div class="answer">
+                        <p>Vos données sont chiffrées par iOS et protégées par le verrouillage de Moneylio (Face ID, Touch ID ou code, dans <strong>Réglages › Sécurité et confidentialité</strong>). Sur votre nouvel iPhone, restaurez votre dernière sauvegarde, puis importez les relevés manquants.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Un message me demande mes identifiants au nom de Moneylio</summary>
+                    <div class="answer">
+                        <p>Moneylio n’a besoin ni de vos identifiants bancaires, ni des codes que votre banque vous envoie par SMS, ni du mot de passe de vos sauvegardes. N’y donnez pas suite et ne communiquez jamais ces informations. Téléchargez vos relevés uniquement depuis le site ou l’application officielle de votre banque.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Comment effacer toutes mes données ?</summary>
+                    <div class="answer">
+                        <p><strong>Réglages › Sécurité et confidentialité › Supprimer les données locales</strong> efface de l’appareil tous les comptes, opérations, notes, règles, budgets et prévisions. Les catégories sont conservées. Cette action est irréversible : faites d’abord une sauvegarde si vous pourriez en avoir besoin.</p>
+                    </div>
+                </details>
+            </section>
+
+            <section>
+                <h2>Ce que Moneylio ne fait pas</h2>
+                <div class="limits">
+                    <p>Moneylio est un outil de budget et d’anticipation, pas une banque ni un agrégateur de comptes.</p>
+                    <ul>
+                        <li>Elle ne se connecte pas à votre banque : vos opérations arrivent par les relevés que vous importez.</li>
+                        <li>Elle ne montre pas votre solde en temps réel : le solde est estimé à partir de vos derniers relevés et de vos saisies.</li>
+                        <li>Elle ne fait ni virement ni paiement.</li>
+                        <li>Elle ne synchronise pas vos données entre vos appareils : pour passer à un autre appareil, utilisez une sauvegarde.</li>
+                        <li>Elle ne donne pas de conseils financiers : ses observations sont des constats calculés sur vos données.</li>
+                        <li>Elle n’a ni compte, ni publicité.</li>
+                    </ul>
+                    <p class="muted" style="margin-top: 14px;">iPhone, iPad, Face ID, Touch ID et iCloud sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays et régions.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            © 2027 Moneylio · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a> · <a href="moneylio-confidentialite.html">Confidentialité</a> · <a href="moneylio-marketing.html">Présentation de l’application</a> · <a href="/">Pato Apps</a>
+        </div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>

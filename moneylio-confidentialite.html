@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Politique de confidentialité de Moneylio, l’app de budget développée par Pato Switch : aucune connexion à votre banque, aucun compte, aucun serveur. Vos opérations restent sur votre appareil.">
+    <title>Confidentialité — Moneylio</title>
+    <link rel="icon" type="image/png" href="moneylio-icon.png">
+    <style>
+        :root {
+            --canvas: #f4f6fc;
+            --card: #ffffff;
+            --blue: #1445db;
+            --blue-deep: #002ea1;
+            --navy: #031459;
+            --mint: #14f5c7;
+            --mint-text: #007d66;
+            --ink: #101833;
+            --muted: #555d78;
+            --line: rgba(0, 46, 161, .12);
+            --shadow: 0 22px 55px rgba(3, 20, 89, .13);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+        }
+        a { color: var(--blue); }
+        .container { width: min(780px, calc(100% - 40px)); margin: 0 auto; }
+
+        header { background: radial-gradient(circle at 88% 10%, rgba(20, 245, 199, .24) 0, transparent 32%), linear-gradient(135deg, #f7f9ff, #e3eafb); border-bottom: 1px solid var(--line); }
+        nav { display: flex; align-items: center; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--blue-deep); font-weight: 700; text-decoration: none; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 6px 16px rgba(3, 20, 89, .25); }
+        .wordmark { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+        .intro { padding: 40px 0 56px; }
+        .eyebrow { margin: 0 0 14px; color: var(--mint-text); font-size: 13px; font-weight: 800; letter-spacing: .15em; }
+        h1 { margin: 0 0 18px; color: var(--navy); font-size: clamp(34px, 6vw, 52px); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; }
+        .lead { margin: 0; color: var(--muted); font-size: 19px; }
+
+        .summary { margin: -28px 0 48px; padding: 28px 30px; border: 1px solid var(--line); border-top: 5px solid var(--mint); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+        .summary ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+        .summary li { display: flex; gap: 12px; }
+        .summary li::before { content: "✓"; color: var(--mint-text); font-weight: 800; }
+
+        main section { padding-bottom: 34px; }
+        h2 { margin: 0 0 12px; color: var(--navy); font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+        p, li { color: var(--ink); }
+        main ul { padding-left: 22px; }
+        main li { margin-bottom: 6px; }
+        .muted { color: var(--muted); font-size: 15px; }
+        .highlight { padding: 22px 26px; border-left: 4px solid var(--blue); border-radius: 14px; background: var(--card); }
+        .highlight h2 { margin-top: 0; }
+
+        footer { margin-top: 30px; padding: 30px 0 38px; color: #d3ddfa; background: var(--navy); font-size: 13px; }
+        footer a { color: var(--mint); }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        /* Mode sombre : les couleurs de l’application en mode sombre. */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #0b1230;
+                --card: #151e42;
+                --blue: #8fa8ff;
+                --blue-deep: #b3c5ff;
+                --navy: #eef2ff;
+                --mint-text: #3ee6c0;
+                --ink: #eef2ff;
+                --muted: #aab3d1;
+                --line: rgba(143, 168, 255, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            header { background: radial-gradient(circle at 88% 10%, rgba(20, 245, 199, .12) 0, transparent 32%), linear-gradient(135deg, #0a1030, #122058); }
+            footer { color: #c3cdee; background: #060b22; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(15, 22, 52, 0.92);
+                color: #eef2ff;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/moneylio-confidentialite.html">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a class="brand" href="moneylio-marketing.html" aria-label="Moneylio, présentation"><img class="brand-mark" src="moneylio-icon.png" alt="" width="38" height="38"><span class="wordmark">Moneylio</span></a>
+            </nav>
+            <div class="intro">
+                <p class="eyebrow">POLITIQUE DE CONFIDENTIALITÉ</p>
+                <h1>Votre budget, vos comptes, rien que pour vous.</h1>
+                <p class="lead">Moneylio vous aide à tenir votre budget à partir des relevés que vous téléchargez vous-même auprès de votre banque. Elle ne se connecte à aucune banque et ne collecte aucune donnée : ce qu’elle enregistre reste sur votre iPhone ou votre iPad, et dans les sauvegardes chiffrées que vous choisissez de faire. Cette page explique, en clair, ce que fait l’application.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="summary">
+            <ul>
+                <li>Aucune donnée collectée, transmise ou vendue à Pato Switch ni à personne d’autre.</li>
+                <li>Aucun identifiant bancaire demandé : l’application ne se connecte à aucune banque ni à aucun agrégateur.</li>
+                <li>Aucun compte à créer : ni inscription, ni e-mail, ni mot de passe Moneylio.</li>
+                <li>Aucun serveur : il n’existe aucune base de données Moneylio contenant vos opérations.</li>
+                <li>Aucune publicité, aucune mesure d’audience, aucun pisteur, aucun service tiers.</li>
+                <li>Tous les calculs (classement, budgets, prévisions, abonnements) sont faits sur l’appareil, même en mode Avion.</li>
+                <li>Vos données sont exclues des sauvegardes iCloud de l’appareil ; vos sauvegardes Moneylio sont chiffrées avec votre mot de passe.</li>
+            </ul>
+        </div>
+
+        <main>
+            <section>
+                <h2>Aucune donnée collectée</h2>
+                <p>Moneylio ne collecte, ne transmet et ne vend aucune donnée personnelle. Pato Switch ne reçoit rien : ni votre nom, ni votre adresse e-mail, ni vos comptes, ni vos opérations, ni vos budgets.</p>
+                <p>L’application ne contient ni publicité, ni outil de mesure d’audience, ni suivi publicitaire, ni service tiers. Aucune de ses fonctions n’a besoin d’Internet.</p>
+            </section>
+
+            <section class="highlight">
+                <h2>Vos relevés bancaires</h2>
+                <p>Vos opérations arrivent dans Moneylio par les fichiers que vous téléchargez vous-même sur le site de votre banque (OFX, QFX, QIF ou CSV). C’est vous qui choisissez le fichier, dans l’app Fichiers ou par la feuille de partage : l’application n’a accès qu’à ce fichier, jamais au reste de vos documents.</p>
+                <ul>
+                    <li>Les opérations du fichier sont lues et enregistrées sur l’appareil. <strong>Le fichier lui-même n’est pas conservé</strong> par Moneylio ; l’original reste là où vous l’avez enregistré, et vous pouvez le supprimer après l’import.</li>
+                    <li>Du numéro de compte, seuls les <strong>quatre derniers caractères</strong> sont gardés, pour distinguer vos comptes.</li>
+                    <li>Aucun libellé n’est envoyé à un service en ligne pour être analysé : le classement utilise vos règles, vos choix passés et un dictionnaire d’enseignes intégré à l’application.</li>
+                </ul>
+            </section>
+
+            <section class="highlight">
+                <h2>La page de téléchargement de votre banque</h2>
+                <p>Si vous le souhaitez, vous pouvez enregistrer l’adresse de la page de téléchargement des relevés de votre banque. Seules les adresses https sont acceptées, et Moneylio affiche le domaine avant de l’ouvrir.</p>
+                <p>La page s’ouvre dans votre navigateur, <strong>hors de Moneylio</strong>, qui ne voit ni ne saisit rien. Ce que vous y faites relève de votre banque. Moneylio ne propose aucune adresse : c’est vous qui copiez la vôtre.</p>
+            </section>
+
+            <section>
+                <h2>Ce que l’application enregistre</h2>
+                <p>Pour tenir votre budget, l’application enregistre sur votre iPhone ou votre iPad :</p>
+                <ul>
+                    <li>vos comptes : leur nom, leur banque, leur solde de référence et les quatre derniers caractères de leur numéro ;</li>
+                    <li>vos opérations importées ou saisies à la main, avec leurs catégories et vos notes ;</li>
+                    <li>vos catégories et vos règles de classement ;</li>
+                    <li>vos enveloppes, votre objectif d’épargne et leur historique ;</li>
+                    <li>vos prévisions : revenus et échéances attendus, matelas de sécurité, abonnements confirmés ;</li>
+                    <li>l’adresse de la page de téléchargement de votre banque, si vous l’indiquez ;</li>
+                    <li>vos réglages : thème, masquage des montants, alertes, verrouillage.</li>
+                </ul>
+                <p>Pato Switch n’a jamais accès à ces informations.</p>
+            </section>
+
+            <section class="highlight">
+                <h2>La protection sur l’appareil</h2>
+                <ul>
+                    <li>La base de données est <strong>chiffrée par iOS</strong> tant que l’appareil est verrouillé.</li>
+                    <li>Elle est <strong>exclue des sauvegardes iCloud</strong> de l’appareil : elle n’est copiée nulle part à votre insu.</li>
+                    <li>L’application peut se verrouiller par <strong>Face ID, Touch ID ou le code</strong> de l’appareil, à l’ouverture et après une période d’inactivité. Moneylio ne voit et ne conserve ni votre visage, ni votre empreinte, ni votre code : iOS s’en charge.</li>
+                    <li>L’écran est masqué dans le sélecteur d’applications, et un bouton en forme d’œil masque les montants.</li>
+                </ul>
+            </section>
+
+            <section class="highlight">
+                <h2>Sauvegardes</h2>
+                <p>Comme vos données ne sont pas dans les sauvegardes iCloud de l’appareil, Moneylio vous propose ses propres sauvegardes. C’est vous qui les créez, et qui choisissez où les ranger : Fichiers, iCloud Drive, votre Mac, une clé USB.</p>
+                <ul>
+                    <li>Chaque sauvegarde est <strong>chiffrée en AES 256 bits</strong>, avec une clé dérivée du mot de passe que vous choisissez. Ce mot de passe n’est envoyé nulle part : sans lui, le fichier est illisible, y compris pour Pato Switch, et personne ne peut le retrouver à votre place.</li>
+                    <li>Pour la sauvegarde automatique, le mot de passe est gardé dans le <strong>trousseau</strong> de l’appareil.</li>
+                    <li>Une sauvegarde rangée dans iCloud Drive est conservée par Apple, dans votre compte, et relève de la <a href="https://www.apple.com/fr/legal/privacy/fr-ww/">politique de confidentialité d’Apple</a> ; elle y reste chiffrée.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Exports</h2>
+                <p>« Exporter… », dans l’onglet Budget, crée un PDF ou un fichier CSV de votre budget, puis ouvre la feuille de partage d’Apple. C’est vous qui choisissez à qui et par quel moyen l’envoyer : rien n’est envoyé sans votre geste. Ces fichiers contiennent vos montants en clair, même s’ils sont masqués dans l’app : ne les confiez qu’à des personnes de confiance.</p>
+            </section>
+
+            <section>
+                <h2>Notifications</h2>
+                <p>Si vous les activez, les alertes budgétaires et l’alerte découvert sont des notifications <strong>calculées sur l’appareil</strong>, quand vos données changent. Il n’y a aucune surveillance de vos comptes en arrière-plan et aucun serveur d’envoi. Par défaut, les montants n’apparaissent pas dans les notifications, pour ne rien afficher sur l’écran verrouillé.</p>
+            </section>
+
+            <section>
+                <h2>Le mode démo</h2>
+                <p>« Découvrir avec des données d’exemple » remplit l’application d’opérations fictives, gardées en mémoire à part de vos données. Elles sont effacées quand vous quittez la démonstration et ne sont jamais mélangées à vos comptes. Pendant la démonstration, l’import, la sauvegarde, la restauration et les notifications sont désactivés.</p>
+            </section>
+
+            <section>
+                <h2>Les autorisations</h2>
+                <ul>
+                    <li><strong>Face ID</strong> : seulement si vous activez le verrouillage de l’application.</li>
+                    <li><strong>Notifications</strong> : seulement si vous activez des alertes.</li>
+                </ul>
+                <p>L’application n’accède ni à la localisation, ni aux contacts, ni aux photos, ni à l’appareil photo, ni au microphone. Vous pouvez retirer ces autorisations à tout moment dans <strong>Réglages › Applications › Moneylio</strong>.</p>
+            </section>
+
+            <section>
+                <h2>Supprimer les données</h2>
+                <ul>
+                    <li><strong>Supprimer les données locales</strong>, dans Réglages › Sécurité et confidentialité, efface de l’appareil tous les comptes, opérations, notes, règles, budgets et prévisions. Les catégories sont conservées.</li>
+                    <li>Supprimer l’application efface toutes ses données de l’appareil. Pensez à faire une sauvegarde avant, si vous pourriez en avoir besoin.</li>
+                    <li>Vos sauvegardes et vos exports restent là où vous les avez rangés : supprimez-les depuis l’app Fichiers si vous n’en voulez plus.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Vos droits</h2>
+                <p>Comme Pato Switch ne reçoit aucune donnée, il n’y a rien à consulter, corriger ou effacer chez nous. Tout reste dans l’application, sur votre appareil, et dans les sauvegardes que vous faites : vous en gardez la maîtrise complète.</p>
+            </section>
+
+            <section class="highlight">
+                <h2>Les bons réflexes</h2>
+                <p>Moneylio n’a besoin ni de vos identifiants bancaires, ni des codes que votre banque vous envoie par SMS, ni du mot de passe de vos sauvegardes. Si un message vous les demande au nom de Moneylio, n’y donnez pas suite et ne communiquez jamais ces informations. Téléchargez vos relevés uniquement depuis le site ou l’application officielle de votre banque.</p>
+            </section>
+
+            <section>
+                <h2>Évolution de cette politique</h2>
+                <p>Cette politique peut évoluer avec l’application. Toute modification sera publiée sur cette page.</p>
+                <p class="muted">Dernière mise à jour : 1er janvier 2027 (version 1.0).</p>
+            </section>
+
+            <section>
+                <h2>Contact</h2>
+                <p>Moneylio est éditée par Pato Switch. Pour toute question sur cette politique de confidentialité, écrivez-nous :<br>
+                Site : <a href="https://www.patoswitch.fr">www.patoswitch.fr</a><br>
+                E-mail : <a href="mailto:info@patoswitch.fr">info@patoswitch.fr</a></p>
+                <p class="muted">iPhone, iPad, Face ID, Touch ID et iCloud sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays et régions.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            © 2027 Moneylio · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a> · <a href="moneylio-assistance.html">Assistance</a> · <a href="moneylio-marketing.html">Présentation de l’application</a> · <a href="/">Pato Apps</a>
+        </div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>

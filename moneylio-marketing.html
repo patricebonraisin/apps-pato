@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moneylio, l’app de budget pour iPhone et iPad : des enveloppes mensuelles, ce qu’il vous reste à dépenser et votre solde prévu jusqu’au prochain revenu. Sans connexion à votre banque, sans compte, sans serveur : vos opérations restent sur votre appareil.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Pato Apps">
+    <meta property="og:title" content="Moneylio — Votre budget, sans confier vos comptes">
+    <meta property="og:description" content="Enveloppes, reste à dépenser et prévisions jusqu’au prochain revenu, calculés sur votre iPhone à partir des relevés que vous importez vous-même.">
+    <meta property="og:url" content="https://www.patoswitch.fr/moneylio-marketing.html">
+    <meta property="og:image" content="https://www.patoswitch.fr/moneylio-budget.jpg">
+    <title>Moneylio — Votre budget, sans confier vos comptes</title>
+    <link rel="icon" type="image/png" href="moneylio-icon.png">
+    <style>
+        /* Couleurs de l’application : le bleu royal et le vert menthe de l’icône. La menthe vive n’est jamais un texte sur fond clair. */
+        :root {
+            --canvas: #f4f6fc;
+            --card: #ffffff;
+            --blue: #1445db;
+            --blue-deep: #002ea1;
+            --navy: #031459;
+            --mint: #14f5c7;
+            --mint-text: #007d66;
+            --pale: #e8edfb;
+            --ink: #101833;
+            --muted: #555d78;
+            --line: rgba(0, 46, 161, .12);
+            --shadow: 0 22px 55px rgba(3, 20, 89, .13);
+            --stripes: linear-gradient(90deg, #14f5c7 0%, #1445db 60%, #002ea1 100%);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--canvas);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+        h1, h2, h3, p { margin-top: 0; }
+        a { color: inherit; text-decoration: none; }
+        .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 86% 14%, rgba(20, 245, 199, .26) 0, transparent 30%),
+                radial-gradient(circle at 70% 92%, rgba(20, 69, 219, .14) 0, transparent 34%),
+                linear-gradient(135deg, #f7f9ff, #e3eafb);
+        }
+        .hero::after { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--stripes); content: ""; }
+        nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+        .brand { display: flex; align-items: center; gap: 11px; color: var(--blue-deep); font-weight: 700; }
+        .brand-mark { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 6px 16px rgba(3, 20, 89, .25); }
+        .wordmark { font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+        .nav-link { font-size: 14px; font-weight: 650; color: var(--blue-deep); }
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 72px; padding: 70px 0 110px; }
+        .eyebrow { margin-bottom: 16px; color: var(--mint-text); font-size: 13px; font-weight: 800; letter-spacing: .15em; }
+        h1 { max-width: 640px; margin-bottom: 24px; color: var(--navy); font-size: clamp(44px, 6vw, 70px); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; }
+        h1 em { color: var(--blue); font-style: normal; }
+        .slogan { margin: -6px 0 22px; color: var(--blue-deep); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.01em; }
+        .lead { max-width: 555px; margin-bottom: 32px; color: var(--muted); font-size: 19px; line-height: 1.65; }
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 700; transition: transform .2s; }
+        a.button:hover { transform: translateY(-2px); }
+        .button-primary { color: #fff; background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%); box-shadow: 0 12px 28px rgba(0, 46, 161, .3); }
+        .button-soon { cursor: default; }
+        .button-secondary { border: 1px solid var(--line); color: var(--blue-deep); background: rgba(255, 255, 255, .75); }
+        .promise { display: flex; gap: 10px; align-items: baseline; margin: 26px 0 0; color: var(--muted); font-size: 14px; }
+        .promise + .promise { margin-top: 10px; }
+        .promise span { color: var(--mint-text); font-weight: 800; }
+
+        /* L’iPhone : une vraie capture de l’onglet Budget. */
+        .phone { width: min(100%, 360px); margin: 0 auto; padding: 9px; border-radius: 46px; background: #0b1230; box-shadow: 0 32px 58px rgba(3, 20, 89, .3), inset 0 0 0 1px rgba(255, 255, 255, .08); transform: rotate(2deg); }
+        .phone img { display: block; width: 100%; height: auto; border-radius: 38px; }
+
+        section { padding: 108px 0; }
+        .intro { text-align: center; }
+        .intro h2 { margin-bottom: 16px; color: var(--navy); font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+        .intro p { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 17px; line-height: 1.7; }
+        .intro .eyebrow, .demo-card .eyebrow, .honest .eyebrow { margin-bottom: 16px; color: var(--mint-text); font-size: 13px; line-height: 1.5; }
+
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+        .feature { padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 8px 22px rgba(3, 20, 89, .04); }
+        .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 24px; border-radius: 14px; color: #fff; background: var(--blue-deep); font-size: 22px; font-weight: 700; }
+        .feature:nth-child(3n+2) .feature-icon { background: var(--blue); }
+        .feature:nth-child(3n) .feature-icon { color: var(--navy); background: var(--mint); }
+        .feature h3 { margin-bottom: 9px; color: var(--navy); font-size: 20px; font-weight: 750; }
+        .feature p { margin-bottom: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+        .privacy { color: #fff; background: linear-gradient(135deg, #031459 0%, #002ea1 55%, #1445db 100%); }
+        .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+        .privacy .eyebrow { color: var(--mint); }
+        .privacy h2 { margin-bottom: 20px; font-size: clamp(34px, 4.2vw, 50px); font-weight: 800; line-height: 1.06; letter-spacing: -.03em; }
+        .privacy-copy { color: #d3ddfa; font-size: 17px; line-height: 1.75; }
+        .steps { display: grid; gap: 2px; margin-top: 26px; }
+        .step { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .2); }
+        .step-number { color: var(--mint); font-family: "SF Mono", Menlo, monospace; font-size: 22px; font-weight: 800; }
+        .step h3 { margin: 0 0 4px; font-size: 18px; }
+        .step p { margin: 0; color: #d3ddfa; font-size: 15px; }
+        .vault { padding: 34px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 24px; background: rgba(255, 255, 255, .08); box-shadow: 0 30px 60px rgba(0, 0, 0, .25); }
+        .vault h3 { margin-bottom: 20px; font-size: 22px; }
+        .vault ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+        .vault li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .14); color: #e6ecfd; }
+        .vault li:last-child { padding-bottom: 0; border-bottom: 0; }
+        .vault strong { color: var(--mint); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+        .vault .note { margin: 22px 0 0; color: #b9c7f2; font-size: 14px; line-height: 1.6; }
+
+        .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 50px; }
+        .audience { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); text-align: center; }
+        .audience-emoji { margin-bottom: 12px; font-size: 34px; }
+        .audience h3 { margin-bottom: 6px; color: var(--navy); font-size: 18px; }
+        .audience p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+        .demo { background: var(--pale); }
+        .demo-card { display: flex; gap: 28px; align-items: center; justify-content: space-between; max-width: 980px; margin: 0 auto; padding: 36px 40px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+        .demo-card h2 { margin-bottom: 8px; color: var(--navy); font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+        .demo-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+        .honest { background: var(--pale); padding-top: 0; }
+        .honest-card { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 980px; margin: 0 auto; padding: 42px; border: 2px dashed rgba(20, 69, 219, .35); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+        .honest h2 { margin-bottom: 12px; color: var(--navy); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+        .honest p { color: var(--muted); line-height: 1.7; }
+        .honest ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+        .honest li { display: flex; gap: 12px; color: var(--ink); line-height: 1.55; }
+        .honest li::before { flex-shrink: 0; content: "✕"; color: var(--blue); font-weight: 800; }
+        .honest .privacy-note { margin-top: 22px; padding: 18px 20px; border-radius: 14px; background: var(--pale); color: var(--blue-deep); font-size: 15px; }
+        .honest .privacy-note a { text-decoration: underline; }
+        .trademark { max-width: 980px; margin: 26px auto 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+        footer { position: relative; padding: 75px 0 38px; color: #d3ddfa; background: var(--navy); }
+        footer::before { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--stripes); content: ""; }
+        .footer-top { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; padding-bottom: 58px; }
+        .footer-top h2 { max-width: 650px; margin-bottom: 0; color: #fff; font-size: clamp(31px, 4vw, 46px); font-weight: 800; line-height: 1.07; letter-spacing: -.03em; }
+        footer .button-primary { flex-shrink: 0; color: var(--navy); background: #fff; box-shadow: none; }
+        .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 25px; border-top: 1px solid rgba(211, 221, 250, .2); font-size: 13px; }
+        .footer-bottom a { color: var(--mint); }
+
+        .home-button {
+            display: flex;
+            width: fit-content;
+            margin: 24px auto calc(24px + env(safe-area-inset-bottom));
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 14px;
+            border: 1px solid rgba(17, 19, 26, 0.12);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #11131A;
+            box-shadow: 0 8px 24px rgba(17, 19, 26, 0.16);
+            font: 700 15px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .home-button:active { transform: scale(0.96); }
+
+        @media (max-width: 900px) {
+            .audience-grid { grid-template-columns: 1fr 1fr; }
+            .feature-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 780px) {
+            .hero-grid, .privacy-grid, .honest-card { grid-template-columns: 1fr; gap: 52px; }
+            .hero-grid { padding: 50px 0 80px; }
+            .hero-copy { text-align: center; }
+            .lead { margin-right: auto; margin-left: auto; }
+            .actions { justify-content: center; }
+            .promise { justify-content: center; text-align: left; }
+            .phone { width: 300px; transform: rotate(0); }
+            .feature-grid { grid-template-columns: 1fr; }
+            .honest-card { gap: 28px; }
+            .demo-card { flex-direction: column; align-items: flex-start; }
+            .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+            section { padding: 80px 0; }
+        }
+        @media (max-width: 430px) {
+            .container { width: min(100% - 30px, 1120px); }
+            .nav-link { display: none; }
+            h1 { font-size: 42px; }
+            .phone { width: 270px; }
+            .audience-grid { grid-template-columns: 1fr; }
+            .honest-card, .vault, .demo-card { padding: 28px; }
+        }
+
+        /* Mode sombre : les couleurs de l’application en mode sombre. */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --canvas: #0b1230;
+                --card: #151e42;
+                --blue: #8fa8ff;
+                --blue-deep: #b3c5ff;
+                --navy: #eef2ff;
+                --mint-text: #3ee6c0;
+                --pale: #0f1838;
+                --ink: #eef2ff;
+                --muted: #aab3d1;
+                --line: rgba(143, 168, 255, .16);
+                --shadow: 0 22px 55px rgba(0, 0, 0, .35);
+            }
+            .hero {
+                background:
+                    radial-gradient(circle at 86% 14%, rgba(20, 245, 199, .12) 0, transparent 30%),
+                    radial-gradient(circle at 70% 92%, rgba(20, 69, 219, .22) 0, transparent 34%),
+                    linear-gradient(135deg, #0a1030, #122058);
+            }
+            .button-primary { color: #031459; background: #b3c5ff; box-shadow: 0 12px 28px rgba(20, 69, 219, .25); }
+            .button-secondary { background: rgba(21, 30, 66, .82); }
+            .feature-icon { color: #031459; background: #b3c5ff; }
+            .feature:nth-child(3n+2) .feature-icon { color: #031459; background: #8fa8ff; }
+            .privacy { background: linear-gradient(135deg, #050a22 0%, #0b1a57 55%, #102a86 100%); }
+            .honest-card { border-color: rgba(143, 168, 255, .35); }
+            footer { color: #c3cdee; background: #060b22; }
+            footer .button-primary { color: #031459; background: #fff; }
+            .home-button {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(15, 22, 52, 0.92);
+                color: #eef2ff;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+    <link rel="canonical" href="https://www.patoswitch.fr/moneylio-marketing.html">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <nav aria-label="Navigation principale">
+                <a class="brand" href="#accueil" aria-label="Moneylio, accueil"><img class="brand-mark" src="moneylio-icon.png" alt="" width="38" height="38"><span class="wordmark">Moneylio</span></a>
+                <a class="nav-link" href="#confidentialite">Vos données restent chez vous ↓</a>
+            </nav>
+            <div class="hero-grid" id="accueil">
+                <div class="hero-copy">
+                    <p class="eyebrow">BUDGET · PRÉVISIONS · IPHONE ET IPAD</p>
+                    <h1>Votre budget, <em>sans confier vos comptes.</em></h1>
+                    <p class="slogan">Importer. Budgéter. Anticiper.</p>
+                    <p class="lead">Moneylio vous aide à tenir votre budget et à voir venir la fin du mois. Importez le relevé téléchargé sur le site de votre banque : vos dépenses sont classées, vos enveloppes se remplissent, et vous savez ce qu’il vous reste jusqu’au prochain revenu. Sans connexion à votre banque, sans compte à créer, sans serveur.</p>
+                    <div class="actions">
+                        <span class="button button-primary button-soon">Bientôt sur l’App Store</span>
+                        <a class="button button-secondary" href="#budget">Découvrir le budget</a>
+                    </div>
+                    <p class="promise"><span>●</span> Des enveloppes mensuelles proposées d’après vos dépenses réelles, et ce qu’il vous reste à dépenser, d’un coup d’œil.</p>
+                    <p class="promise"><span>●</span> Votre solde prévu jour après jour, jusqu’au prochain revenu, pour anticiper un découvert plutôt que le constater.</p>
+                    <p class="promise"><span>●</span> Aucun identifiant bancaire demandé : vous importez vous-même vos relevés OFX, QIF ou CSV.</p>
+                    <p class="promise"><span>●</span> Tout est calculé sur l’appareil, même en mode Avion. Pas de compte, pas de publicité, pas de pisteur.</p>
+                </div>
+                <div class="phone">
+                    <img src="moneylio-budget.jpg" width="1106" height="1500" alt="L’onglet Budget de Moneylio sur un iPhone : le bilan de décembre, « Budget tenu : 155 € non dépensés », et la carte « Mon budget du mois » avec un anneau à 90 %, 155,32 € disponibles, les enveloppes, le hors budget et les revenus du mois.">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="budget">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">PILOTER SON BUDGET</p><h2>Savoir où vous en êtes, et où vous allez.</h2><p>Moneylio n’est pas une app pour consulter vos comptes à la minute près : c’est un outil pour décider. Combien puis-je encore dépenser ce mois-ci ? Vais-je tenir jusqu’au salaire ? Où part mon argent ?</p></div>
+                <div class="feature-grid">
+                    <article class="feature"><div class="feature-icon">✉︎</div><h3>Des enveloppes mensuelles</h3><p>Courses, sorties, carburant… Moneylio analyse vos derniers mois et propose un montant réaliste par enveloppe. Vous ajustez, et les enveloppes se renouvellent chaque mois.</p></article>
+                    <article class="feature"><div class="feature-icon">◔</div><h3>Le reste à dépenser</h3><p>Chaque enveloppe montre ce qui est dépensé, ce qui reste et une estimation de fin de mois. Une enveloppe trop juste ? Transférez du budget depuis une autre.</p></article>
+                    <article class="feature"><div class="feature-icon">€</div><h3>Les revenus du mois</h3><p>Les revenus reçus, ceux qui sont encore attendus, et ce qu’il reste à attribuer après vos enveloppes et votre objectif d’épargne.</p></article>
+                    <article class="feature"><div class="feature-icon">↗</div><h3>Le solde prévu</h3><p>Revenus attendus, prélèvements à venir, dépenses courantes : le graphique montre votre solde jour après jour, et la marge disponible au-dessus de votre matelas de sécurité.</p></article>
+                    <article class="feature"><div class="feature-icon">?</div><h3>« Et si je dépensais… »</h3><p>Avant un achat important, saisissez son montant et sa date : vous voyez aussitôt l’effet sur votre solde prévu, et la dépense possible sans entamer votre matelas.</p></article>
+                    <article class="feature"><div class="feature-icon">↻</div><h3>Les abonnements repérés</h3><p>Moneylio repère les paiements qui reviennent, avec leur coût annuel. Vous confirmez, et ils sont comptés dans vos prévisions.</p></article>
+                    <article class="feature"><div class="feature-icon">◐</div><h3>Où part votre argent</h3><p>Par catégorie, par commerçant, par jour : l’analyse compare chaque période à la précédente et montre vos journées les plus coûteuses.</p></article>
+                    <article class="feature"><div class="feature-icon">⚑</div><h3>Le bilan du mois</h3><p>Chaque mois, les enveloppes tenues et dépassées, et l’historique sur douze mois pour voir vos progrès. Un export PDF ou CSV, si vous voulez le partager.</p></article>
+                    <article class="feature"><div class="feature-icon">✓</div><h3>Un classement qui apprend</h3><p>Vos règles, vos choix passés et un dictionnaire d’enseignes françaises classent les opérations. Corrigez une fois, Moneylio s’en souvient. Vos choix ont toujours le dernier mot.</p></article>
+                    <article class="feature"><div class="feature-icon">✎</div><h3>La saisie à la main</h3><p>Un chèque, un paiement par carte : notez-le tout de suite. Au prochain import, l’opération est retrouvée dans le relevé, sans doublon.</p></article>
+                    <article class="feature"><div class="feature-icon">!</div><h3>Des alertes utiles</h3><p>Une notification à 75, 90 ou 100 % d’une enveloppe, ou quand un découvert se profile. Les montants n’y apparaissent que si vous le souhaitez.</p></article>
+                    <article class="feature"><div class="feature-icon">⇄</div><h3>Toutes vos banques</h3><p>Autant de comptes que nécessaire, dans des banques différentes, et vos livrets sans relevé : le budget et les prévisions les réunissent.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy" id="confidentialite">
+            <div class="container privacy-grid">
+                <div>
+                    <p class="eyebrow">CONFIDENTIALITÉ</p>
+                    <h2>Vos comptes restent chez vous.</h2>
+                    <p class="privacy-copy">Les applications de budget « connectées » vous demandent vos identifiants bancaires, ou un accès permanent à vos comptes, et conservent vos opérations sur leurs serveurs. Moneylio a fait un autre choix : ne rien centraliser. Le prix de ce choix est un petit geste, télécharger vous-même votre relevé.</p>
+                    <div class="steps">
+                        <div class="step"><div class="step-number">01</div><div><h3>Téléchargez votre relevé</h3><p>Sur le site de votre banque, au format OFX, QIF ou CSV. Moneylio peut garder l’adresse de la page, pour y revenir en un geste.</p></div></div>
+                        <div class="step"><div class="step-number">02</div><div><h3>Importez-le dans Moneylio</h3><p>Les opérations déjà connues sont reconnues : aucun doublon, même si les périodes se chevauchent. Le fichier n’est pas conservé.</p></div></div>
+                        <div class="step"><div class="step-number">03</div><div><h3>Tout est calculé sur l’appareil</h3><p>Classement, budget, prévisions et abonnements : aucun libellé n’est envoyé à un service en ligne.</p></div></div>
+                        <div class="step"><div class="step-number">04</div><div><h3>Sauvegardez, chiffré</h3><p>Une sauvegarde chiffrée en AES 256 bits, avec votre mot de passe, à ranger où vous voulez : Fichiers, iCloud Drive, une clé USB.</p></div></div>
+                    </div>
+                </div>
+                <aside class="vault" aria-label="Ce que Moneylio ne demande pas">
+                    <h3>Ce dont Moneylio n’a pas besoin</h3>
+                    <ul>
+                        <li>Vos identifiants bancaires <strong>Jamais demandés</strong></li>
+                        <li>Un accès à votre banque ou à un agrégateur <strong>Aucun</strong></li>
+                        <li>Un compte, un e-mail, un mot de passe Moneylio <strong>Aucun</strong></li>
+                        <li>Un serveur qui stocke vos opérations <strong>Aucun</strong></li>
+                        <li>Publicité, mesure d’audience, pisteurs <strong>Aucun</strong></li>
+                        <li>Une connexion Internet <strong>Inutile</strong></li>
+                    </ul>
+                    <p class="note">Sur l’appareil, la base de données est chiffrée par iOS tant qu’il est verrouillé, exclue des sauvegardes iCloud, et l’app se verrouille par Face ID, Touch ID ou code. Un œil masque les montants quand vous consultez l’app en public.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="pour-qui">
+            <div class="container">
+                <div class="intro"><p class="eyebrow">POUR QUI ?</p><h2>Pour ceux qui veulent voir venir.</h2><p>Que vous débutiez avec un budget ou que vous teniez vos comptes depuis des années, Moneylio vous aide à décider avant de dépenser, plutôt qu’à constater après.</p></div>
+                <div class="audience-grid">
+                    <article class="audience"><div class="audience-emoji">🗓️</div><h3>Les fins de mois serrées</h3><p>Savoir chaque jour ce qu’il reste jusqu’au prochain salaire, et éviter le découvert.</p></article>
+                    <article class="audience"><div class="audience-emoji">🔒</div><h3>Les prudents</h3><p>Suivre son budget sans confier ses identifiants bancaires à personne.</p></article>
+                    <article class="audience"><div class="audience-emoji">🏡</div><h3>Les foyers</h3><p>Répartir les dépenses de la maison en enveloppes claires, et tenir le cap ensemble.</p></article>
+                    <article class="audience"><div class="audience-emoji">🐷</div><h3>Les épargnants</h3><p>Se fixer un objectif d’épargne chaque mois, et le voir se remplir.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo" id="essayer">
+            <div class="container">
+                <div class="demo-card">
+                    <div>
+                        <p class="eyebrow">ESSAYER SANS RIEN IMPORTER</p>
+                        <h2>Découvrez Moneylio avec des données d’exemple.</h2>
+                        <p>Treize mois d’opérations fictives remplissent tous les onglets : budget, analyse, prévisions. Elles ne sont jamais mélangées aux vôtres et sont effacées dès que vous quittez la démonstration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="honest" id="transparence">
+            <div class="container">
+                <div class="honest-card">
+                    <div>
+                        <p class="eyebrow">EN TOUTE TRANSPARENCE</p>
+                        <h2>Ce que Moneylio ne fait pas.</h2>
+                        <p>Pour bien choisir, mieux vaut connaître ses limites. Moneylio est un outil de budget et d’anticipation, pas une banque ni un agrégateur de comptes.</p>
+                        <p class="privacy-note"><strong>Vos données vous appartiennent.</strong> Pas de compte, pas de publicité, pas de suivi : l’app n’envoie vos opérations à aucun serveur. Elles restent sur votre appareil, et dans les sauvegardes chiffrées que vous choisissez de faire. <a href="moneylio-confidentialite.html">Lire la politique de confidentialité</a></p>
+                    </div>
+                    <ul>
+                        <li>Elle ne se connecte pas à votre banque : vos opérations arrivent par les relevés que vous importez.</li>
+                        <li>Elle ne montre pas votre solde en temps réel : le solde est estimé à partir de vos derniers relevés et de vos saisies.</li>
+                        <li>Elle ne fait ni virement ni paiement.</li>
+                        <li>Elle ne synchronise pas vos données entre vos appareils : pour passer à un autre appareil, utilisez une sauvegarde.</li>
+                        <li>Elle ne devine pas vos catégories par intelligence artificielle : elle suit vos règles, vos choix passés et son dictionnaire d’enseignes.</li>
+                        <li>Elle ne donne pas de conseils financiers : ses observations sont des constats calculés sur vos données.</li>
+                        <li>Elle n’a ni compte, ni publicité.</li>
+                    </ul>
+                </div>
+                <p class="trademark">iPhone, iPad, Face ID, Touch ID et iCloud sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays et régions.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container"><div class="footer-top"><h2>Votre budget, un mois d’avance.</h2><span class="button button-primary button-soon">Bientôt sur l’App Store</span></div><div class="footer-bottom"><span>© 2027 Moneylio · Développée par <a href="https://www.patoswitch.fr">Pato Switch</a></span><span><a href="#budget">Le budget</a> · <a href="moneylio-assistance.html">Assistance</a> · <a href="moneylio-confidentialite.html">Confidentialité</a></span></div></div>
+    </footer>
+    <a class="home-button" href="/" aria-label="Retour à l'accueil Pato Apps">⌂ Accueil</a>
+</body>
+</html>
