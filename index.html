@@ -1278,6 +1278,24 @@ html[data-theme="dark"] .card a:hover {
             </div>
         </div>
 
+        <!-- Moneylio n'est pas encore sur l'App Store : même principe que Relancelio (data-guide-id seulement). -->
+        <div class="card card--soon" data-guide-id="moneylio" data-app-name="Moneylio" data-app-page="moneylio-marketing.html">
+            <div class="icon-wrap">
+                <img class="icon" src="icons-pato/moneylio.png" width="76" height="76" loading="lazy" decoding="async" alt="Icône Moneylio">
+            </div>
+            <h2>Moneylio</h2>
+            <p>
+                Votre budget, sans confier vos comptes : des enveloppes
+                mensuelles, ce qu’il reste à dépenser et le solde prévu
+                jusqu’au prochain revenu, calculés sur votre iPhone.
+                Importer. Budgéter. Anticiper.
+            </p>
+            <div class="card-actions">
+                <span class="soon-badge">Bientôt disponible</span>
+                <a class="details-link" href="moneylio-marketing.html" aria-label="En savoir plus sur Moneylio">En savoir plus</a>
+            </div>
+        </div>
+
         <div class="card" data-app-id="bobine-music" data-app-name="Bobine Music" data-app-page="bobine-music-marketing.html">
             <button class="favorite-button" type="button" aria-pressed="false" aria-label="Ajouter Bobine Music aux favoris">♡</button>
             <div class="icon-wrap">
@@ -1712,6 +1730,7 @@ const guideRecommendations = {
     quotidien: {
         message: "Pour vos comptes, vos ventes, votre activité ou votre maison, des outils simples qui font gagner du temps.",
         apps: [
+            { id: "moneylio", phrase: "Tenir votre budget" },
             { id: "finelio", phrase: "Comprendre votre épargne" },
             { id: "pato-cash", phrase: "Calculette, caisse et courses" },
             { id: "prospectelio", phrase: "Organiser votre prospection" },
